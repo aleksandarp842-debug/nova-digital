@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="NOVA DIGITAL - Gaming gift cards, wallets and game keys.">
+
 <title>NOVA DIGITAL | Gaming Store</title>
 
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -140,7 +141,8 @@ button:disabled {
 }
 
 .product-image {
-    height: 170px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -148,10 +150,18 @@ button:disabled {
     font-size: 29px;
     font-weight: bold;
     letter-spacing: 2px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .steam {
-    background: linear-gradient(135deg,#10213b,#17699a);
+    background: #171a21;
 }
 
 .playstation {
@@ -336,6 +346,8 @@ footer {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
 
     <a class="logo" href="./">
@@ -344,6 +356,7 @@ footer {
     </a>
 
     <nav>
+
         <button class="secondary"
             onclick="changeLanguage()"
             id="languageBtn">EN</button>
@@ -355,9 +368,12 @@ footer {
             🛒 <span data-t="cart">Количка</span>
             (<span id="cartCount">0</span>)
         </button>
+
     </nav>
 
 </header>
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -375,18 +391,25 @@ footer {
 
 </section>
 
+<!-- PRODUCTS -->
+
 <section class="section" id="shop">
 
     <h2 data-t="products">Нашите продукти</h2>
 
     <div class="products">
 
+        <!-- STEAM -->
+
         <div class="product">
+
             <div class="product-image steam">
-                STEAM
+                <img src="steam-20.png"
+                     alt="Steam Wallet €20">
             </div>
 
             <div class="product-info">
+
                 <h3>Steam Wallet €20</h3>
 
                 <div class="price">€20.00</div>
@@ -395,15 +418,21 @@ footer {
                     data-t="add">
                     Добави в количката
                 </button>
+
             </div>
+
         </div>
 
+        <!-- PLAYSTATION -->
+
         <div class="product">
+
             <div class="product-image playstation">
                 PLAYSTATION
             </div>
 
             <div class="product-info">
+
                 <h3>PlayStation €25</h3>
 
                 <div class="price">€25.00</div>
@@ -412,15 +441,21 @@ footer {
                     data-t="add">
                     Добави в количката
                 </button>
+
             </div>
+
         </div>
 
+        <!-- XBOX -->
+
         <div class="product">
+
             <div class="product-image xbox">
                 XBOX
             </div>
 
             <div class="product-info">
+
                 <h3>Xbox €10</h3>
 
                 <div class="price">€10.00</div>
@@ -429,15 +464,21 @@ footer {
                     data-t="add">
                     Добави в количката
                 </button>
+
             </div>
+
         </div>
 
+        <!-- PC GAME KEY -->
+
         <div class="product">
+
             <div class="product-image pc">
                 PC GAME KEY
             </div>
 
             <div class="product-info">
+
                 <h3>PC Game Key</h3>
 
                 <div class="price">€14.99</div>
@@ -446,7 +487,9 @@ footer {
                     data-t="add">
                     Добави в количката
                 </button>
+
             </div>
+
         </div>
 
     </div>
@@ -573,6 +616,8 @@ footer {
     </button>
 
 </div>
+
+<!-- FOOTER -->
 
 <footer>
     © NOVA DIGITAL — <span data-t="rights">
@@ -868,6 +913,9 @@ function openAccount() {
     closeCart();
 
     if (currentUser) {
+
+        document.getElementById("profileMessage")
+            .textContent = "";
 
         document.getElementById("profileEmail").textContent =
             currentUser.email || "";
