@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -6,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="NOVA DIGITAL - Gaming gift cards, wallets and game keys.">
 <title>NOVA DIGITAL | Gaming Store</title>
+
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -33,10 +34,20 @@ header {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 27px;
     font-weight: bold;
     color: #8b5cf6;
     letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
 }
 
 nav {
@@ -307,6 +318,15 @@ footer {
         justify-content: center;
     }
 
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo img {
+        width: 52px;
+        height: 52px;
+    }
+
     .hero {
         padding: 60px 20px;
     }
@@ -317,10 +337,15 @@ footer {
 <body>
 
 <header>
-    <div class="logo">NOVA DIGITAL</div>
+
+    <a class="logo" href="./">
+        <img src="logo.svg" alt="ND">
+        <span>NOVA DIGITAL</span>
+    </a>
 
     <nav>
-        <button class="secondary" onclick="changeLanguage()"
+        <button class="secondary"
+            onclick="changeLanguage()"
             id="languageBtn">EN</button>
 
         <button onclick="openAccount()"
@@ -331,19 +356,23 @@ footer {
             (<span id="cartCount">0</span>)
         </button>
     </nav>
+
 </header>
 
 <section class="hero">
+
     <h1>NOVA DIGITAL</h1>
 
     <p data-t="subtitle">
         Твоят магазин за гейминг и дигитални продукти
     </p>
 
-    <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"
+    <button
+        onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"
         data-t="shopNow">
         Разгледай продуктите
     </button>
+
 </section>
 
 <section class="section" id="shop">
@@ -353,12 +382,19 @@ footer {
     <div class="products">
 
         <div class="product">
-            <div class="product-image steam">STEAM</div>
+            <div class="product-image steam">
+                STEAM
+            </div>
+
             <div class="product-info">
                 <h3>Steam Wallet €20</h3>
+
                 <div class="price">€20.00</div>
+
                 <button onclick="addToCart(0)"
-                    data-t="add">Добави в количката</button>
+                    data-t="add">
+                    Добави в количката
+                </button>
             </div>
         </div>
 
@@ -366,43 +402,65 @@ footer {
             <div class="product-image playstation">
                 PLAYSTATION
             </div>
+
             <div class="product-info">
                 <h3>PlayStation €25</h3>
+
                 <div class="price">€25.00</div>
+
                 <button onclick="addToCart(1)"
-                    data-t="add">Добави в количката</button>
+                    data-t="add">
+                    Добави в количката
+                </button>
             </div>
         </div>
 
         <div class="product">
-            <div class="product-image xbox">XBOX</div>
+            <div class="product-image xbox">
+                XBOX
+            </div>
+
             <div class="product-info">
                 <h3>Xbox €10</h3>
+
                 <div class="price">€10.00</div>
+
                 <button onclick="addToCart(2)"
-                    data-t="add">Добави в количката</button>
+                    data-t="add">
+                    Добави в количката
+                </button>
             </div>
         </div>
 
         <div class="product">
-            <div class="product-image pc">PC GAME KEY</div>
+            <div class="product-image pc">
+                PC GAME KEY
+            </div>
+
             <div class="product-info">
                 <h3>PC Game Key</h3>
+
                 <div class="price">€14.99</div>
+
                 <button onclick="addToCart(3)"
-                    data-t="add">Добави в количката</button>
+                    data-t="add">
+                    Добави в количката
+                </button>
             </div>
         </div>
 
     </div>
+
 </section>
 
 <!-- LOGIN AND REGISTER -->
 
 <div class="overlay" id="authOverlay">
+
     <div class="modal">
 
-        <button class="close" onclick="closeAuth()">×</button>
+        <button class="close"
+            onclick="closeAuth()">×</button>
 
         <h2 id="authTitle">Вход в профила</h2>
 
@@ -423,7 +481,9 @@ footer {
 
             <button type="submit"
                 class="full"
-                id="authSubmit">Вход</button>
+                id="authSubmit">
+                Вход
+            </button>
 
         </form>
 
@@ -432,7 +492,9 @@ footer {
 
         <button class="google full"
             onclick="loginWithGoogle()">
-            G · <span data-t="google">Вход с Google</span>
+            G · <span data-t="google">
+                Вход с Google
+            </span>
         </button>
 
         <p class="switch"
@@ -441,10 +503,12 @@ footer {
             Нямаш профил? Регистрирай се
         </p>
 
-        <p class="message" id="authMessage"
+        <p class="message"
+            id="authMessage"
             role="status"></p>
 
     </div>
+
 </div>
 
 <!-- USER PROFILE -->
@@ -453,7 +517,8 @@ footer {
 
     <div class="modal">
 
-        <button class="close" onclick="closeProfile()">×</button>
+        <button class="close"
+            onclick="closeProfile()">×</button>
 
         <h2 data-t="profile">Моят профил</h2>
 
@@ -465,21 +530,26 @@ footer {
 
         <p id="profileEmail"></p>
 
-        <p id="profileMessage" class="message"
+        <p id="profileMessage"
+            class="message"
             role="status"></p>
 
         <button class="full remove"
             onclick="logout()"
-            data-t="logout">Изход от профила</button>
+            data-t="logout">
+            Изход от профила
+        </button>
 
     </div>
+
 </div>
 
 <!-- SHOPPING CART -->
 
 <div class="cart-panel" id="cartPanel">
 
-    <button class="close" onclick="closeCart()">×</button>
+    <button class="close"
+        onclick="closeCart()">×</button>
 
     <h2 data-t="cart">Количка</h2>
 
@@ -492,11 +562,15 @@ footer {
 
     <button class="full"
         onclick="checkout()"
-        data-t="checkout">Към плащане</button>
+        data-t="checkout">
+        Към плащане
+    </button>
 
     <button class="full secondary"
         onclick="clearCart()"
-        data-t="clear">Изчисти количката</button>
+        data-t="clear">
+        Изчисти количката
+    </button>
 
 </div>
 
@@ -535,7 +609,8 @@ const products = [
 
 // LANGUAGE SYSTEM
 
-let language = localStorage.getItem("novaLanguage") === "en"
+let language =
+    localStorage.getItem("novaLanguage") === "en"
     ? "en" : "bg";
 
 const translations = {
@@ -601,6 +676,7 @@ const translations = {
         loading: "Loading...",
         error: "An error occurred: "
     }
+
 };
 
 function t(key) {
@@ -627,7 +703,8 @@ function updateLanguage() {
     document.getElementById("languageBtn").textContent =
         language === "bg" ? "EN" : "BG";
 
-    document.getElementById("email").placeholder = t("email");
+    document.getElementById("email").placeholder =
+        t("email");
 
     document.getElementById("password").placeholder =
         t("password");
@@ -642,15 +719,19 @@ function updateLanguage() {
 let cart = [];
 
 try {
+
     const saved = JSON.parse(
         localStorage.getItem("novaCart") || "[]"
     );
 
     if (Array.isArray(saved)) {
+
         cart = saved.filter(id =>
             Number.isInteger(id) && products[id]
         );
+
     }
+
 } catch (error) {
     cart = [];
 }
@@ -681,14 +762,18 @@ function clearCart() {
 
 function saveCart() {
 
-    localStorage.setItem("novaCart", JSON.stringify(cart));
+    localStorage.setItem(
+        "novaCart",
+        JSON.stringify(cart)
+    );
 
     renderCart();
 }
 
 function renderCart() {
 
-    const container = document.getElementById("cartItems");
+    const container =
+        document.getElementById("cartItems");
 
     container.innerHTML = "";
 
@@ -711,9 +796,11 @@ function renderCart() {
         const details = document.createElement("div");
 
         details.textContent =
-            product.name + " — €" + product.price.toFixed(2);
+            product.name + " — €" +
+            product.price.toFixed(2);
 
-        const removeButton = document.createElement("button");
+        const removeButton =
+            document.createElement("button");
 
         removeButton.className = "remove";
 
@@ -724,11 +811,13 @@ function renderCart() {
             language === "bg" ? "Премахни" : "Remove"
         );
 
-        removeButton.onclick = () => removeFromCart(index);
+        removeButton.onclick =
+            () => removeFromCart(index);
 
         item.append(details, removeButton);
 
         container.appendChild(item);
+
     });
 
     document.getElementById("cartCount").textContent =
@@ -753,11 +842,13 @@ function closeCart() {
 function checkout() {
 
     if (cart.length === 0) {
+
         alert(t("empty"));
         return;
     }
 
     if (!currentUser) {
+
         closeCart();
         openAuth();
         return;
@@ -842,7 +933,8 @@ function updateAuthMode() {
 
 function showMessage(message, isError = false) {
 
-    const element = document.getElementById("authMessage");
+    const element =
+        document.getElementById("authMessage");
 
     element.textContent = message;
 
@@ -855,13 +947,14 @@ document.getElementById("authForm")
 
         event.preventDefault();
 
-        const email = document.getElementById("email")
-            .value.trim();
+        const email =
+            document.getElementById("email").value.trim();
 
-        const password = document.getElementById("password")
-            .value;
+        const password =
+            document.getElementById("password").value;
 
-        const button = document.getElementById("authSubmit");
+        const button =
+            document.getElementById("authSubmit");
 
         button.disabled = true;
 
@@ -871,21 +964,26 @@ document.getElementById("authForm")
 
             if (registerMode) {
 
-                const {data, error} = await db.auth.signUp({
+                const {data, error} =
+                    await db.auth.signUp({
 
-                    email: email,
-                    password: password,
+                        email: email,
+                        password: password,
 
-                    options: {
-                        emailRedirectTo: SITE_URL
-                    }
-                });
+                        options: {
+                            emailRedirectTo: SITE_URL
+                        }
+
+                    });
 
                 if (error) throw error;
 
                 if (data.session) {
+
                     closeAuth();
+
                 } else {
+
                     showMessage(t("confirm"));
                 }
 
@@ -896,6 +994,7 @@ document.getElementById("authForm")
 
                         email: email,
                         password: password
+
                     });
 
                 if (error) throw error;
@@ -905,12 +1004,16 @@ document.getElementById("authForm")
 
         } catch (error) {
 
-            showMessage(t("error") + error.message, true);
+            showMessage(
+                t("error") + error.message,
+                true
+            );
 
         } finally {
 
             button.disabled = false;
         }
+
     });
 
 // GOOGLE LOGIN
@@ -921,20 +1024,25 @@ async function loginWithGoogle() {
 
     try {
 
-        const {error} = await db.auth.signInWithOAuth({
+        const {error} =
+            await db.auth.signInWithOAuth({
 
-            provider: "google",
+                provider: "google",
 
-            options: {
-                redirectTo: SITE_URL
-            }
-        });
+                options: {
+                    redirectTo: SITE_URL
+                }
+
+            });
 
         if (error) throw error;
 
     } catch (error) {
 
-        showMessage(t("error") + error.message, true);
+        showMessage(
+            t("error") + error.message,
+            true
+        );
     }
 }
 
@@ -955,7 +1063,6 @@ async function logout() {
     currentUser = null;
 
     closeProfile();
-
     updateAccount();
 }
 
@@ -963,8 +1070,8 @@ function updateAccount() {
 
     document.getElementById("accountBtn").textContent =
         currentUser
-            ? "👤 " + t("profile")
-            : "👤 " + t("login");
+        ? "👤 " + t("profile")
+        : "👤 " + t("login");
 
     document.getElementById("profileEmail").textContent =
         currentUser ? currentUser.email || "" : "";
@@ -981,6 +1088,7 @@ db.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") {
         closeProfile();
     }
+
 });
 
 // CLOSE MODALS WITH ESCAPE
@@ -993,6 +1101,7 @@ document.addEventListener("keydown", event => {
         closeProfile();
         closeCart();
     }
+
 });
 
 // START WEBSITE
