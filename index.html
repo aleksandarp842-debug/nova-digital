@@ -5,102 +5,583 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA DIGITAL | Gaming Store</title>
-<meta name="description" content="NOVA DIGITAL - Gaming Wallets, Gift Cards and Digital Products.">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080b14;color:white;font-family:Arial,sans-serif}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b40}
-.logo{font-size:23px;font-weight:bold;color:#a394ff}
-button{background:#806cff;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer}
-.hero{text-align:center;padding:90px 20px}
-h1{font-size:55px;margin:10px}
-h1 span{color:#9584ff}
-.hero p{color:#aab1c5;font-size:18px}
-h2{text-align:center;margin:35px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;padding:20px 8%}
-.card{background:#141a2b;border:1px solid #29314b;border-radius:15px;padding:25px;text-align:center}
-.card .emoji{font-size:45px}
-.card p{color:#aab1c5}
-.price{font-size:23px;font-weight:bold;margin:15px}
-footer{text-align:center;padding:35px;color:#8992aa;border-top:1px solid #252b40;margin-top:50px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b14;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+  height: 75px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252b3a;
+  position: sticky;
+  top: 0;
+  background: #080b14;
+  z-index: 100;
+}
+
+.logo {
+  color: #947aff;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.header-buttons button {
+  background: #8065ff;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 65px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #947aff;
+}
+
+.hero p {
+  color: #aeb8d0;
+  font-size: 16px;
+  margin-bottom: 22px;
+}
+
+.hero button {
+  background: #8065ff;
+  color: white;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* PRODUCTS */
+
+.products {
+  padding: 40px 8% 60px;
+}
+
+.products h2 {
+  text-align: center;
+  margin-bottom: 45px;
+  font-size: 22px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: #151c2d;
+  border: 1px solid #293247;
+  border-radius: 14px;
+  text-align: center;
+  padding: 28px 15px 22px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #8065ff;
+}
+
+.product-icon {
+  font-size: 36px;
+  margin-bottom: 17px;
+}
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 13px;
+}
+
+.card p {
+  color: #aeb8d0;
+  margin-bottom: 13px;
+}
+
+.price {
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.add-btn {
+  background: #8065ff;
+  color: white;
+  border: none;
+  padding: 10px 19px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #684ce5;
+}
+
+/* CART MODAL */
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.cart-box {
+  background: #151c2d;
+  border: 1px solid #8065ff;
+  border-radius: 16px;
+  padding: 25px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.cart-header h2 {
+  font-size: 23px;
+}
+
+.close-btn {
+  background: #8065ff;
+  color: white;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #30394c;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.cart-item-info span {
+  color: #aeb8d0;
+}
+
+.remove-btn {
+  background: #e54858;
+  color: white;
+  border: none;
+  padding: 9px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #bd293b;
+}
+
+.empty-cart {
+  color: #aeb8d0;
+  text-align: center;
+  padding: 25px 0;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 25px 0;
+  padding-top: 15px;
+  border-top: 1px solid #30394c;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: #8065ff;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.checkout-btn:hover {
+  background: #684ce5;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid #252b3a;
+  padding: 30px 15px;
+  text-align: center;
+  color: #aeb8d0;
+}
+
+footer b {
+  color: #947aff;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+
+@media(max-width: 500px) {
+  header {
+    padding: 0 4%;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .header-buttons button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .products {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- HEADER -->
+
 <header>
-<div class="logo">✦ NOVA DIGITAL</div>
-<div>
-<button onclick="changeLang()">BG / EN</button>
-<button onclick="showCart()">🛒 <span id="count">0</span></button>
-</div>
+  <div class="logo">✦ NOVA DIGITAL</div>
+
+  <div class="header-buttons">
+    <button onclick="changeLang()" id="langBtn">BG / EN</button>
+
+    <button onclick="showCart()">
+      🛒 <span id="count">0</span>
+    </button>
+  </div>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-<h1 id="title">YOUR <span>DIGITAL</span> WORLD.</h1>
-<p id="subtitle">Gaming Wallets • Gift Cards • Game Keys</p>
-<button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW →</button>
+  <h1 id="heroTitle">YOUR <span>DIGITAL</span> WORLD.</h1>
+
+  <p id="heroSubtitle">
+    Gaming Wallets • Gift Cards • Game Keys
+  </p>
+
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"
+  id="shopBtn">
+    SHOP NOW →
+  </button>
 </section>
 
-<h2 id="heading">ПОПУЛЯРНИ ПРОДУКТИ</h2>
+<!-- PRODUCTS -->
 
-<section class="products" id="products">
-<div class="card">
-<div class="emoji">🎮</div>
-<h3>Steam Wallet €20</h3>
-<p>Digital Gift Card</p>
-<div class="price">€20.00</div>
-<button onclick="add('Steam Wallet €20',20)">Добави</button>
-</div>
-<div class="card">
-<div class="emoji">🎁</div>
-<h3>PlayStation €25</h3>
-<p>Digital Gift Card</p>
-<div class="price">€25.00</div>
-<button onclick="add('PlayStation €25',25)">Добави</button>
-</div>
-<div class="card">
-<div class="emoji">🟩</div>
-<h3>Xbox €10</h3>
-<p>Digital Gift Card</p>
-<div class="price">€10.00</div>
-<button onclick="add('Xbox €10',10)">Добави</button>
-</div>
-<div class="card">
-<div class="emoji">🗝️</div>
-<h3>PC Game Key</h3>
-<p>Digital Game Code</p>
-<div class="price">€14.99</div>
-<button onclick="add('PC Game Key',14.99)">Добави</button>
-</div>
+<section class="products" id="shop">
+
+  <h2 id="heading">ПОПУЛЯРНИ ПРОДУКТИ</h2>
+
+  <div class="product-grid">
+
+    <div class="card">
+      <div class="product-icon">🎮</div>
+      <h3>Steam Wallet €20</h3>
+      <p>Digital Gift Card</p>
+      <div class="price">€20.00</div>
+      <button class="add-btn" onclick="add('Steam Wallet €20',20)">
+        Добави
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="product-icon">🎁</div>
+      <h3>PlayStation €25</h3>
+      <p>Digital Gift Card</p>
+      <div class="price">€25.00</div>
+      <button class="add-btn" onclick="add('PlayStation €25',25)">
+        Добави
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="product-icon">🟩</div>
+      <h3>Xbox €10</h3>
+      <p>Digital Gift Card</p>
+      <div class="price">€10.00</div>
+      <button class="add-btn" onclick="add('Xbox €10',10)">
+        Добави
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="product-icon">🔑</div>
+      <h3>PC Game Key</h3>
+      <p>Digital Game Code</p>
+      <div class="price">€14.99</div>
+      <button class="add-btn" onclick="add('PC Game Key',14.99)">
+        Добави
+      </button>
+    </div>
+
+  </div>
 </section>
+
+<!-- CART -->
+
+<div class="cart-modal" id="cartModal" onclick="outsideClose(event)">
+
+  <div class="cart-box">
+
+    <div class="cart-header">
+      <h2 id="cartTitle">🛒 Моята количка</h2>
+
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <span id="totalLabel">Общо:</span>
+      <span id="cartTotal">€0.00</span>
+    </div>
+
+    <button class="checkout-btn" onclick="checkout()" id="checkoutBtn">
+      ПОРЪЧАЙ
+    </button>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
 
 <footer>
-<b>NOVA DIGITAL © 2026</b>
-<p>YOUR DIGITAL WORLD. ONE DESTINATION.</p>
+  <b>NOVA DIGITAL © 2026</b>
+  <p id="footerText">YOUR DIGITAL WORLD. ONE DESTINATION.</p>
 </footer>
 
 <script>
-let cart=[];
-let english=false;
 
-function add(name,price){
-cart.push({name,price});
-document.getElementById('count').textContent=cart.length;
-alert('Продуктът е добавен!');
+// CART
+
+let cart = [];
+let english = false;
+
+function add(name, price) {
+  cart.push({
+    name: name,
+    price: price
+  });
+
+  updateCount();
+  alert(english ? 'Product added!' : 'Продуктът е добавен!');
 }
 
-function showCart(){
-let total=cart.reduce((s,p)=>s+p.price,0);
-let items=cart.map(p=>p.name+' - €'+p.price.toFixed(2)).join('\n');
-alert((items||'Количката е празна')+'\n\nОбщо: €'+total.toFixed(2));
+function updateCount() {
+  document.getElementById('count').textContent = cart.length;
 }
 
-function changeLang(){
-english=!english;
-document.getElementById('heading').textContent=english?'FEATURED PRODUCTS':'ПОПУЛЯРНИ ПРОДУКТИ';
-document.getElementById('subtitle').textContent=english?'Gaming Wallets • Gift Cards • Game Keys':'Gaming Wallets • Gift Cards • Game Keys';
-document.querySelectorAll('.card button').forEach(b=>b.textContent=english?'Add':'Добави');
-document.querySelector('.hero button').textContent=english?'SHOP NOW →':'РАЗГЛЕДАЙ →';
+function showCart() {
+  renderCart();
+
+  document.getElementById('cartModal').style.display = 'flex';
 }
+
+function closeCart() {
+  document.getElementById('cartModal').style.display = 'none';
+}
+
+function outsideClose(event) {
+  if (event.target.id === 'cartModal') {
+    closeCart();
+  }
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+
+  updateCount();
+  renderCart();
+}
+
+function renderCart() {
+
+  const items = document.getElementById('cartItems');
+  const totalElement = document.getElementById('cartTotal');
+
+  items.innerHTML = '';
+
+  let total = 0;
+
+  if (cart.length === 0) {
+
+    items.innerHTML = `
+      <div class="empty-cart">
+        ${english ? 'Your cart is empty.' : 'Количката е празна.'}
+      </div>
+    `;
+
+  }
+
+  cart.forEach((product, index) => {
+
+    total += product.price;
+
+    items.innerHTML += `
+      <div class="cart-item">
+
+        <div class="cart-item-info">
+          <strong>${product.name}</strong>
+          <span>€${product.price.toFixed(2)}</span>
+        </div>
+
+        <button class="remove-btn"
+          onclick="removeFromCart(${index})">
+          ${english ? 'Remove' : 'Премахни'}
+        </button>
+
+      </div>
+    `;
+
+  });
+
+  totalElement.textContent = '€' + total.toFixed(2);
+}
+
+// CHECKOUT
+
+function checkout() {
+
+  if (cart.length === 0) {
+    alert(english ? 'Your cart is empty!' : 'Количката е празна!');
+    return;
+  }
+
+  alert(
+    english
+      ? 'Checkout system is not connected yet!'
+      : 'Системата за поръчки все още не е свързана!'
+  );
+
+}
+
+// LANGUAGE
+
+function changeLang() {
+
+  english = !english;
+
+  document.getElementById('heading').textContent =
+    english ? 'POPULAR PRODUCTS' : 'ПОПУЛЯРНИ ПРОДУКТИ';
+
+  document.getElementById('heroSubtitle').textContent =
+    english
+      ? 'Gaming Wallets • Gift Cards • Game Keys'
+      : 'Gaming Wallets • Gift Cards • Game Keys';
+
+  document.getElementById('shopBtn').textContent =
+    english ? 'SHOP NOW →' : 'РАЗГЛЕДАЙ →';
+
+  document.getElementById('cartTitle').textContent =
+    english ? '🛒 My Cart' : '🛒 Моята количка';
+
+  document.getElementById('totalLabel').textContent =
+    english ? 'Total:' : 'Общо:';
+
+  document.getElementById('checkoutBtn').textContent =
+    english ? 'CHECKOUT' : 'ПОРЪЧАЙ';
+
+  document.getElementById('footerText').textContent =
+    english
+      ? 'YOUR DIGITAL WORLD. ONE DESTINATION.'
+      : 'ТВОЯТ ДИГИТАЛЕН СВЯТ. ЕДНА ДЕСТИНАЦИЯ.';
+
+  document.getElementById('langBtn').textContent =
+    english ? 'EN / BG' : 'BG / EN';
+
+  document.querySelectorAll('.add-btn').forEach(button => {
+    button.textContent = english ? 'Add' : 'Добави';
+  });
+
+  renderCart();
+}
+
 </script>
+
 </body>
 </html>
