@@ -1246,5 +1246,11 @@ updateLanguage();
 
 </script>
 
+<style>
+.password-wrap{position:relative;display:flow-root}.password-wrap>input{padding-right:48px!important;box-sizing:border-box;width:100%}.password-wrap>button.password-eye{position:absolute;right:8px;top:0;width:36px;height:40px;padding:8px;background:transparent;color:#a78bfa;border:0;box-shadow:none;display:grid;place-items:center}.password-wrap>input[hidden]+button{display:none}.password-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+(()=>{const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';const off='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9 5.4A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6 6.5C3.4 8.6 2 12 2 12s3.5 7 10 7a11 11 0 0 0 5-1.2"/></svg>';document.querySelectorAll('input[type="password"]').forEach(input=>{const wrap=document.createElement('div');wrap.className='password-wrap';input.before(wrap);wrap.append(input);const b=document.createElement('button');b.type='button';b.className='password-eye';wrap.append(b);function sync(){const shown=input.type==='text';b.innerHTML=shown?off:eye;const bg=typeof language!=='undefined'&&language==='bg';b.setAttribute('aria-label',shown?(bg?'Скрий паролата':'Hide password'):(bg?'Покажи паролата':'Show password'));b.setAttribute('aria-pressed',String(shown));b.title=b.getAttribute('aria-label');wrap.hidden=input.hidden;b.style.top=(input.offsetTop+(input.offsetHeight-40)/2)+'px';}b.addEventListener('click',()=>{input.type=input.type==='password'?'text':'password';sync();});new MutationObserver(sync).observe(input,{attributes:true,attributeFilter:['hidden','disabled']});new ResizeObserver(sync).observe(input);document.addEventListener('click',e=>{if(e.target.closest('[onclick="changeLanguage()"]'))sync();});sync();});})();
+</script>
 </body>
 </html>
