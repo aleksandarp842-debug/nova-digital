@@ -341,6 +341,8 @@ footer {
         padding: 60px 20px;
     }
 }
+
+.profile-wide{max-width:620px}.avatar{width:88px;height:88px;border-radius:50%;background:#30234e;border:2px solid #8b5cf6;display:grid;place-items:center;font-size:42px;margin:auto;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.avatar-grid,.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stats{grid-template-columns:repeat(3,1fr)}.stats div{background:#24243a;padding:12px 5px;text-align:center;border-radius:10px}.stats strong{display:block;color:#a78bfa;font-size:20px}.avatar-grid button{font-size:25px;padding:10px}.consent input{width:auto;margin-right:8px}.consent{display:block;font-size:13px;margin:10px 0}.profile-wide details{background:#202437;padding:12px;margin:10px 0;border-radius:8px}.profile-wide summary{cursor:pointer}.center{text-align:center}[hidden]{display:none!important}.muted{color:#aab0c4;font-size:13px}
 </style>
 </head>
 
@@ -508,6 +510,7 @@ footer {
         <h2 id="authTitle">Вход в профила</h2>
 
         <form id="authForm">
+<div id="registerFields" hidden><input id="regNick" minlength="3" maxlength="24" data-ph="nick"><p class="muted" data-t="draftNotice"></p></div>
 
             <input type="email"
                 id="email"
@@ -530,7 +533,8 @@ footer {
 
         </form>
 
-        <p style="text-align:center;color:#9098ae"
+        <button class="secondary full" id="forgotBtn" onclick="forgotPassword()" data-t="forgot"></button>
+<p style="text-align:center;color:#9098ae"
             data-t="or">или</p>
 
         <button class="google full"
@@ -555,38 +559,16 @@ footer {
 </div>
 
 <!-- USER PROFILE -->
-
-<div class="overlay" id="profileOverlay">
-
-    <div class="modal">
-
-        <button class="close"
-            onclick="closeProfile()">×</button>
-
-        <h2 data-t="profile">Моят профил</h2>
-
-        <div style="text-align:center;font-size:65px">
-            👤
-        </div>
-
-        <p data-t="emailLabel">Имейл адрес:</p>
-
-        <p id="profileEmail"></p>
-
-        <p id="profileMessage"
-            class="message"
-            role="status"></p>
-
-        <button class="full remove"
-            onclick="logout()"
-            data-t="logout">
-            Изход от профила
-        </button>
-
-    </div>
-
-</div>
-
+<div class="overlay" id="profileOverlay"><div class="modal profile-wide">
+<button class="close" onclick="closeProfile()">×</button><h2 data-t="profile"></h2>
+<div class="avatar" id="avatarPreview">👤</div><h2 id="displayNick"></h2><p class="center" id="profileEmail"></p><p class="center muted" id="joined"></p>
+<div class="stats"><div><strong id="orderCount">—</strong><span data-t="orders"></span></div><div><strong id="spent">—</strong><span data-t="spent"></span></div><div><strong id="bought">—</strong><span data-t="bought"></span></div></div>
+<details open><summary data-t="editProfile"></summary><form id="nickForm"><input id="nick" required minlength="3" maxlength="24" data-ph="nick"><button class="full" data-t="save"></button></form></details>
+<details><summary data-t="avatars"></summary><div class="avatar-grid" id="avatarGrid"></div><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="full" onclick="uploadAvatar()" data-t="upload"></button><button class="full secondary" onclick="chooseAvatar('default')" data-t="resetAvatar"></button></details>
+<details><summary data-t="history"></summary><div id="orderHistory"></div></details>
+<details id="passwordDetails"><summary data-t="changePassword"></summary><form id="changeForm"><input type="password" id="newPassword" minlength="8" required autocomplete="new-password" data-ph="newPassword"><input type="password" id="repeatPassword" minlength="8" required autocomplete="new-password" data-ph="repeatPassword"><input id="nonce" data-ph="nonce" autocomplete="one-time-code"><button type="button" class="secondary full" onclick="sendNonce()" data-t="sendCode"></button><button class="full" data-t="savePassword"></button></form></details>
+<details><summary data-t="privacy"></summary><p data-t="draftNotice"></p></details>
+<p id="profileMessage" class="message" role="status"></p><button class="full remove" onclick="logout()" data-t="logout"></button></div></div>
 <!-- SHOPPING CART -->
 
 <div class="cart-panel" id="cartPanel">
@@ -754,9 +736,11 @@ function updateLanguage() {
     document.getElementById("password").placeholder =
         t("password");
 
+    document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
     updateAuthMode();
     updateAccount();
     renderCart();
+    renderOrders();
 }
 
 // SHOPPING CART
@@ -907,6 +891,7 @@ function checkout() {
 let currentUser = null;
 
 let registerMode = false;
+let profile = null, orders = null, recovery = false, profileEpoch = 0;
 
 function openAccount() {
 
@@ -922,6 +907,7 @@ function openAccount() {
 
         document.getElementById("profileOverlay").style.display =
             "flex";
+        loadProfile();
 
     } else {
 
@@ -965,6 +951,10 @@ function toggleAuthMode() {
 }
 
 function updateAuthMode() {
+    document.getElementById('registerFields').hidden=!registerMode;
+    document.getElementById('regNick').required=registerMode;
+    document.getElementById('password').minLength=registerMode?8:1;
+    document.getElementById('forgotBtn').hidden=registerMode;
 
     document.getElementById("authTitle").textContent =
         registerMode ? t("registerTitle") : t("loginTitle");
@@ -1011,6 +1001,7 @@ document.getElementById("authForm")
         try {
 
             if (registerMode) {
+                if(document.getElementById("regNick").value.trim().length<3) throw new Error(t("nick"));
 
                 const {data, error} =
                     await db.auth.signUp({
@@ -1019,7 +1010,8 @@ document.getElementById("authForm")
                         password: password,
 
                         options: {
-                            emailRedirectTo: SITE_URL
+                            emailRedirectTo: SITE_URL,
+                            data: {nickname: document.getElementById("regNick").value.trim()}
                         }
 
                     });
@@ -1133,9 +1125,9 @@ db.auth.onAuthStateChange((event, session) => {
 
     updateAccount();
 
-    if (event === "SIGNED_OUT") {
-        closeProfile();
-    }
+    if (event === "SIGNED_OUT") { profileEpoch++; profile=null; orders=null; recovery=false; closeProfile(); document.getElementById('avatarPreview').textContent='👤'; }
+    if(event==='PASSWORD_RECOVERY'){ recovery=true; setTimeout(()=>{closeAuth();openAccount();document.getElementById('passwordDetails').open=true;},0); }
+    else if(event==='SIGNED_IN'||event==='INITIAL_SESSION'){if(currentUser) setTimeout(()=>{if(currentUser) loadProfile(true);},0);}
 
 });
 
@@ -1151,6 +1143,26 @@ document.addEventListener("keydown", event => {
     }
 
 });
+
+
+const $=id=>document.getElementById(id);
+const avatars={default:'👤',gamer:'🎮',ghost:'👻',robot:'🤖',skull:'💀',ninja:'🥷',thunder:'⚡',fire:'🔥',king:'👑'};
+const extraTranslations={
+bg:{nick:'Никнейм (3–24 символа)',forgot:'Забравена парола?',orders:'Поръчки',spent:'Похарчени',bought:'Продукти',editProfile:'Редактирай профила',save:'Запази',avatars:'Избери или качи аватар',upload:'Качи снимка',resetAvatar:'Стандартен аватар',history:'История на поръчките',changePassword:'Промени паролата',newPassword:'Нова парола (мин. 8 символа)',repeatPassword:'Повтори паролата',nonce:'Код от имейла (ако е необходим)',sendCode:'Изпрати код за потвърждение',savePassword:'Запази паролата',privacy:'Условия и поверителност',draftNotice:'Тестова версия. Общите условия и политиката за поверителност още не са публикувани. Не се извършват реални покупки.',saved:'Запазено!',noOrders:'Няма поръчки.',unavailable:'Данните не са достъпни.',joined:'Член от ',fileError:'Избери PNG, JPG или WEBP до 2 MB.',mismatch:'Паролите не съвпадат.',resetSent:'Ако имейлът е регистриран, провери пощата си.',enterEmail:'Въведи имейла си първо.',codeSent:'Провери имейла си за код.',complete:'Избери никнейм, за да завършиш профила.',pending:'Очаква плащане',paid:'Платена',completed:'Завършена',cancelled:'Отказана',refunded:'Възстановена'},
+en:{nick:'Nickname (3–24 characters)',forgot:'Forgot password?',orders:'Orders',spent:'Spent',bought:'Products',editProfile:'Edit profile',save:'Save',avatars:'Choose or upload avatar',upload:'Upload photo',resetAvatar:'Default avatar',history:'Order history',changePassword:'Change password',newPassword:'New password (min. 8 characters)',repeatPassword:'Repeat password',nonce:'Email code (if required)',sendCode:'Send verification code',savePassword:'Save password',privacy:'Terms and privacy',draftNotice:'Test version. Terms and privacy policy are not published yet. No real purchases.',saved:'Saved!',noOrders:'No orders.',unavailable:'Data unavailable.',joined:'Member since ',fileError:'Choose PNG, JPG or WEBP up to 2 MB.',mismatch:'Passwords do not match.',resetSent:'If the email is registered, check your inbox.',enterEmail:'Enter your email first.',codeSent:'Check your email for a code.',complete:'Choose a nickname to complete your profile.',pending:'Pending',paid:'Paid',completed:'Completed',cancelled:'Cancelled',refunded:'Refunded'}};
+Object.assign(translations.bg,extraTranslations.bg);Object.assign(translations.en,extraTranslations.en);
+function pm(msg,bad=false){$('profileMessage').textContent=msg;$('profileMessage').style.color=bad?'#f87171':'#4ade80';}
+function renderOrders(){if(!$('orderHistory'))return;const el=$('orderHistory');el.replaceChildren();if(!orders){for(const id of ['orderCount','spent','bought'])$(id).textContent='—';el.textContent=t('unavailable');return;}const paid=orders.filter(o=>['paid','completed'].includes(o.status));$('orderCount').textContent=orders.length;$('spent').textContent='€'+paid.reduce((n,o)=>n+Number(o.total_amount),0).toFixed(2);$('bought').textContent=paid.reduce((n,o)=>n+o.product_count,0);if(!orders.length)el.textContent=t('noOrders');for(const o of orders){const p=document.createElement('p');p.textContent=new Date(o.created_at).toLocaleDateString(language==='bg'?'bg-BG':'en-GB')+' · €'+Number(o.total_amount).toFixed(2)+' · '+(t(o.status)||o.status);el.append(p);}}
+async function loadProfile(auto=false){if(!currentUser)return;const user=currentUser, epoch=++profileEpoch;try{const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(epoch!==profileEpoch||currentUser?.id!==user.id)return;profile=data;const nick=data?.nickname||user.user_metadata?.nickname||'';$('nick').value=nick;$('displayNick').textContent=nick||t('profile');$('joined').textContent=t('joined')+new Date(user.created_at).toLocaleDateString(language==='bg'?'bg-BG':'en-GB');await renderAvatar();if(epoch!==profileEpoch)return;if(auto&&!data?.nickname&&!recovery){closeAuth();$('profileOverlay').style.display='flex';pm(t('complete'));}const result=await db.from('orders').select('id,total_amount,product_count,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false});if(epoch!==profileEpoch)return;orders=result.error?null:result.data;renderOrders();}catch(e){if(epoch===profileEpoch)pm(e.message,true);}}
+async function renderAvatar(){const el=$('avatarPreview'),value=profile?.avatar||'default',uid=currentUser?.id;el.textContent=avatars[value]||avatars.default;if(uid&&value.startsWith(uid+'/')){const {data,error}=await db.storage.from('avatars').createSignedUrl(value,300);if(!error&&currentUser?.id===uid&&profile?.avatar===value){const img=document.createElement('img');img.alt='Avatar';img.src=data.signedUrl;el.replaceChildren(img);}}}
+async function saveProfile(fields){if(!currentUser)throw new Error(t('login'));const uid=currentUser.id;const {data,error}=await db.from('profiles').upsert({id:uid,...fields,updated_at:new Date().toISOString()},{onConflict:'id'}).select().single();if(error)throw error;if(currentUser?.id!==uid)return;profile=data;$('displayNick').textContent=data.nickname||t('profile');await renderAvatar();pm(t('saved'));}
+$('nickForm').onsubmit=async e=>{e.preventDefault();try{const nickname=$('nick').value.trim();if(nickname.length<3||nickname.length>24)throw new Error(t('nick'));await saveProfile({nickname});}catch(e){pm(e.message,true);}};
+async function chooseAvatar(value){try{await saveProfile({avatar:value});}catch(e){pm(e.message,true);}}
+for(const [key,emoji] of Object.entries(avatars)){if(key==='default')continue;const b=document.createElement('button');b.textContent=emoji;b.title=key;b.onclick=()=>chooseAvatar(key);$('avatarGrid').append(b);}
+async function uploadAvatar(){const f=$('avatarFile').files[0],uid=currentUser?.id;if(!uid)return;if(!f||f.size>2097152||!['image/png','image/jpeg','image/webp'].includes(f.type)){pm(t('fileError'),true);return;}try{const path=uid+'/avatar';const {error}=await db.storage.from('avatars').upload(path,f,{upsert:true,contentType:f.type,cacheControl:'0'});if(error)throw error;if(currentUser?.id!==uid)return;await saveProfile({avatar:path});$('avatarFile').value='';}catch(e){pm(e.message,true);}}
+async function forgotPassword(){const email=$('email').value.trim();if(!email||!$('email').checkValidity()){showMessage(t('enterEmail'),true);return;}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});if(error)throw error;showMessage(t('resetSent'));}catch(e){showMessage(e.message,true);}}
+async function sendNonce(){try{const {error}=await db.auth.reauthenticate();if(error)throw error;pm(t('codeSent'));}catch(e){pm(e.message,true);}}
+$('changeForm').onsubmit=async e=>{e.preventDefault();const p=$('newPassword').value;if(p!==$('repeatPassword').value){pm(t('mismatch'),true);return;}try{const nonce=$('nonce').value.trim();const {error}=await db.auth.updateUser({password:p,...(nonce?{nonce}:{})});if(error)throw error;recovery=false;$('changeForm').reset();pm(t('saved'));}catch(e){pm(e.message,true);}};
 
 // START WEBSITE
 
