@@ -350,7 +350,7 @@ body.locked #authOverlay {background:#080b14;backdrop-filter:none}
 body.locked #gateLoading {display:block}
 .gate-brand {text-align:center;color:#a78bfa;font-size:22px;font-weight:bold;margin:0 0 20px}
 body:not(.locked) .gate-brand {display:none}
-.otp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.otp-grid input{text-align:center;padding:12px 0;font-size:24px}.otp-mail{overflow-wrap:anywhere;color:#a78bfa;text-align:center}body.verifying #authOverlay{display:none!important}body.verifying #otpOverlay{display:flex}#otpOverlay{background:#080b14}</style>
+.otp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.otp-grid input{text-align:center;padding:12px 0;font-size:24px}.otp-mail{overflow-wrap:anywhere;color:#a78bfa;text-align:center}body.verifying #authOverlay{display:none!important}body.verifying #otpOverlay{display:flex}#otpOverlay{background:#080b14}body.recovering #authOverlay,body.recovering #otpOverlay,body.recovering #profileOverlay{display:none!important}body.recovering #resetOverlay{display:flex!important}#resetOverlay{background:#080b14}</style>
 </head>
 
 <body class="locked">
@@ -567,7 +567,7 @@ body:not(.locked) .gate-brand {display:none}
 
 </div>
 
-<div class="overlay" id="otpOverlay"><div class="modal"><div class="gate-brand">NOVA DIGITAL <button type="button" class="secondary" onclick="changeLanguage()">BG / EN</button></div><h2 data-t="otpTitle"></h2><p class="center" data-t="otpIntro"></p><p id="otpEmail" class="otp-mail"></p><form id="otpForm"><div class="otp-grid" id="otpDigits"><input aria-label="Digit 1" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="one-time-code"><input aria-label="Digit 2" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 3" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 4" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 5" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 6" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></div><button class="full" id="otpSubmit" data-t="otpVerify"></button></form><button class="secondary full" id="otpResend" onclick="resendOtp()" data-t="otpResend"></button><button class="secondary full" onclick="leaveOtp()" data-t="otpBack"></button><p class="message" id="otpMessage" role="status"></p></div></div>
+<div class="overlay" id="resetOverlay"><div class="modal"><div class="gate-brand">NOVA DIGITAL <button type="button" class="secondary" onclick="changeLanguage()">BG / EN</button></div><h2 data-t="resetTitle"></h2><p data-t="resetIntro"></p><form id="resetForm"><input id="resetNew" type="password" minlength="8" required autocomplete="new-password" data-ph="newPassword"><input id="resetRepeat" type="password" minlength="8" required autocomplete="new-password" data-ph="repeatPassword"><button id="resetSubmit" class="full" data-t="savePassword" disabled></button></form><button id="resetCancel" class="secondary full" onclick="finishRecovery()" data-t="resetCancel"></button><p id="resetMessage" role="status"></p></div></div><div class="overlay" id="otpOverlay"><div class="modal"><div class="gate-brand">NOVA DIGITAL <button type="button" class="secondary" onclick="changeLanguage()">BG / EN</button></div><h2 data-t="otpTitle"></h2><p class="center" data-t="otpIntro"></p><p id="otpEmail" class="otp-mail"></p><form id="otpForm"><div class="otp-grid" id="otpDigits"><input aria-label="Digit 1" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="one-time-code"><input aria-label="Digit 2" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 3" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 4" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 5" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"><input aria-label="Digit 6" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></div><button class="full" id="otpSubmit" data-t="otpVerify"></button></form><button class="secondary full" id="otpResend" onclick="resendOtp()" data-t="otpResend"></button><button class="secondary full" onclick="leaveOtp()" data-t="otpBack"></button><p class="message" id="otpMessage" role="status"></p></div></div>
 <!-- USER PROFILE -->
 <div class="overlay" id="profileOverlay"><div class="modal profile-wide">
 <button class="close" onclick="closeProfile()">×</button><h2 data-t="profile"></h2>
@@ -630,6 +630,9 @@ const SUPABASE_KEY =
 const SITE_URL =
     "https://aleksandarp842-debug.github.io/nova-digital/";
 
+const recoveryKey = 'novaPasswordRecovery';
+const recoveryLink = new URLSearchParams(location.hash.slice(1)).get('type') === 'recovery' || new URLSearchParams(location.search).get('reset') === '1';
+if (recoveryLink) localStorage.setItem(recoveryKey, '1');
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
@@ -901,9 +904,10 @@ function checkout() {
 let currentUser = null;
 
 let registerMode = false;
-let profile = null, orders = null, recovery = false, profileEpoch = 0;
+let profile = null, orders = null, recovery = localStorage.getItem(recoveryKey) === "1", profileEpoch = 0;
 
 function openAccount() {
+    if (recovery) return;
 
     closeCart();
 
@@ -1144,12 +1148,13 @@ function updateAccount() {
 db.auth.onAuthStateChange((event, session) => {
 
     currentUser = session ? session.user : null;
-
+    if (event === 'PASSWORD_RECOVERY') { recovery = true; localStorage.setItem(recoveryKey,'1'); }
+    if (event === 'SIGNED_OUT') { recovery = false; localStorage.removeItem(recoveryKey); }
     updateAccount();
     syncGate();
 
     if (event === "SIGNED_OUT") { profileEpoch++; profile=null; orders=null; recovery=false; closeProfile(); document.getElementById('avatarPreview').textContent='👤'; }
-    if(event==='PASSWORD_RECOVERY'){ recovery=true; setTimeout(()=>{closeAuth();openAccount();document.getElementById('passwordDetails').open=true;},0); }
+    if(recovery){ return; }
     else if(event==='SIGNED_IN'||event==='INITIAL_SESSION'){if(currentUser) setTimeout(()=>{if(currentUser) loadProfile(true);},0);}
 
 });
@@ -1185,7 +1190,7 @@ $('nickForm').onsubmit=async e=>{e.preventDefault();try{const nickname=$('nick')
 async function chooseAvatar(value){try{await saveProfile({avatar:value});}catch(e){pm(e.message,true);}}
 for(const [key,emoji] of Object.entries(avatars)){if(key==='default')continue;const b=document.createElement('button');b.textContent=emoji;b.title=key;b.onclick=()=>chooseAvatar(key);$('avatarGrid').append(b);}
 async function uploadAvatar(){const f=$('avatarFile').files[0],uid=currentUser?.id;if(!uid)return;if(!f||f.size>2097152||!['image/png','image/jpeg','image/webp'].includes(f.type)){pm(t('fileError'),true);return;}try{const path=uid+'/avatar';const {error}=await db.storage.from('avatars').upload(path,f,{upsert:true,contentType:f.type,cacheControl:'0'});if(error)throw error;if(currentUser?.id!==uid)return;await saveProfile({avatar:path});$('avatarFile').value='';}catch(e){pm(e.message,true);}}
-async function forgotPassword(){const email=$('email').value.trim();if(!email||!$('email').checkValidity()){showMessage(t('enterEmail'),true);return;}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});if(error)throw error;showMessage(t('resetSent'));}catch(e){showMessage(e.message,true);}}
+async function forgotPassword(){const email=$('email').value.trim();if(!email||!$('email').checkValidity()){showMessage(t('enterEmail'),true);return;}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL+'?reset=1'});if(error)throw error;showMessage(t('resetSent'));}catch(e){showMessage(e.message,true);}}
 async function sendNonce(){try{const {error}=await db.auth.reauthenticate();if(error)throw error;pm(t('codeSent'));}catch(e){pm(e.message,true);}}
 $('changeForm').onsubmit=async e=>{e.preventDefault();const p=$('newPassword').value;if(p!==$('repeatPassword').value){pm(t('mismatch'),true);return;}try{const nonce=$('nonce').value.trim();const {error}=await db.auth.updateUser({password:p,...(nonce?{nonce}:{})});if(error)throw error;recovery=false;$('changeForm').reset();pm(t('saved'));}catch(e){pm(e.message,true);}};
 
@@ -1193,6 +1198,14 @@ $('changeForm').onsubmit=async e=>{e.preventDefault();const p=$('newPassword').v
 Object.assign(translations.bg,{gateIntro:'Влез или създай профил, за да разгледаш магазина.'});
 Object.assign(translations.en,{gateIntro:'Sign in or create an account to browse the store.'});
 function syncGate(){
+ if(recovery){
+ document.body.classList.add('locked','recovering');
+ document.body.classList.remove('verifying');
+ closeCart();closeProfile();
+ $('resetSubmit').disabled=!currentUser;
+ return;
+ }
+ document.body.classList.remove('recovering');
  const locked=!currentUser;
  if(!locked) document.body.classList.remove("verifying");
  document.body.classList.toggle('locked',locked);
@@ -1212,6 +1225,23 @@ digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/
 $('otpForm').onsubmit=async e=>{e.preventDefault();const token=digits.map(d=>d.value).join('');if(!/^[0-9]{6}$/.test(token)||!otpEmail)return;$('otpSubmit').disabled=true;try{const {data,error}=await db.auth.verifyOtp({email:otpEmail,token,type:'email'});if(error)throw error;if(!data.session)throw new Error(t('otpInvalid'));document.body.classList.remove('verifying');clearInterval(otpTimer);closeAuth();}catch(e){otpMsg(t('otpInvalid'),true);}finally{$('otpSubmit').disabled=false;}};
 async function resendOtp(){if(!otpEmail||Date.now()<otpUntil)return;otpUntil=Date.now()+60000;otpTick();try{const {error}=await db.auth.resend({type:'signup',email:otpEmail});if(error)throw error;otpMsg(t('otpSent'));}catch(e){otpMsg(e.message,true);}}
 
+Object.assign(translations.bg,{resetTitle:'Създай нова парола',resetIntro:'Задай нова парола, за да продължиш. Ако линкът е изтекъл, върни се към входа и поискай нов.',resetCancel:'Отказ и връщане към входа'});
+Object.assign(translations.en,{resetTitle:'Create a new password',resetIntro:'Set a new password to continue. If the link expired, return to login and request another.',resetCancel:'Cancel and return to login'});
+function resetMessage(msg){$('resetMessage').textContent=msg;}
+let resetBusy=false;
+async function finishRecovery(){
+ if(resetBusy)return;
+ resetBusy=true; $('resetCancel').disabled=true; $('resetSubmit').disabled=true;
+ try{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;
+ currentUser=null; recovery=false;localStorage.removeItem(recoveryKey);location.replace(SITE_URL);
+ }catch(e){resetMessage(e.message);resetBusy=false;$('resetCancel').disabled=false;$('resetSubmit').disabled=!currentUser;}
+}
+$('resetForm').onsubmit=async e=>{e.preventDefault();if(resetBusy||!currentUser||!recovery)return;const password=$('resetNew').value;if(password!==$('resetRepeat').value){resetMessage(t('mismatch'));return;}
+ resetBusy=true;$('resetSubmit').disabled=true;$('resetCancel').disabled=true;
+ try{const {error}=await db.auth.updateUser({password});if(error)throw error;$('resetForm').reset();resetBusy=false;await finishRecovery();}
+ catch(e){resetMessage(e.message);resetBusy=false;$('resetSubmit').disabled=false;$('resetCancel').disabled=false;}
+};
+if(recovery)document.body.classList.add('recovering');
 updateLanguage();
 
 </script>
