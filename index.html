@@ -351,7 +351,9 @@ body.locked #gateLoading {display:block}
 .gate-brand {text-align:center;color:#a78bfa;font-size:22px;font-weight:bold;margin:0 0 20px}
 body:not(.locked) .gate-brand {display:none}
 .otp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.otp-grid input{text-align:center;padding:12px 0;font-size:24px}.otp-mail{overflow-wrap:anywhere;color:#a78bfa;text-align:center}body.verifying #authOverlay{display:none!important}body.verifying #otpOverlay{display:flex}#otpOverlay{background:#080b14}body.recovering #authOverlay,body.recovering #otpOverlay,body.recovering #profileOverlay{display:none!important}body.recovering #resetOverlay{display:flex!important}#resetOverlay{background:#080b14}</style>
-</head>
+<style>
+header{padding:12px max(5%,20px);background:#10101c}.logo{font-size:21px;letter-spacing:1px}.logo img{width:48px;height:48px}.hero{max-width:1250px;margin:28px auto 0;padding:72px 48px;text-align:left;border:1px solid #44306b;border-radius:24px;background:radial-gradient(ellipse at 85% 20%,#6632ad80,transparent 55%),repeating-linear-gradient(125deg,transparent 0 42px,#a78bfa0a 43px 44px),linear-gradient(110deg,#16132b,#24123f);overflow:hidden}.hero h1{max-width:850px;letter-spacing:-2px;line-height:1.05}.hero-kicker{color:#c4b5fd;font-size:12px;font-weight:bold;letter-spacing:3px;margin-bottom:20px}.hero button{padding:15px 25px}.section h2{text-align:left;margin:0 0 24px}.shop-tools{display:flex;gap:12px;margin-bottom:16px}.shop-tools input,.shop-tools select{background:#131827;border:1px solid #34354c;border-radius:10px;color:white;padding:13px;font:inherit;min-width:0}.shop-tools input{flex:1}.categories{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}.categories button{background:#181b2b;border:1px solid #34354c}.categories button[aria-pressed=true]{background:#7c3aed;border-color:#a78bfa}.product{border-radius:18px}.product-info h3{margin:0;font-size:18px}.product[hidden],#shopEmpty[hidden]{display:none!important}.product-image{font-size:clamp(16px,2vw,26px)}.products{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:950px){.hero{margin:20px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.hero{padding:36px 22px;margin:12px}.hero h1{font-size:36px}.shop-tools{flex-direction:column}.products{grid-template-columns:1fr}.section{padding:25px 16px}.logo{font-size:17px}}@media(prefers-reduced-motion:reduce){.product,button{transition:none}}
+</style></head>
 
 <body class="locked">
 <div id="gateLoading" style="padding:40px;text-align:center">NOVA DIGITAL · …</div>
@@ -387,7 +389,7 @@ body:not(.locked) .gate-brand {display:none}
 
 <section class="hero">
 
-    <h1>NOVA DIGITAL</h1>
+    <div class="hero-kicker">NOVA DIGITAL / GAMING STORE</div><h1 data-t="heroTitle">Твоят свят. Твоята игра.</h1>
 
     <p data-t="subtitle">
         Твоят магазин за гейминг и дигитални продукти
@@ -407,7 +409,7 @@ body:not(.locked) .gate-brand {display:none}
 
     <h2 data-t="products">Нашите продукти</h2>
 
-    <div class="products">
+    <div class="shop-tools"><input id="shopSearch" type="search" data-ph="searchProducts" placeholder="Търси продукт" aria-label="Search products"><select id="shopSort" aria-label="Sort products"><option value="default" data-t="sortDefault">По подразбиране</option><option value="low" data-t="sortLow">Цена: ниска към висока</option><option value="high" data-t="sortHigh">Цена: висока към ниска</option></select></div><div class="categories" aria-label="Categories"><button type="button" data-category="all" data-t="allProducts" aria-pressed="true">Всички</button><button type="button" data-category="0">Steam</button><button type="button" data-category="1">PlayStation</button><button type="button" data-category="2">Xbox</button><button type="button" data-category="3">PC Games</button></div><p id="shopEmpty" data-t="noResults" hidden>Няма намерени продукти.</p><div class="products">
 
         <!-- STEAM -->
 
@@ -656,6 +658,7 @@ let language =
 const translations = {
 
     bg: {
+        heroTitle:"Твоят свят. Твоята игра.", searchProducts:"Търси продукт…", sortDefault:"По подразбиране", sortLow:"Цена: ниска към висока", sortHigh:"Цена: висока към ниска", allProducts:"Всички", noResults:"Няма намерени продукти.",
         subtitle: "Твоят магазин за гейминг и дигитални продукти",
         shopNow: "Разгледай продуктите",
         products: "Нашите продукти",
@@ -687,6 +690,7 @@ const translations = {
     },
 
     en: {
+        heroTitle:"Your world. Your game.", searchProducts:"Search products…", sortDefault:"Default order", sortLow:"Price: low to high", sortHigh:"Price: high to low", allProducts:"All", noResults:"No products found.",
         subtitle: "Your store for gaming and digital products",
         shopNow: "Browse products",
         products: "Our products",
@@ -1252,5 +1256,7 @@ updateLanguage();
 <script>
 (()=>{const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';const off='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9 5.4A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6 6.5C3.4 8.6 2 12 2 12s3.5 7 10 7a11 11 0 0 0 5-1.2"/></svg>';document.querySelectorAll('input[type="password"]').forEach(input=>{const wrap=document.createElement('div');wrap.className='password-wrap';input.before(wrap);wrap.append(input);const b=document.createElement('button');b.type='button';b.className='password-eye';wrap.append(b);function sync(){const shown=input.type==='text';b.innerHTML=shown?off:eye;const bg=typeof language!=='undefined'&&language==='bg';b.setAttribute('aria-label',shown?(bg?'Скрий паролата':'Hide password'):(bg?'Покажи паролата':'Show password'));b.setAttribute('aria-pressed',String(shown));b.title=b.getAttribute('aria-label');wrap.hidden=input.hidden;b.style.top=(input.offsetTop+(input.offsetHeight-40)/2)+'px';}b.addEventListener('click',()=>{input.type=input.type==='password'?'text':'password';sync();});new MutationObserver(sync).observe(input,{attributes:true,attributeFilter:['hidden','disabled']});new ResizeObserver(sync).observe(input);document.addEventListener('click',e=>{if(e.target.closest('[onclick="changeLanguage()"]'))sync();});sync();});})();
 </script>
-</body>
+<script>
+(()=>{const grid=document.querySelector('#shop .products'),cards=Array.from(grid.querySelectorAll('.product')),search=document.getElementById('shopSearch'),sort=document.getElementById('shopSort'),buttons=Array.from(document.querySelectorAll('.categories button'));let category='all';function filter(){const q=search.value.trim().toLowerCase();let count=0;const indices=cards.map((_,i)=>i);if(sort.value!=='default')indices.sort((a,b)=>(products[a].price-products[b].price)*(sort.value==='low'?1:-1));for(const i of indices){const card=cards[i];card.hidden=!( (category==='all'||category===String(i))&&products[i].name.toLowerCase().includes(q));if(!card.hidden)count++;grid.append(card);}document.getElementById('shopEmpty').hidden=count!==0;}search.addEventListener('input',filter);sort.addEventListener('change',filter);buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter();}));filter();})();
+</script></body>
 </html>
