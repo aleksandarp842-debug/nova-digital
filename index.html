@@ -1225,8 +1225,8 @@ digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/
 $('otpForm').onsubmit=async e=>{e.preventDefault();const token=digits.map(d=>d.value).join('');if(!/^[0-9]{6}$/.test(token)||!otpEmail)return;$('otpSubmit').disabled=true;try{const {data,error}=await db.auth.verifyOtp({email:otpEmail,token,type:'email'});if(error)throw error;if(!data.session)throw new Error(t('otpInvalid'));document.body.classList.remove('verifying');clearInterval(otpTimer);closeAuth();}catch(e){otpMsg(t('otpInvalid'),true);}finally{$('otpSubmit').disabled=false;}};
 async function resendOtp(){if(!otpEmail||Date.now()<otpUntil)return;otpUntil=Date.now()+60000;otpTick();try{const {error}=await db.auth.resend({type:'signup',email:otpEmail});if(error)throw error;otpMsg(t('otpSent'));}catch(e){otpMsg(e.message,true);}}
 
-Object.assign(translations.bg,{resetTitle:'Създай нова парола',resetIntro:'Задай нова парола, за да продължиш. Ако линкът е изтекъл, върни се към входа и поискай нов.',resetCancel:'Отказ и връщане към входа'});
-Object.assign(translations.en,{resetTitle:'Create a new password',resetIntro:'Set a new password to continue. If the link expired, return to login and request another.',resetCancel:'Cancel and return to login'});
+Object.assign(translations.bg,{resetTitle:'Създай нова парола',resetIntro:'Създай нова парола.',resetCancel:'Отказ и връщане към входа'});
+Object.assign(translations.en,{resetTitle:'Create a new password',resetIntro:'Create a new password.',resetCancel:'Cancel and return to login'});
 function resetMessage(msg){$('resetMessage').textContent=msg;}
 let resetBusy=false;
 async function finishRecovery(){
