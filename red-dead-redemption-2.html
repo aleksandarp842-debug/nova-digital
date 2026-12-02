@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Red Dead Redemption 2 | NOVA DIGITAL</title>
+
+<meta name="description" content="Разгледай Red Dead Redemption 2, информация за играта и системни изисквания в NOVA DIGITAL.">
+
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 6%;
+    background: #101522;
+    border-bottom: 1px solid #252c40;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 55px;
+}
+
+button, .back {
+    background: #7c3aed;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover, .back:hover {
+    background: #9254ff;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: flex-end;
+    padding: 50px 7%;
+    background:
+        linear-gradient(
+            to top,
+            #080b14,
+            transparent 120%
+        ),
+        url("rdr2-banner.jpg") center/cover,
+        #32121a;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 65px);
+    margin: 15px 0;
+    max-width: 800px;
+}
+
+.tag {
+    color: #c4b5fd;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero p {
+    color: #d1d5db;
+    font-size: 19px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 5%;
+}
+
+.product {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.cover {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid #30364a;
+}
+
+.panel {
+    background: #141827;
+    padding: 28px;
+    border: 1px solid #292e42;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.8;
+    color: #c5c8d3;
+}
+
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.details span {
+    background: #25213a;
+    color: #c4b5fd;
+    padding: 9px 15px;
+    border-radius: 8px;
+}
+
+.status {
+    color: #c4b5fd;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.unavailable {
+    width: 100%;
+    background: #302544;
+    color: #b7a4d5;
+    cursor: not-allowed;
+}
+
+.unavailable:hover {
+    background: #302544;
+}
+
+.requirements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.spec {
+    background: #0c101c;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.spec h3 {
+    color: #a78bfa;
+}
+
+.spec p {
+    font-size: 14px;
+    border-bottom: 1px solid #252c40;
+    padding-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid #252c40;
+    color: #888da0;
+}
+
+@media (max-width: 700px) {
+
+    .product {
+        grid-template-columns: 1fr;
+    }
+
+    .cover {
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .requirements {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 30px 5%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a class="logo" href="./">
+        <img src="logo.svg" alt="ND">
+        NOVA DIGITAL
+    </a>
+
+    <div>
+        <button onclick="changeLanguage()" id="language">
+            EN
+        </button>
+
+        <a class="back" href="./" data-bg="Към магазина" data-en="Back to store">
+            Към магазина
+        </a>
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <div>
+
+        <div class="tag"
+             data-bg="ПРИКЛЮЧЕНИЕ В ДИВИЯ ЗАПАД"
+             data-en="A WILD WEST ADVENTURE">
+            ПРИКЛЮЧЕНИЕ В ДИВИЯ ЗАПАД
+        </div>
+
+        <h1>Red Dead Redemption 2</h1>
+
+        <p data-bg="Един свят. Една банда. Последен шанс за свобода."
+           data-en="One world. One gang. One last chance for freedom.">
+            Един свят. Една банда. Последен шанс за свобода.
+        </p>
+
+    </div>
+
+</section>
+
+<main class="container">
+
+    <div class="product">
+
+        <img class="cover"
+             src="rdr2-cover.jpg"
+             alt="Red Dead Redemption 2">
+
+        <div class="panel">
+
+            <h2>Red Dead Redemption 2</h2>
+
+            <div class="details">
+                <span>PC</span>
+                <span>Action</span>
+                <span>Adventure</span>
+                <span>Open World</span>
+            </div>
+
+            <p>
+                <strong>Rockstar Games</strong>
+            </p>
+
+            <p data-bg="Изследвай огромен отворен свят, изпълнен с приключения, опасности и незабравими истории."
+               data-en="Explore a massive open world filled with adventure, danger and unforgettable stories.">
+                Изследвай огромен отворен свят, изпълнен с приключения, опасности и незабравими истории.
+            </p>
+
+            <div class="status"
+                 data-bg="Очаквайте скоро"
+                 data-en="Coming soon">
+                Очаквайте скоро
+            </div>
+
+            <button class="unavailable"
+                    disabled
+                    data-bg="Все още не е налична"
+                    data-en="Not available yet">
+                Все още не е налична
+            </button>
+
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2 data-bg="За играта" data-en="About the game">
+            За играта
+        </h2>
+
+        <p data-bg="Америка, 1899 година. Ерата на Дивия запад приключва. Артър Морган и бандата на Ван дер Линде са принудени да бягат от закона. Докато федерални агенти и ловци на глави ги преследват, Артър трябва да избира между собствените си убеждения и лоялността към бандата."
+           data-en="America, 1899. The Wild West era is coming to an end. Arthur Morgan and the Van der Linde gang are forced to flee the law. Pursued by federal agents and bounty hunters, Arthur must choose between his own ideals and loyalty to the gang.">
+
+            Америка, 1899 година. Ерата на Дивия запад приключва. Артър Морган и бандата на Ван дер Линде са принудени да бягат от закона. Докато федерални агенти и ловци на глави ги преследват, Артър трябва да избира между собствените си убеждения и лоялността към бандата.
+
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 data-bg="Информация за играта"
+            data-en="Game information">
+            Информация за играта
+        </h2>
+
+        <p data-bg="Разработчик: Rockstar Games"
+           data-en="Developer: Rockstar Games">
+            Разработчик: Rockstar Games
+        </p>
+
+        <p data-bg="Издател: Rockstar Games"
+           data-en="Publisher: Rockstar Games">
+            Издател: Rockstar Games
+        </p>
+
+        <p data-bg="Дата на излизане за PC: 5 ноември 2019"
+           data-en="PC release date: November 5, 2019">
+            Дата на излизане за PC: 5 ноември 2019
+        </p>
+
+        <p data-bg="Възрастово ограничение: PEGI 18"
+           data-en="Age rating: PEGI 18">
+            Възрастово ограничение: PEGI 18
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 data-bg="Системни изисквания"
+            data-en="System requirements">
+            Системни изисквания
+        </h2>
+
+        <div class="requirements">
+
+            <div class="spec">
+
+                <h3 data-bg="Минимални" data-en="Minimum">
+                    Минимални
+                </h3>
+
+                <p>OS: Windows 10 64-bit</p>
+                <p>CPU: Intel Core i5-2500K / AMD FX-6300</p>
+                <p>RAM: 8 GB</p>
+                <p>GPU: GTX 770 2 GB / Radeon R9 280 3 GB</p>
+                <p>Storage: 150 GB</p>
+
+            </div>
+
+            <div class="spec">
+
+                <h3 data-bg="Препоръчителни"
+                    data-en="Recommended">
+                    Препоръчителни
+                </h3>
+
+                <p>OS: Windows 10 64-bit</p>
+                <p>CPU: Intel Core i7-4770K / AMD Ryzen 5 1500X</p>
+                <p>RAM: 12 GB</p>
+                <p>GPU: GTX 1060 6 GB / Radeon RX 480 4 GB</p>
+                <p>Storage: 150 GB</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 NOVA DIGITAL
+    <p data-bg="Демонстрационна продуктова страница."
+       data-en="Demo product page.">
+        Демонстрационна продуктова страница.
+    </p>
+</footer>
+
+<script>
+
+let language = localStorage.getItem("novaLanguage") || "bg";
+
+if (language !== "bg" && language !== "en") {
+    language = "bg";
+}
+
+function updateLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-bg][data-en]")
+        .forEach(element => {
+            element.textContent = element.dataset[language];
+        });
+
+    document.getElementById("language").textContent =
+        language === "bg" ? "EN" : "BG";
+
+    localStorage.setItem("novaLanguage", language);
+
+}
+
+function changeLanguage() {
+
+    language = language === "bg" ? "en" : "bg";
+
+    updateLanguage();
+
+}
+
+updateLanguage();
+
+</script>
+
+</body>
+</html>
