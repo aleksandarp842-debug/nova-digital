@@ -423,10 +423,19 @@ html.nova-christmas header .logo::after {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 38'%3E%3Cpath d='M5 27Q10 1 29 5Q39 7 42 21L34 23Q28 13 25 27Z' fill='%23d92342' stroke='%239f1239' stroke-width='1.5'/%3E%3Crect x='3' y='24' width='29' height='9' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='41' cy='22' r='6' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media(max-width:520px){html.nova-christmas header .logo::after{width:29px;height:24px;top:-5px}}
-</style>
-    <style>
+<style>
+html.nova-christmas body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+html.nova-christmas footer {
+    margin-top: auto;
+}
+
 html.nova-christmas body::after {
-    bottom: 105px;
+    bottom: 90px;
 }
 </style>
 </head>
