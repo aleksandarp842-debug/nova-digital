@@ -14,7 +14,7 @@
     theme.id = "novaSeasonTheme";
 
     theme.href = isChristmas
-        ? "nova-background.css"
+        ? "nova-background.css?v=131"
         : "nova-ambient.css";
 
     document.head.appendChild(theme);
