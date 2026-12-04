@@ -8,7 +8,7 @@
 
 <meta name="description" content="Разгледай Hades, снимки, информация за играта и системни изисквания в NOVA DIGITAL.">
 
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <style>
 
@@ -44,9 +44,12 @@ header {
     font-weight: bold;
 }
 
-.logo img {
-    width: 55px;
-}
+.logo svg { width: 52px; height: 52px; flex-shrink: 0; }
+.logo-wordmark { display: flex; flex-direction: column; gap: 4px; line-height: 1; }
+.logo-nova { color: #fff; font-size: 24px; font-weight: 900; letter-spacing: 5px; }
+.logo-digital { color: #a78bfa; font-size: 10px; font-weight: 700; letter-spacing: 5px; }
+header > div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 500px) { .logo svg { width: 44px; height: 44px; } .logo-nova { font-size: 20px; } }
 
 button, .back {
     background: #7c3aed;
@@ -447,9 +450,12 @@ footer {
 
 <header>
 
-    <a class="logo" href="./">
-        <img src="logo.svg" alt="ND">
-        NOVA DIGITAL
+    <a class="logo" href="./" aria-label="NOVA DIGITAL">
+        <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+            <path d="M7 62L20 16H31L48 45L57 16H69L54 64H43L26 35L18 62Z" fill="#a78bfa"/>
+            <path d="M60 5L64 15L75 19L64 23L60 34L56 23L45 19L56 15Z" fill="#ffffff" stroke="#101522" stroke-width="2"/>
+        </svg>
+        <span class="logo-wordmark"><span class="logo-nova">NOVA</span><span class="logo-digital">DIGITAL</span></span>
     </a>
 
     <div>
