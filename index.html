@@ -576,7 +576,7 @@ body:not(.locked):not(.recovering){padding-left:94px}#novaSide{width:94px;paddin
 <details><summary data-t="history"></summary><div id="orderHistory"></div></details>
 <details id="passwordDetails"><summary data-t="changePassword"></summary><form id="changeForm"><input type="password" id="newPassword" minlength="8" required autocomplete="new-password" data-ph="newPassword"><input type="password" id="repeatPassword" minlength="8" required autocomplete="new-password" data-ph="repeatPassword"><input id="nonce" data-ph="nonce" autocomplete="one-time-code"><button type="button" class="secondary full" onclick="sendNonce()" data-t="sendCode"></button><button class="full" data-t="savePassword"></button></form></details>
 <details><summary data-t="privacy"></summary><p data-t="draftNotice"></p></details>
-<p id="profileMessage" class="message" role="status"></p><button class="full remove" onclick="logout()" data-t="logout"></button></div></div>
+<p id="profileMessage" class="message" role="status"></p><a id="novaAdminLink" href="admin.html" hidden style="display:flex;align-items:center;justify-content:center;gap:10px;background:#7138c9;color:white;text-decoration:none;padding:14px;border-radius:8px;font-weight:bold;margin-top:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7z"/><path d="m8 12 3 3 5-6"/></svg><span data-t="adminPanel">Администраторски панел</span></a><button class="full remove" onclick="logout()" data-t="logout"></button></div></div>
 <!-- SHOPPING CART -->
 
 <div class="cart-panel" id="cartPanel">
@@ -928,6 +928,7 @@ function openAccount() {
         document.getElementById("profileOverlay").style.display =
             "flex";
         loadProfile();
+        checkNovaAdmin();
 
     } else {
 
@@ -965,6 +966,7 @@ function closeAuth() {
 }
 
 function closeProfile() {
+    hideNovaAdmin();
 
     document.getElementById("profileOverlay").style.display =
         "none";
@@ -1156,10 +1158,31 @@ function updateAccount() {
         currentUser ? currentUser.email || "" : "";
 }
 
+translations.bg.adminPanel = 'Администраторски панел';
+translations.en.adminPanel = 'Admin panel';
+let novaAdminEpoch = 0;
+function hideNovaAdmin() {
+    novaAdminEpoch++;
+    document.getElementById('novaAdminLink').hidden = true;
+}
+async function checkNovaAdmin() {
+    hideNovaAdmin();
+    const token = novaAdminEpoch;
+    const uid = currentUser?.id;
+    if (!uid || recovery) return;
+    try {
+        const {data,error} = await db.from('admins').select('user_id').eq('user_id',uid).maybeSingle();
+        if (token === novaAdminEpoch && currentUser?.id === uid && !recovery && !error && data?.user_id === uid) {
+            document.getElementById('novaAdminLink').hidden = false;
+        }
+    } catch (e) { console.warn('Admin status check failed',e); }
+}
+
 // DETECT LOGIN AND LOGOUT
 
 db.auth.onAuthStateChange((event, session) => {
 
+    hideNovaAdmin();
     currentUser = session ? session.user : null;
     if (event === 'PASSWORD_RECOVERY') { recovery = true; localStorage.setItem(recoveryKey,'1'); }
     if (event === 'SIGNED_OUT') { recovery = false; localStorage.removeItem(recoveryKey); }
@@ -1168,6 +1191,7 @@ db.auth.onAuthStateChange((event, session) => {
 
     if (event === "SIGNED_OUT") { profileEpoch++; profile=null; orders=null; recovery=false; closeProfile(); document.getElementById('avatarPreview').textContent='👤'; }
     if(recovery){ return; }
+    if(currentUser && document.getElementById("profileOverlay").style.display === "flex") setTimeout(checkNovaAdmin,0);
     else if(event==='SIGNED_IN'||event==='INITIAL_SESSION'){if(currentUser) setTimeout(()=>{if(currentUser) loadProfile(true);},0);}
 
 });
