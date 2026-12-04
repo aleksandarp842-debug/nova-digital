@@ -151,3 +151,38 @@ header::after {
         animation: none;
     }
 }
+/* Christmas snow ground */
+
+body::after {
+    box-shadow: inset 0 -12px 0 #b8c8e8;
+
+    background-image:
+        var(--christmas-tree),
+        var(--christmas-tree),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 25Q100 0 200 25T400 25T600 25T800 25T1000 25T1200 25V90H0Z' fill='%238396c4'/%3E%3Cpath d='M0 45Q100 15 200 40T400 40T600 40T800 40T1000 40T1200 40V90H0Z' fill='%23e4efff'/%3E%3C/svg%3E");
+
+    background-size:
+        140px auto,
+        140px auto,
+        100% 115px;
+
+    background-position:
+        left 18px bottom 50px,
+        right 18px bottom 50px,
+        center bottom;
+}
+
+@media (max-width: 700px) {
+    body::after {
+        display: block;
+        background-size:
+            65px auto,
+            65px auto,
+            100% 55px;
+
+        background-position:
+            left 8px bottom 25px,
+            right 8px bottom 25px,
+            center bottom;
+    }
+}
