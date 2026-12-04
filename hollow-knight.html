@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hollow Knight | NOVA DIGITAL</title>
+
+<meta name="description" content="Разгледай Hollow Knight, снимки, информация за играта и системни изисквания в NOVA DIGITAL.">
+
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+}
+
+header > div { display: flex; gap: 12px; flex-wrap: wrap; }
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 6%;
+    background: #101522;
+    border-bottom: 1px solid #252c40;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 55px;
+}
+
+button, .back {
+    background: #7c3aed;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover, .back:hover {
+    background: #9254ff;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 3px;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: flex-end;
+    padding: 50px 7%;
+    background:
+        linear-gradient(
+            to top,
+            #080b14,
+            transparent 120%
+        ),
+        url("hollow-knight-banner.jpg") center/cover,
+        #101d32;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 65px);
+    margin: 15px 0;
+    max-width: 800px;
+}
+
+.tag {
+    color: #c4b5fd;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero p {
+    color: #d1d5db;
+    font-size: 19px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 5%;
+}
+
+.product {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 35px;
+    align-items: start;
+    margin-bottom: 35px;
+}
+
+.cover {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid #30364a;
+}
+
+.panel {
+    background: #141827;
+    padding: 28px;
+    border: 1px solid #292e42;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.8;
+    color: #c5c8d3;
+}
+
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.details span {
+    background: #25213a;
+    color: #c4b5fd;
+    padding: 9px 15px;
+    border-radius: 8px;
+}
+
+.status {
+    color: #c4b5fd;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.unavailable {
+    width: 100%;
+    background: #302544;
+    color: #b7a4d5;
+    cursor: not-allowed;
+}
+
+.unavailable:hover {
+    background: #302544;
+}
+
+/* GALLERY */
+
+.gallery-main {
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #080b14;
+    border: 1px solid #30364a;
+}
+
+.gallery-image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.gallery-image-button:hover {
+    background: transparent;
+}
+
+.gallery-main img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 50px;
+    padding: 0;
+    font-size: 30px;
+    background: rgba(8, 11, 20, 0.8);
+    border: 1px solid #ffffff30;
+    z-index: 2;
+}
+
+.gallery-arrow:hover {
+    background: #7c3aed;
+}
+
+.gallery-prev {
+    left: 15px;
+}
+
+.gallery-next {
+    right: 15px;
+}
+
+.expand-button {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    background: rgba(8, 11, 20, 0.85);
+    padding: 10px 15px;
+    font-size: 22px;
+}
+
+.gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.thumbnail {
+    padding: 0;
+    overflow: hidden;
+    background: #080b14;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    opacity: 0.6;
+}
+
+.thumbnail img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.thumbnail:hover {
+    opacity: 1;
+    border-color: #7c3aed;
+}
+
+.thumbnail.active {
+    border-color: #a78bfa;
+    opacity: 1;
+    box-shadow: 0 0 15px #7c3aed40;
+}
+
+.gallery-counter {
+    text-align: center;
+    color: #c4b5fd;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.gallery-hint {
+    font-size: 13px;
+    text-align: center;
+    color: #888da0;
+    margin-bottom: 0;
+}
+
+/* FULLSCREEN GALLERY */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 20px;
+    border: none;
+    background: rgba(0, 0, 0, 0.97);
+    color: white;
+    z-index: 1000;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox::backdrop {
+    background: #000;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 30px;
+    background: #242033;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #c4b5fd;
+    font-size: 18px;
+}
+
+body.gallery-open {
+    overflow: hidden;
+}
+
+/* SYSTEM REQUIREMENTS */
+
+.requirements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.spec {
+    background: #0c101c;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.spec h3 {
+    color: #a78bfa;
+}
+
+.spec p {
+    font-size: 14px;
+    border-bottom: 1px solid #252c40;
+    padding-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid #252c40;
+    color: #888da0;
+}
+
+@media (max-width: 700px) {
+
+    .product {
+        grid-template-columns: 1fr;
+    }
+
+    .cover {
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .requirements {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 30px 5%;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .gallery-thumbnails {
+        gap: 6px;
+    }
+
+    .gallery-arrow {
+        width: 32px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .gallery-prev {
+        left: 6px;
+    }
+
+    .gallery-next {
+        right: 6px;
+    }
+
+    .expand-button {
+        right: 8px;
+        bottom: 8px;
+        padding: 7px 10px;
+        font-size: 17px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none;
+    }
+}
+
+/* HOLLOW KNIGHT THEME */
+.hero { background: linear-gradient(to top,#080b14,transparent 110%),url("hollow-knight-banner.jpg") center/cover,#101d32; border-bottom: 2px solid #80cfff; }
+.hero h1 { color:#80cfff; text-shadow: 3px 3px #18344e; }
+.tag { color:#80cfff; }
+.details span { color:#80cfff; background:#152b40; }
+.panel { border-top: 2px solid #315775; }
+.thumbnail.active { border-color:#80cfff; }
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a class="logo" href="./">
+        <img src="logo.svg" alt="ND">
+        NOVA DIGITAL
+    </a>
+
+    <div>
+
+        <button onclick="changeLanguage()" id="language">
+            EN
+        </button>
+
+        <a class="back"
+           href="./"
+           data-bg="Към магазина"
+           data-en="Back to store">
+            Към магазина
+        </a>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <div>
+
+        <div class="tag"
+             data-bg="ОТКРИЙ ТАЙНИТЕ НА ХАЛОУНЕСТ"
+             data-en="EXPLORE THE SECRETS OF HALLOWNEST">
+            ОТКРИЙ ТАЙНИТЕ НА ХАЛОУНЕСТ
+        </div>
+
+        <h1>Hollow Knight</h1>
+
+        <p data-bg="Потопи се в мистериозно подземно кралство."
+           data-en="Descend into a mysterious underground kingdom.">
+            Потопи се в мистериозно подземно кралство.
+        </p>
+
+    </div>
+
+</section>
+
+<main class="container">
+
+    <div class="product">
+
+        <img class="cover"
+             src="hollow-knight-cover.jpg"
+             alt="Hollow Knight">
+
+        <div class="panel">
+
+            <h2>Hollow Knight</h2>
+
+            <div class="details">
+                <span>PC</span>
+                <span>Action</span>
+                <span>Metroidvania</span>
+                <span>Platformer</span>
+            </div>
+
+            <p>
+                <strong>Team Cherry</strong>
+            </p>
+
+            <p data-bg="Изследвай древни руини, преодолявай препятствия и побеждавай могъщи противници."
+               data-en="Explore ancient ruins, overcome obstacles and defeat powerful foes.">
+                Изследвай древни руини, преодолявай препятствия и побеждавай могъщи противници.
+            </p>
+
+            <div class="status"
+                 data-bg="Очаквайте скоро"
+                 data-en="Coming soon">
+                Очаквайте скоро
+            </div>
+
+            <button class="unavailable"
+                    disabled
+                    data-bg="Все още не е налична"
+                    data-en="Not available yet">
+                Все още не е налична
+            </button>
+
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2 data-bg="За играта"
+            data-en="About the game">
+            За играта
+        </h2>
+
+        <p data-bg="Изследвай Халоунест — забравено кралство, изпълнено с тайни, опасни създания и необичайни приятели. Отключвай нови способности и откривай скрити пътища в този ръчно рисуван 2D свят."
+           data-en="Explore Hallownest, a forgotten kingdom filled with secrets, dangerous creatures and unusual friends. Unlock new abilities and discover hidden paths in this hand-drawn 2D world.">
+
+            Изследвай Халоунест — забравено кралство, изпълнено с тайни, опасни създания и необичайни приятели. Отключвай нови способности и откривай скрити пътища в този ръчно рисуван 2D свят.
+
+        </p>
+
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="panel" id="gallery">
+
+        <h2 data-bg="Галерия"
+            data-en="Gallery">
+            Галерия
+        </h2>
+
+        <div class="gallery-main">
+
+            <button class="gallery-image-button"
+                    onclick="openGallery()"
+                    data-label-bg="Отвори снимката"
+                    data-label-en="Open image">
+
+                <img id="mainGalleryImage"
+                     src="hollow-knight-gallery-1.jpg"
+                     alt="Hollow Knight — 1">
+
+            </button>
+
+            <button class="gallery-arrow gallery-prev"
+                    onclick="previousImage()"
+                    data-label-bg="Предишна снимка"
+                    data-label-en="Previous image">
+                &#10094;
+            </button>
+
+            <button class="gallery-arrow gallery-next"
+                    onclick="nextImage()"
+                    data-label-bg="Следваща снимка"
+                    data-label-en="Next image">
+                &#10095;
+            </button>
+
+            <button class="expand-button"
+                    onclick="openGallery()"
+                    data-label-bg="Цял екран"
+                    data-label-en="Full screen">
+                ⛶
+            </button>
+
+        </div>
+
+        <div class="gallery-thumbnails">
+
+            <button class="thumbnail active"
+                    onclick="showImage(0)"
+                    aria-label="1"
+                    aria-pressed="true">
+                <img src="hollow-knight-gallery-1.jpg"
+                     alt="Hollow Knight — 1"
+                     loading="lazy">
+            </button>
+
+            <button class="thumbnail"
+                    onclick="showImage(1)"
+                    aria-label="2"
+                    aria-pressed="false">
+                <img src="hollow-knight-gallery-2.jpg"
+                     alt="Hollow Knight — 2"
+                     loading="lazy">
+            </button>
+
+            <button class="thumbnail"
+                    onclick="showImage(2)"
+                    aria-label="3"
+                    aria-pressed="false">
+                <img src="hollow-knight-gallery-3.jpg"
+                     alt="Hollow Knight — 3"
+                     loading="lazy">
+            </button>
+
+            <button class="thumbnail"
+                    onclick="showImage(3)"
+                    aria-label="4"
+                    aria-pressed="false">
+                <img src="hollow-knight-gallery-4.jpg"
+                     alt="Hollow Knight — 4"
+                     loading="lazy">
+            </button>
+
+        </div>
+
+        <div class="gallery-counter"
+             id="galleryCounter"
+             aria-live="polite">
+            1 / 4
+        </div>
+
+        <p class="gallery-hint"
+           data-bg="Натисни върху снимката, за да я разгледаш на цял екран."
+           data-en="Click the image to view it in full screen.">
+            Натисни върху снимката, за да я разгледаш на цял екран.
+        </p>
+
+    </section>
+
+    <section class="panel" id="trailer">
+        <h2 data-bg="Трейлър" data-en="Trailer">Трейлър</h2>
+        <div id="trailerPlayer" style="aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:linear-gradient(#080b1480,#080b14bb),url('hollow-knight-banner.jpg') center/cover;">
+            <button type="button" onclick="loadTrailer()" data-bg="▶ Зареди трейлъра" data-en="▶ Load trailer">▶ Зареди трейлъра</button>
+        </div>
+        <p data-bg="При зареждане на видеото се осъществява връзка с YouTube." data-en="Loading the video connects to YouTube.">При зареждане на видеото се осъществява връзка с YouTube.</p>
+        <a href="https://www.youtube.com/watch?v=UAO2urG23S4" target="_blank" rel="noopener noreferrer" style="color:#c4b5fd" data-bg="Гледай в YouTube" data-en="Watch on YouTube">Гледай в YouTube</a>
+    </section>
+
+    <section class="panel">
+
+        <h2 data-bg="Информация за играта"
+            data-en="Game information">
+            Информация за играта
+        </h2>
+
+        <p data-bg="Разработчик: Team Cherry"
+           data-en="Developer: Team Cherry">
+            Разработчик: Team Cherry
+        </p>
+
+        <p data-bg="Издател: Team Cherry"
+           data-en="Publisher: Team Cherry">
+            Издател: Team Cherry
+        </p>
+
+        <p data-bg="Дата на излизане за PC: 24 февруари 2017"
+           data-en="PC release date: February 24, 2017">
+            Дата на излизане за PC: 24 февруари 2017
+        </p>
+
+        <p data-bg="Възрастово ограничение: PEGI 7"
+           data-en="Age rating: PEGI 7">
+            Възрастово ограничение: PEGI 7
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 data-bg="Системни изисквания"
+            data-en="System requirements">
+            Системни изисквания
+        </h2>
+
+        <div class="requirements">
+
+            <div class="spec">
+
+                <h3 data-bg="Минимални"
+                    data-en="Minimum">
+                    Минимални
+                </h3>
+
+                <p>OS: Windows 7 (64-bit)</p>
+                <p>CPU: Intel Core 2 Duo E5200</p>
+                <p>RAM: 4 GB</p>
+                <p>GPU: GeForce 9800 GTX (1 GB)</p>
+                <p>Storage: 9 GB</p>
+
+            </div>
+
+            <div class="spec">
+
+                <h3 data-bg="Препоръчителни"
+                    data-en="Recommended">
+                    Препоръчителни
+                </h3>
+
+                <p>OS: Windows 7 (64-bit)</p>
+                <p>CPU: Intel Core i5</p>
+                <p>RAM: 8 GB</p>
+                <p>GPU: GeForce GTX 560</p>
+                <p>Storage: 9 GB</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FULLSCREEN GALLERY -->
+
+<dialog class="lightbox"
+        id="lightbox"
+        data-label-bg="Галерия на цял екран"
+        data-label-en="Full screen gallery">
+
+    <button class="lightbox-close"
+            onclick="closeGallery()"
+            data-label-bg="Затвори"
+            data-label-en="Close"
+            autofocus>
+        &times;
+    </button>
+
+    <button class="gallery-arrow gallery-prev"
+            onclick="previousImage()"
+            data-label-bg="Предишна снимка"
+            data-label-en="Previous image">
+        &#10094;
+    </button>
+
+    <img id="lightboxImage"
+         src="hollow-knight-gallery-1.jpg"
+         alt="Hollow Knight — 1">
+
+    <button class="gallery-arrow gallery-next"
+            onclick="nextImage()"
+            data-label-bg="Следваща снимка"
+            data-label-en="Next image">
+        &#10095;
+    </button>
+
+    <div class="lightbox-counter"
+         id="lightboxCounter"
+         aria-live="polite">
+        1 / 4
+    </div>
+
+</dialog>
+
+<footer>
+
+    © 2026 NOVA DIGITAL
+
+    <p data-bg="Демонстрационна продуктова страница."
+       data-en="Demo product page.">
+        Демонстрационна продуктова страница.
+    </p>
+
+</footer>
+
+<script>
+
+function loadTrailer() {
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/UAO2urG23S4";
+    frame.title = "Hollow Knight Trailer";
+    frame.style.cssText = "width:100%;height:100%;border:0;";
+    frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    document.getElementById("trailerPlayer").replaceChildren(frame);
+}
+
+
+
+/* LANGUAGE SYSTEM */
+
+let language = localStorage.getItem("novaLanguage") || "bg";
+
+if (language !== "bg" && language !== "en") {
+    language = "bg";
+}
+
+function updateLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-bg][data-en]")
+        .forEach(element => {
+            element.textContent = element.dataset[language];
+        });
+
+    document.querySelectorAll("[data-label-bg][data-label-en]")
+        .forEach(element => {
+
+            const label = element.getAttribute(
+                "data-label-" + language
+            );
+
+            element.setAttribute("aria-label", label);
+            element.setAttribute("title", label);
+
+        });
+
+    document.getElementById("language").textContent =
+        language === "bg" ? "EN" : "BG";
+
+    localStorage.setItem("novaLanguage", language);
+
+}
+
+function changeLanguage() {
+
+    language = language === "bg" ? "en" : "bg";
+
+    updateLanguage();
+
+}
+
+/* GALLERY SYSTEM */
+
+const galleryImages = [
+    "hollow-knight-gallery-1.jpg",
+    "hollow-knight-gallery-2.jpg",
+    "hollow-knight-gallery-3.jpg",
+    "hollow-knight-gallery-4.jpg"
+];
+
+let currentImage = 0;
+
+function showImage(index) {
+
+    currentImage =
+        (index + galleryImages.length) %
+        galleryImages.length;
+
+    const image = galleryImages[currentImage];
+
+    const mainImage =
+        document.getElementById("mainGalleryImage");
+
+    const fullscreenImage =
+        document.getElementById("lightboxImage");
+
+    mainImage.src = image;
+    fullscreenImage.src = image;
+
+    mainImage.alt =
+        "Hollow Knight — " + (currentImage + 1);
+
+    fullscreenImage.alt = mainImage.alt;
+
+    document.querySelectorAll(".thumbnail")
+        .forEach((thumbnail, i) => {
+
+            thumbnail.classList.toggle(
+                "active",
+                i === currentImage
+            );
+
+            thumbnail.setAttribute(
+                "aria-pressed",
+                String(i === currentImage)
+            );
+
+        });
+
+    const counter =
+        (currentImage + 1) + " / " + galleryImages.length;
+
+    document.getElementById("galleryCounter")
+        .textContent = counter;
+
+    document.getElementById("lightboxCounter")
+        .textContent = counter;
+
+}
+
+function nextImage() {
+
+    showImage(currentImage + 1);
+
+}
+
+function previousImage() {
+
+    showImage(currentImage - 1);
+
+}
+
+const lightbox = document.getElementById("lightbox");
+
+function openGallery() {
+
+    showImage(currentImage);
+
+    if (!lightbox.open) {
+        lightbox.showModal();
+        document.body.classList.add("gallery-open");
+    }
+
+}
+
+function closeGallery() {
+
+    if (lightbox.open) {
+        lightbox.close();
+    }
+
+}
+
+lightbox.addEventListener("close", function() {
+
+    document.body.classList.remove("gallery-open");
+
+});
+
+lightbox.addEventListener("click", function(event) {
+
+    if (event.target === lightbox) {
+        closeGallery();
+    }
+
+});
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
+
+    const galleryFocused =
+        document.getElementById("gallery")
+            .contains(document.activeElement);
+
+    if (!lightbox.open && !galleryFocused) {
+        return;
+    }
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+        nextImage();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+        previousImage();
+
+    }
+
+    if (event.key === "Escape" && lightbox.open) {
+
+        event.preventDefault();
+        closeGallery();
+
+    }
+
+});
+
+updateLanguage();
+showImage(0);
+
+</script>
+
+</body>
+</html>
