@@ -371,7 +371,19 @@ body:not(.locked):not(.recovering){padding-left:94px}#novaSide{width:94px;paddin
 #profileOverlay .profile-wide{max-width:1000px;width:100%;padding:0;background:#171824;border-color:#39354a;max-height:90vh;max-height:90dvh;scrollbar-width:thin;scrollbar-color:#51416e #171824;color-scheme:dark}
 .profile-top{position:relative;padding:20px 26px;border-bottom:1px solid #343044}.profile-top h2{margin:0;text-align:left;font-size:23px}.profile-top .close{top:12px;right:16px}.profile-layout{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:510px}.profile-sidebar{padding:22px;background:#1c1c2a;border-right:1px solid #343044;min-width:0}.profile-identity{padding:8px 0 20px;text-align:center}.profile-identity h2{margin:12px 0 8px;font-size:22px;overflow-wrap:anywhere}.profile-identity p{margin:8px 0;font-size:13px}.profile-nav{display:grid;gap:6px}.profile-tab{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:#b9b5cb;padding:12px;font-weight:500}.profile-tab svg{width:20px;height:20px;flex-shrink:0}.profile-tab:hover,.profile-tab[aria-pressed=true]{background:#39245d;color:#e9d5ff;transform:none}.profile-actions{margin-top:18px;border-top:1px solid #343044;padding-top:8px}.profile-main{padding:28px;min-width:0}.profile-main .stats{margin:0 0 24px;gap:12px}.profile-main .stats div{padding:22px 8px;background:#242337;border:1px solid #38334b}.profile-main .stats strong{font-size:clamp(18px,2.4vw,27px);overflow-wrap:anywhere;margin-bottom:6px}.profile-pane{background:#202030;border:1px solid #38334b;border-radius:14px;padding:24px}.profile-pane h3{margin:0 0 22px;font-size:20px}.profile-pane .full{max-width:320px;display:block}.profile-pane input{max-width:100%}.profile-pane .avatar-grid{max-width:420px}.profile-pane p{line-height:1.6}.profile-main #profileMessage:empty{display:none}.profile-actions #novaAdminLink{font-size:13px}.profile-actions .remove{background:#39202e;color:#fda4af}.profile-actions .remove:hover{background:#582538}.profile-tab:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 @media(max-width:700px){#profileOverlay{padding:10px}.profile-layout{grid-template-columns:1fr;min-height:0}.profile-sidebar{border-right:0;border-bottom:1px solid #343044;padding:14px}.profile-identity{padding:4px 0 12px}.profile-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-tab{font-size:12px;padding:9px}.profile-actions{display:flex;gap:8px;align-items:center}.profile-actions>*{flex:1}.profile-actions #novaAdminLink,.profile-actions .full{margin-top:8px!important}.profile-main{padding:16px}.profile-pane{padding:16px}.profile-main .stats{gap:6px}.profile-main .stats div{padding:14px 4px;font-size:12px}.profile-top{padding:16px 20px}}
-</style><style>.nd-creator{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.nd-preview{min-width:0}.nd-preview svg{width:100%;display:block;border-radius:16px}.nd-preview button{width:100%;margin-top:10px}#ndControls{display:grid;gap:8px}#ndControls label{display:grid;gap:4px;font-size:12px;color:#c4b5fd}#ndControls select{width:100%;background:#11111b;color:white;border:1px solid #49405e;border-radius:7px;padding:8px}.avatar svg{width:100%;height:100%}@media(max-width:520px){.nd-creator{grid-template-columns:1fr}.nd-preview{max-width:220px;margin:auto}}</style></head>
+</style><style>.nd-creator{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.nd-preview{min-width:0}.nd-preview svg{width:100%;display:block;border-radius:16px}.nd-preview button{width:100%;margin-top:10px}#ndControls{display:grid;gap:8px}#ndControls label{display:grid;gap:4px;font-size:12px;color:#c4b5fd}#ndControls select{width:100%;background:#11111b;color:white;border:1px solid #49405e;border-radius:7px;padding:8px}.avatar svg{width:100%;height:100%}@media(max-width:520px){.nd-creator{grid-template-columns:1fr}.nd-preview{max-width:220px;margin:auto}}</style><style id="nova-premium-brand">
+header{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,420px) minmax(max-content,1fr);align-items:center;gap:24px;padding:12px 3%;min-height:84px}
+header .logo{width:max-content;gap:10px;letter-spacing:0;color:#fff;line-height:1;text-decoration:none}
+.nova-brand-mark{width:60px;height:60px;flex:none;display:block}
+.nova-wordmark{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.nova-wordmark strong{font-family:Arial,sans-serif;font-size:26px;font-weight:900;letter-spacing:4px;line-height:1}
+.nova-wordmark small{font-size:10px;font-weight:700;letter-spacing:5.2px;color:#a78bfa;line-height:1}
+header .logo:focus-visible{outline:2px solid #a78bfa;outline-offset:5px;border-radius:4px}
+header nav{justify-self:end;justify-content:flex-end;flex-wrap:nowrap}
+header #novaSearchWrap{width:100%;max-width:420px;justify-self:center}
+@media(max-width:1100px){header{grid-template-columns:1fr auto;gap:8px 16px}header #novaSearchWrap{grid-column:1/-1;grid-row:2;max-width:none}header nav{grid-column:2;grid-row:1}}
+@media(max-width:520px){header{padding:10px 12px;gap:6px 8px;grid-template-columns:1fr}header .logo{justify-self:center}header nav{grid-column:1;grid-row:2;justify-self:center;flex-wrap:wrap;justify-content:center;gap:6px}header #novaSearchWrap{grid-row:3;grid-column:1}.nova-brand-mark{width:48px;height:48px}.nova-wordmark strong{font-size:22px}.nova-wordmark small{font-size:9px;letter-spacing:4.4px}header nav button{padding:9px 11px;font-size:12px}}
+</style></head>
 
 <body>
 <div id="gateLoading" style="padding:40px;text-align:center">NOVA DIGITAL · …</div>
@@ -380,9 +392,12 @@ body:not(.locked):not(.recovering){padding-left:94px}#novaSide{width:94px;paddin
 
 <header>
 
-    <a class="logo" href="./">
-        <img src="nova-logo.png" alt="ND">
-        <span>NOVA DIGITAL</span>
+    <a class="logo" href="./" aria-label="NOVA DIGITAL">
+        <svg class="nova-brand-mark" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+            <path d="M7 62L20 16H31L48 45L57 16H69L54 64H43L26 35L18 62Z" fill="#a78bfa"/>
+            <path d="M60 5L64 15L75 19L64 23L60 34L56 23L45 19L56 15Z" fill="#fff" stroke="#191923" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="nova-wordmark"><strong>NOVA</strong><small>DIGITAL</small></span>
     </a>
 
     <div id="novaSearchWrap"><input id="topSearch" type="search" data-ph="searchProducts" placeholder="Search products" aria-label="Search products" autocomplete="off" aria-controls="novaSearchResults" aria-expanded="false"><div id="novaSearchResults" hidden></div></div><nav>
