@@ -1,0 +1,70 @@
+/* NOVA DIGITAL - Ambient 2.0 */
+
+body {
+    background-color: #12111c;
+    background-image:
+        radial-gradient(ellipse at 0% 32%, #7135bb88, transparent 46%),
+        radial-gradient(ellipse at 100% 65%, #4536b080, transparent 44%),
+        radial-gradient(ellipse at 85% 0%, #682bb64d, transparent 38%);
+    background-attachment: fixed;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(circle, #e9ddff 1px, transparent 2px),
+        radial-gradient(circle, #a78bfa 1.3px, transparent 2.8px),
+        radial-gradient(circle, #a5b4fc 0.8px, transparent 1.8px);
+
+    background-size:
+        113px 151px,
+        197px 229px,
+        71px 97px;
+
+    background-position:
+        23px 31px,
+        89px 113px,
+        12px 49px;
+
+    mask-image: linear-gradient(
+        90deg,
+        #000 0%,
+        #000 13%,
+        #0002 37%,
+        #0002 63%,
+        #000 87%,
+        #000 100%
+    );
+
+    opacity: .8;
+    animation: novaAmbientDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes novaAmbientDrift {
+    from {
+        transform: translateY(0);
+        opacity: .65;
+    }
+
+    to {
+        transform: translateY(-18px);
+        opacity: .95;
+    }
+}
+
+@media (max-width: 700px), (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+        opacity: .65;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}
