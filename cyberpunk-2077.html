@@ -8,7 +8,7 @@
 
 <meta name="description" content="Разгледай Cyberpunk 2077, снимки, информация за играта и системни изисквания в NOVA DIGITAL.">
 
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <style>
 
@@ -440,6 +440,10 @@ footer {
 .details span { color:#50eaff; background:#142c39; }
 .panel { border-top: 2px solid #354c65; }
 .thumbnail.active { border-color:#50eaff; }
+.logo svg { width:55px; height:55px; flex-shrink:0; }
+.brand-wordmark { display:flex; flex-direction:column; gap:3px; line-height:1; }
+.brand-wordmark > span { color:white; font-size:26px; font-weight:900; letter-spacing:4px; }
+.brand-wordmark small { color:#a78bfa; font-size:10px; font-weight:700; letter-spacing:5px; }
 </style>
 </head>
 
@@ -447,9 +451,9 @@ footer {
 
 <header>
 
-    <a class="logo" href="./">
-        <img src="logo.svg" alt="ND">
-        NOVA DIGITAL
+    <a class="logo" href="./" aria-label="NOVA DIGITAL">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M7 62L20 16H31L48 45L57 16H69L54 64H43L26 35L18 62Z" fill="#a78bfa"/><path d="M60 5L64 15L75 19L64 23L60 34L56 23L45 19L56 15Z" fill="#fff" stroke="#101522" stroke-width="2"/></svg>
+        <span class="brand-wordmark"><span>NOVA</span><small>DIGITAL</small></span>
     </a>
 
     <div>
