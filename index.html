@@ -385,28 +385,24 @@ header #novaSearchWrap{width:100%;max-width:420px;justify-self:center}
 @media(max-width:520px){header{padding:10px 12px;gap:6px 8px;grid-template-columns:1fr}header .logo{justify-self:center}header nav{grid-column:1;grid-row:2;justify-self:center;flex-wrap:wrap;justify-content:center;gap:6px}header #novaSearchWrap{grid-row:3;grid-column:1}.nova-brand-mark{width:48px;height:48px}.nova-wordmark strong{font-size:22px}.nova-wordmark small{font-size:9px;letter-spacing:4.4px}header nav button{padding:9px 11px;font-size:12px}}
 </style><style>.nick-cooldown{background:#15141f;border:1px solid #49405e;border-radius:12px;padding:14px;margin:12px 0;color:#c4b5fd}.nick-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}.nick-clock div{background:#29243b;border-radius:8px;padding:10px 3px;text-align:center}.nick-clock strong{display:block;font-size:clamp(16px,3vw,25px);font-variant-numeric:tabular-nums}.nick-clock small{font-size:11px;color:#c9c4d6}#nick:disabled{opacity:.65;cursor:not-allowed}</style><style>#accountBtn.signed-profile{display:flex;align-items:center;gap:9px;background:#29243b;border:1px solid #49405e;padding:6px 10px;text-align:left;min-width:0}#headerAvatar{width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#39245d;flex:none;font-size:20px}#headerAvatar img,#headerAvatar svg{width:100%;height:100%;object-fit:cover}#headerIdentity{display:flex;flex-direction:column;min-width:0;gap:3px}#headerNick{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#headerIdentity small{font-size:10px;color:#c4b5fd;font-weight:normal}@media(max-width:520px){#headerNick{max-width:100px}#headerAvatar{width:30px;height:30px}}</style><style id="nova-ambient-background">
 body {
-  background-color: #15151d;
-  background-image: radial-gradient(ellipse at 0% 28%, rgba(109,55,180,.19), transparent 48%), radial-gradient(ellipse at 100% 70%, rgba(91,48,160,.17), transparent 46%);
-  background-attachment: fixed;
-  isolation: isolate;
+ background-color: #12111c;
+ background-image: radial-gradient(ellipse at 0% 32%, #7135bb88, transparent 46%), radial-gradient(ellipse at 100% 65%, #4536b080, transparent 44%), radial-gradient(ellipse at 85% 0%, #682bb64d, transparent 38%);
+ background-attachment: fixed;
+ isolation: isolate;
 }
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image: radial-gradient(circle, rgba(196,181,253,.45) 0.8px, transparent 1.5px), radial-gradient(circle, rgba(167,139,250,.32) 0.7px, transparent 1.4px);
-  background-size: 137px 173px, 211px 257px;
-  background-position: 23px 31px, 89px 113px;
-  mask-image: linear-gradient(90deg, #000 0%, transparent 29%, transparent 71%, #000 100%);
-  opacity: .48;
-  animation: novaAmbientDrift 24s ease-in-out infinite alternate;
+ content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+ background-image: radial-gradient(circle, #e9ddff 1px, transparent 2px), radial-gradient(circle, #a78bfa 1.3px, transparent 2.8px), radial-gradient(circle, #a5b4fc 0.8px, transparent 1.8px);
+ background-size: 113px 151px, 197px 229px, 71px 97px;
+ background-position: 23px 31px, 89px 113px, 12px 49px;
+ mask-image: linear-gradient(90deg, #000 0%, #000 13%, #0002 37%, #0002 63%, #000 87%, #000 100%);
+ opacity: .8;
+ animation: novaAmbientDrift 18s ease-in-out infinite alternate;
 }
-@keyframes novaAmbientDrift { from { transform: translateY(0); opacity: .38; } to { transform: translateY(-12px); opacity: .62; } }
+@keyframes novaAmbientDrift { from { transform: translateY(0); opacity: .65; } to { transform: translateY(-18px); opacity: .95; } }
 @media (max-width: 700px), (prefers-reduced-motion: reduce) {
-  body::before { animation: none; opacity: .3; }
-  body { background-attachment: scroll; }
+ body::before { animation: none; opacity: .65; }
+ body { background-attachment: scroll; }
 }
 </style>
 </head>
