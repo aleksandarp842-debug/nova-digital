@@ -236,7 +236,7 @@ p {
 
 .gallery-thumbnails {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     margin-top: 15px;
 }
@@ -625,12 +625,21 @@ footer {
                      loading="lazy">
             </button>
 
+            <button class="thumbnail"
+                    onclick="showImage(3)"
+                    aria-label="4"
+                    aria-pressed="false">
+                <img src="elden-ring-gallery-4.jpg"
+                     alt="Elden Ring — 4"
+                     loading="lazy">
+            </button>
+
         </div>
 
         <div class="gallery-counter"
              id="galleryCounter"
              aria-live="polite">
-            1 / 3
+            1 / 4
         </div>
 
         <p class="gallery-hint"
@@ -760,7 +769,7 @@ footer {
     <div class="lightbox-counter"
          id="lightboxCounter"
          aria-live="polite">
-        1 / 3
+        1 / 4
     </div>
 
 </dialog>
@@ -840,7 +849,8 @@ function changeLanguage() {
 const galleryImages = [
     "elden-ring-gallery-1.jpg",
     "elden-ring-gallery-2.jpg",
-    "elden-ring-gallery-3.jpg"
+    "elden-ring-gallery-3.jpg",
+    "elden-ring-gallery-4.jpg"
 ];
 
 let currentImage = 0;
