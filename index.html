@@ -412,7 +412,7 @@ body.favorite-view #gameBanner,body.favorite-view .nova-preview,body.favorite-vi
 
     <h2 data-t="products">Нашите продукти</h2>
 
-    <div class="shop-tools"><input id="shopSearch" type="search" data-ph="searchProducts" placeholder="Търси продукт" aria-label="Search products"><select id="shopSort" aria-label="Sort products"><option value="default" data-t="sortDefault">По подразбиране</option><option value="low" data-t="sortLow">Цена: ниска към висока</option><option value="high" data-t="sortHigh">Цена: висока към ниска</option></select></div><div class="categories" aria-label="Categories"><button type="button" data-category="all" data-t="allProducts" aria-pressed="true">Всички</button><button type="button" data-category="0">Steam</button><button type="button" data-category="1">PlayStation</button><button type="button" data-category="2">Xbox</button><button type="button" data-category="3">PC Games</button><button type="button" data-category="favorites" id="giftFavFilter">♡</button></div><p id="shopEmpty" data-t="noResults" hidden>Няма намерени продукти.</p><div class="products">
+    <div class="shop-tools"><input id="shopSearch" type="search" data-ph="searchProducts" placeholder="Търси продукт" aria-label="Search products"><select id="shopSort" aria-label="Sort products"><option value="default" data-t="sortDefault">По подразбиране</option><option value="low" data-t="sortLow">Цена: ниска към висока</option><option value="high" data-t="sortHigh">Цена: висока към ниска</option></select></div><div class="categories" aria-label="Categories"><button type="button" data-category="all" data-t="allProducts" aria-pressed="true">Всички</button><button type="button" data-category="0">Steam</button><button type="button" data-category="1">PlayStation</button><button type="button" data-category="2">Xbox</button><button type="button" data-category="3">PC Games</button></div><p id="shopEmpty" data-t="noResults" hidden>Няма намерени продукти.</p><div class="products">
 
         <!-- STEAM -->
 
@@ -1290,7 +1290,7 @@ function paint(){
  $('novaFavoriteTitle').textContent=bg()?'Моите любими':'My Favorites'; $('favoriteSubtitle').textContent=bg()?'Твоята лична колекция':'Your personal collection'; $('novaGameFavorites').textContent=(bg()?'Игри':'Games')+' ('+(ready?saved.size:'—')+')';
  $('novaGiftFavorites').textContent=(bg()?'Карти и ключове':'Gift cards & keys')+' ('+giftCards().length+')'; $('novaGameFavorites').setAttribute('aria-pressed',String(tab==='games')); $('novaGiftFavorites').setAttribute('aria-pressed',String(tab==='gifts')); rail.hidden=tab!=='games'; $('favoriteGiftGrid').hidden=tab!=='gifts';
  $('novaFavoriteClose').setAttribute('aria-label',bg()?'Затвори':'Close');
- $('giftFavFilter').textContent=bg()?'♡ Любими':'♡ Favorites';
+
  badge.hidden=!uid||!ready;badge.textContent=saved.size;side.title=bg()?'Любими':'Favorites';side.setAttribute('aria-label',side.title);
  status.textContent=failed?(bg()?'Грешка при зареждане или запазване. Опитай отново.':'Could not load or save. Try again.'):!ready?(bg()?'Зареждане…':'Loading…'):!saved.size?(bg()?'Все още нямаш любими игри.':'No favorite games yet.'):'';
  if(tab==='gifts')status.textContent=giftCards().length?'':(bg()?'Все още нямаш любими карти.':'No favorite gift cards yet.');
