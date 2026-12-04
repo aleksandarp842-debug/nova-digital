@@ -1,3 +1,5 @@
+/* NOVA DIGITAL - Christmas Edition */
+
 body {
     background-color: #12111c;
     background-image:
@@ -8,61 +10,144 @@ body {
     isolation: isolate;
 }
 
+/* Падащ сняг */
+
 body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: -250px 0 0;
     pointer-events: none;
     z-index: -1;
 
     background-image:
-        radial-gradient(circle, #e9ddff 1px, transparent 2px),
-        radial-gradient(circle, #a78bfa 1.3px, transparent 2.8px),
-        radial-gradient(circle, #a5b4fc 0.8px, transparent 1.8px);
+        radial-gradient(circle, #ffffff 2px, transparent 3px),
+        radial-gradient(circle, #e0e7ff 1.5px, transparent 2.5px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px);
 
     background-size:
-        113px 151px,
-        197px 229px,
-        71px 97px;
+        173px 250px,
+        107px 125px,
+        61px 50px;
 
     background-position:
         23px 31px,
         89px 113px,
         12px 49px;
 
-    mask-image: linear-gradient(
-        90deg,
-        #000 0%,
-        #000 13%,
-        #0002 37%,
-        #0002 63%,
-        #000 87%,
-        #000 100%
-    );
-
     opacity: .8;
-    animation: novaAmbientDrift 18s ease-in-out infinite alternate;
+    animation: novaChristmasSnow 12s linear infinite;
 }
 
-@keyframes novaAmbientDrift {
+@keyframes novaChristmasSnow {
     from {
         transform: translateY(0);
-        opacity: .65;
     }
-
     to {
-        transform: translateY(-18px);
-        opacity: .95;
+        transform: translateY(250px);
     }
 }
 
-@media (max-width: 700px), (prefers-reduced-motion: reduce) {
+/* Коледни елхи и подаръци */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    --christmas-tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 300'%3E%3Cpath d='M80 240H100V280H80Z' fill='%23794b36'/%3E%3Cpath d='M90 25L40 110H60L22 180H45L5 250H175L135 180H158L120 110H140Z' fill='%23164e3c'/%3E%3Cpath d='M90 25L40 110L65 100L90 112L115 100L140 110ZM60 115L22 180L65 165L90 180L120 165L158 180ZM45 185L5 250L55 235L90 250L125 235L175 250Z' fill='%23e4efff'/%3E%3Cpath d='M90 0L96 15L113 17L100 28L104 45L90 36L76 45L80 28L67 17L84 15Z' fill='%23ffd76a'/%3E%3Cg fill='%23ef4444'%3E%3Ccircle cx='65' cy='130' r='7'/%3E%3Ccircle cx='112' cy='90' r='7'/%3E%3Ccircle cx='120' cy='205' r='8'/%3E%3Ccircle cx='48' cy='220' r='7'/%3E%3C/g%3E%3Cg fill='%23facc15'%3E%3Ccircle cx='90' cy='150' r='6'/%3E%3Ccircle cx='72' cy='205' r='6'/%3E%3Ccircle cx='120' cy='145' r='6'/%3E%3C/g%3E%3Crect x='10' y='260' width='45' height='35' rx='3' fill='%23be123c'/%3E%3Crect x='120' y='255' width='45' height='40' rx='3' fill='%237c3aed'/%3E%3Cpath d='M32 260V295M10 275H55M142 255V295M120 270H165' stroke='%23facc15' stroke-width='5'/%3E%3C/svg%3E");
+
+    background-image:
+        var(--christmas-tree),
+        var(--christmas-tree),
+        radial-gradient(ellipse at bottom left, #e0e7ff44, transparent 45%),
+        radial-gradient(ellipse at bottom right, #e0e7ff44, transparent 45%);
+
+    background-repeat: no-repeat;
+    background-size:
+        155px auto,
+        155px auto,
+        50% 140px,
+        50% 140px;
+
+    background-position:
+        105px bottom,
+        right 12px bottom,
+        left bottom,
+        right bottom;
+}
+
+/* Коледни лампички */
+
+header {
+    position: relative;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 18px;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #ff4040 3px, transparent 7px),
+        radial-gradient(circle, #ffd700 3px, transparent 7px),
+        radial-gradient(circle, #22ff88 3px, transparent 7px),
+        radial-gradient(circle, #a78bfa 3px, transparent 7px);
+
+    background-size: 100px 18px;
+    background-position:
+        0 0,
+        25px 0,
+        50px 0,
+        75px 0;
+
+    animation: novaChristmasLights 2s ease-in-out infinite alternate;
+}
+
+@keyframes novaChristmasLights {
+    from {
+        opacity: .55;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Адаптация за по-малки екрани */
+
+@media (max-width: 1500px) {
+    body::after {
+        background-size:
+            85px auto,
+            85px auto,
+            50% 100px,
+            50% 100px;
+    }
+}
+
+@media (max-width: 700px) {
+    body::after {
+        display: none;
+    }
+
     body::before {
         animation: none;
-        opacity: .65;
+        opacity: .5;
     }
 
     body {
         background-attachment: scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    header::after {
+        animation: none;
     }
 }
