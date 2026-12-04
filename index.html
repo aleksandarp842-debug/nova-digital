@@ -367,7 +367,7 @@ body{background:#15151d}body:not(.locked):not(.recovering){padding-left:76px}#no
 body.favorite-view #gameBanner,body.favorite-view .nova-preview,body.favorite-view #shop{display:none!important}#novaFavoriteSection{min-height:65vh;padding-top:40px}.favorite-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.favorite-tabs button{background:#252532}.favorite-tabs button[aria-pressed=true]{background:#7c3aed}#novaFavoriteRail .game-tile{width:174px}#favoriteGiftGrid{margin-top:16px}#novaFavoriteStatus:not(:empty){padding:20px;border:1px dashed #49405e;border-radius:12px}#novaFavoriteClose{flex-shrink:0} @media(max-width:520px){#novaFavoriteRail .game-tile{flex:0 0 calc(50% - 7px);width:auto}}
 </style><style>
 body:not(.locked):not(.recovering){padding-left:94px}#novaSide{width:94px;padding:84px 7px 12px;gap:8px;overflow-y:auto}#novaSide button{position:relative;width:100%;height:64px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#a9a4bb;border-radius:12px}#novaSide button svg{width:24px;height:24px}#novaSide .nav-label{font-size:11px;line-height:1.2}#novaSide button.active{background:#39245d;color:#d8b4fe;box-shadow:inset 3px 0 #a78bfa}#novaSide button:hover{color:#e9d5ff;transform:none}.nav-count{position:absolute;top:3px;right:5px;background:#7c3aed;color:white;border-radius:12px;font-size:10px;padding:2px 5px}body.games-view #gameBanner,body.games-view #shop,body.gifts-view #gameBanner,body.gifts-view .nova-preview{display:none!important}body.games-view .nova-preview{min-height:70vh;padding-top:28px}body.games-view #novaGameRail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible}body.games-view .nova-rowhead button{display:none}body.gifts-view #shop{min-height:70vh} @media(max-width:700px){body:not(.locked):not(.recovering){padding-left:0;padding-bottom:72px}#novaSide{width:auto;height:70px;padding:4px;gap:2px;overflow:visible}#novaSide button{width:auto;flex:1;min-width:0;height:60px}#novaSide .nav-label{font-size:9px}#novaSide button.active{box-shadow:inset 0 3px #a78bfa}body.games-view #novaGameRail{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head>
+</style><style>body:not(.catalog-ready) #novaGameRail,body:not(.catalog-ready) #shop .products,body:not(.catalog-ready) #gameBanner{display:none!important}.catalog-note{padding:16px;color:#c4b5fd}.nova-game .game-add{width:100%;margin-top:8px}.game-tile .nova-game{height:auto}</style></head>
 
 <body>
 <div id="gateLoading" style="padding:40px;text-align:center">NOVA DIGITAL · …</div>
@@ -638,13 +638,16 @@ const db = window.supabase.createClient(
 
 // PRODUCTS
 
-const products = [
+const legacyProducts = [
     {name: "Steam Wallet €20", price: 20},
     {name: "PlayStation €25", price: 25},
     {name: "Xbox €10", price: 10},
     {name: "PC Game Key", price: 14.99}
 ];
 
+const products = Object.create(null);
+const legacySlugs=['steam-wallet-20','playstation-25','xbox-10','pc-game-key'];
+let catalogReady=false;
 // LANGUAGE SYSTEM
 
 let language =
@@ -768,8 +771,8 @@ try {
 
     if (Array.isArray(saved)) {
 
-        cart = saved.filter(id =>
-            Number.isInteger(id) && products[id]
+        cart = saved.map(id=>Number.isInteger(id)?legacySlugs[id]:id).filter(id =>
+            typeof id === "string" || Number.isInteger(id)
         );
 
     }
@@ -781,7 +784,7 @@ try {
 function addToCart(id) {
     if (!requireAccount()) return;
 
-    if (!products[id]) return;
+    if (!catalogReady || !products[id]?.available || products[id].price==null) return;
 
     cart.push(id);
 
@@ -822,13 +825,14 @@ function renderCart() {
 
     let total = 0;
 
-    if (cart.length === 0) {
+    if (!catalogReady || cart.length === 0) {
         container.textContent = t("empty");
     }
 
     cart.forEach((id, index) => {
 
         const product = products[id];
+        if(!product || !product.available || product.price==null) return;
 
         total += product.price;
 
@@ -864,7 +868,7 @@ function renderCart() {
     });
 
     document.getElementById("cartCount").textContent =
-        cart.length;
+        (catalogReady ? cart.length : 0);
 
     document.getElementById("cartTotal").textContent =
         total.toFixed(2);
@@ -885,7 +889,7 @@ function closeCart() {
 
 function checkout() {
 
-    if (cart.length === 0) {
+    if (!catalogReady || cart.length === 0) {
 
         alert(t("empty"));
         return;
@@ -1260,63 +1264,42 @@ updateLanguage();
 (()=>{const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';const off='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9 5.4A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6 6.5C3.4 8.6 2 12 2 12s3.5 7 10 7a11 11 0 0 0 5-1.2"/></svg>';document.querySelectorAll('input[type="password"]').forEach(input=>{const wrap=document.createElement('div');wrap.className='password-wrap';input.before(wrap);wrap.append(input);const b=document.createElement('button');b.type='button';b.className='password-eye';wrap.append(b);function sync(){const shown=input.type==='text';b.innerHTML=shown?off:eye;const bg=typeof language!=='undefined'&&language==='bg';b.setAttribute('aria-label',shown?(bg?'Скрий паролата':'Hide password'):(bg?'Покажи паролата':'Show password'));b.setAttribute('aria-pressed',String(shown));b.title=b.getAttribute('aria-label');wrap.hidden=input.hidden;b.style.top=(input.offsetTop+(input.offsetHeight-40)/2)+'px';}b.addEventListener('click',()=>{input.type=input.type==='password'?'text':'password';sync();});new MutationObserver(sync).observe(input,{attributes:true,attributeFilter:['hidden','disabled']});new ResizeObserver(sync).observe(input);document.addEventListener('click',e=>{if(e.target.closest('[onclick="changeLanguage()"]'))sync();});sync();});})();
 </script>
 <script>
-(()=>{const grid=document.querySelector('#shop .products'),cards=Array.from(grid.querySelectorAll('.product')),search=document.getElementById('shopSearch'),sort=document.getElementById('shopSort'),buttons=Array.from(document.querySelectorAll('.categories button'));let category='all';let favorites;try{favorites=new Set(JSON.parse(localStorage.getItem('novaFavorites')||'[]'))}catch{favorites=new Set()}function filter(){const q=search.value.trim().toLowerCase();let count=0;const indices=cards.map((_,i)=>i);if(sort.value!=='default')indices.sort((a,b)=>(products[a].price-products[b].price)*(sort.value==='low'?1:-1));for(const i of indices){const card=cards[i];card.hidden=!( (category==='all'||category===String(i)||(category==='gift'&&i<3)||(category==='favorites'&&favorites.has(i)))&&products[i].name.toLowerCase().includes(q));if(!card.hidden)count++;grid.append(card);}document.getElementById('shopEmpty').hidden=count!==0;}search.addEventListener('input',filter);sort.addEventListener('change',filter);buttons.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.category==='favorites'&&!requireAccount())return;category=b.dataset.category;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter();}));const top=document.getElementById('topSearch');document.querySelectorAll('[data-fav]').forEach(b=>{const i=Number(b.dataset.fav);function paint(){b.textContent=favorites.has(i)?'♥':'♡';b.setAttribute('aria-pressed',String(favorites.has(i)))}b.addEventListener('click',()=>{if(!requireAccount())return;favorites.has(i)?favorites.delete(i):favorites.add(i);localStorage.setItem('novaFavorites',JSON.stringify([...favorites]));paint();filter()});paint()});filter();})();
-</script><script>
-(()=>{const games=[{name:'Cyberpunk 2077',id:1091500,bg:'Открий света на Night City.',en:'Discover the world of Night City.',color:'#51411b'},{name:'Red Dead Redemption 2',id:1174180,bg:'Приключение в Дивия запад.',en:'An adventure in the Wild West.',color:'#681e20'},{name:'Elden Ring',id:1245620,bg:'Открий един мрачен фентъзи свят.',en:'Discover a dark fantasy world.',color:'#34463b'},{name:'Hades',id:1145360,bg:'Избягай от подземния свят.',en:'Escape the Underworld.',color:'#682b26'},{name:'Hollow Knight',id:367520,bg:'Изследвай загадъчното кралство Hallownest.',en:'Explore the mysterious kingdom of Hallownest.',color:'#263b50'}];const root=document.getElementById('gameBanner'),art=document.getElementById('bannerArt'),dots=document.getElementById('bannerDots'),pause=document.getElementById('bannerPause');let index=0,timer,paused=false;const bg=()=>document.documentElement.lang==='bg';games.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',g.name);b.onclick=()=>{show(i);restart()};dots.append(b)});function labels(){const browse=document.getElementById('bannerBrowse');const rdr=games[index].id===1174180;browse.textContent=rdr?(bg()?'Разгледай играта':'View game'):(bg()?'Разгледай продуктите':'Browse products');browse.onclick=()=>{if(rdr)location.href='red-dead-redemption-2.html';else document.getElementById('shop').scrollIntoView({behavior:'smooth'})};document.getElementById('bannerKicker').textContent=bg()?'ИЗБРАНИ ИГРИ · ДЕМОНСТРАЦИЯ':'FEATURED GAMES · PREVIEW';document.getElementById('bannerDescription').textContent=games[index][bg()?'bg':'en'];pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?(bg()?'Пусни':'Play'):(bg()?'Пауза':'Pause'));document.getElementById('bannerPrev').setAttribute('aria-label',bg()?'Предишен слайд':'Previous slide');document.getElementById('bannerNext').setAttribute('aria-label',bg()?'Следващ слайд':'Next slide')}function show(i){index=(i+games.length)%games.length;const g=games[index];document.getElementById('bannerTitle').textContent=g.name;art.style.backgroundImage=`linear-gradient(90deg,#101018f5 0%,#101018bb 38%,#10101822 100%),url(https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/library_hero.jpg),linear-gradient(110deg,#171421,${g.color})`;Array.from(dots.children).forEach((b,j)=>b.setAttribute('aria-current',String(j===index)));labels()}function restart(){clearInterval(timer);if(!paused&&!document.hidden)timer=setInterval(()=>show(index+1),5000)}document.getElementById('bannerPrev').onclick=()=>{show(index-1);restart()};document.getElementById('bannerNext').onclick=()=>{show(index+1);restart()};pause.onclick=()=>{paused=!paused;labels();restart()};document.addEventListener('visibilitychange',restart);new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});show(0);restart()})();
-</script>
-<script>
-(()=>{
-const wrap=document.getElementById('novaSearchWrap'), input=document.getElementById('topSearch'), results=document.getElementById('novaSearchResults');
-const games=[...document.querySelectorAll('#novaGameRail a.nova-game')].map(a=>({name:a.querySelector('h3').textContent,img:a.querySelector('img').getAttribute('src'),href:a.getAttribute('href'),game:true}));
-const cards=[...document.querySelectorAll('#shop .product')].sort((a,b)=>Number(a.querySelector('[data-fav]').dataset.fav)-Number(b.querySelector('[data-fav]').dataset.fav));
-const items=[...games,...cards.map((card,i)=>({name:products[i].name,img:card.querySelector('img').getAttribute('src'),card,i,game:false}))];
-const aliases={'Cyberpunk 2077':'киберпънк cyberpunk','Red Dead Redemption 2':'ред дед редемпшън rdr2','Elden Ring':'елдън ринг елден','Hades':'хадес хейдис','Hollow Knight':'холоу найт холоу кнайт','Steam Wallet €20':'стийм подаръчна карта gift card','PlayStation €25':'плейстейшън psn подаръчна карта gift card','Xbox €10':'иксбокс подаръчна карта gift card','PC Game Key':'ключ игра pc game key'};
-const bg=()=>document.documentElement.lang==='bg';
-function close(){results.hidden=true;input.setAttribute('aria-expanded','false');}
-function render(){const q=input.value.trim().toLowerCase();results.replaceChildren();if(!q){close();return;}const matches=items.filter(x=>q.split(/\s+/).every(word=>(x.name+' '+(aliases[x.name]||'')).toLowerCase().includes(word)));const heading=document.createElement('div');heading.className='search-heading';heading.textContent=matches.length?(bg()?'Резултати: ':'Results: ')+matches.length:(bg()?'Няма намерени резултати.':'No results found.');results.append(heading);for(const x of matches){const row=document.createElement(x.game?'a':'button');row.className='search-result';if(x.game)row.href=x.href;else{row.type='button';row.onclick=()=>{input.value='';close();document.querySelector('[data-side=gift]').click();document.getElementById('shopSearch').value='';document.querySelector('.categories [data-category="all"]').click();x.card.scrollIntoView({behavior:'smooth',block:'center'});x.card.querySelector('.product-info button').focus({preventScroll:true});};}const img=document.createElement('img');img.src=x.img;img.alt='';const copy=document.createElement('div');copy.className='search-copy';const name=document.createElement('strong');name.textContent=x.name;const meta=document.createElement('small');meta.textContent=x.game?'PC / STEAM · '+(bg()?'Очаквайте':'Coming soon'):'€'+products[x.i].price.toFixed(2);copy.append(name,meta);const arrow=document.createElement('span');arrow.className='search-arrow';arrow.textContent='›';row.append(img,copy,arrow);results.append(row);}results.hidden=false;input.setAttribute('aria-expanded','true');}
-input.addEventListener('input',render);input.addEventListener('focus',render);wrap.addEventListener('keydown',e=>{const rows=[...results.querySelectorAll('.search-result')];const i=rows.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();input.focus();close();}else if(!results.hidden&&rows.length&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();if(e.key==='ArrowUp'&&i===0)input.focus();else rows[e.key==='ArrowDown'?(i+1)%rows.length:i<0?rows.length-1:i-1].focus();}else if(e.key==='Enter'&&document.activeElement===input&&!results.hidden&&rows.length){e.preventDefault();rows[0].click();}});document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close();});wrap.addEventListener('focusout',e=>{if(!wrap.contains(e.relatedTarget))close();});new MutationObserver(()=>{input.setAttribute('aria-label',bg()?'Търси игри и продукти':'Search games and products');if(!results.hidden)render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});input.setAttribute('aria-label',bg()?'Търси игри и продукти':'Search games and products');
-})();
-</script>
-<script>
-(()=>{
-const section=$('novaFavoriteSection'), rail=$('novaFavoriteRail'), status=$('novaFavoriteStatus'), side=document.querySelector('[data-side="favorites"]');
-const bg=()=>language==='bg';
-const catalog=[...document.querySelectorAll('#novaGameRail a.nova-game')].map(a=>({id:a.getAttribute('href').replace(/\.html$/,''),a}));
-const known=new Set(catalog.map(g=>g.id));
-let uid=null, epoch=0, saved=new Set(), ready=false, busy=false, failed=false;
-const badge=document.createElement('span');badge.id='novaFavoriteBadge';side.append(badge);
-function heart(g){const b=document.createElement('button');b.type='button';b.className='game-heart';b.dataset.gameFavorite=g.id;b.onclick=()=>toggle(g.id);return b;}
-for(const g of catalog){const tile=document.createElement('div');tile.className='game-tile';g.a.before(tile);tile.append(g.a,heart(g));}
-let tab='games';
-function paint(){
- $('novaFavoriteTitle').textContent=bg()?'Моите любими':'My Favorites'; $('favoriteSubtitle').textContent=bg()?'Твоята лична колекция':'Your personal collection'; $('novaGameFavorites').textContent=(bg()?'Игри':'Games')+' ('+(ready?saved.size:'—')+')';
- $('novaGiftFavorites').textContent=(bg()?'Карти и ключове':'Gift cards & keys')+' ('+giftCards().length+')'; $('novaGameFavorites').setAttribute('aria-pressed',String(tab==='games')); $('novaGiftFavorites').setAttribute('aria-pressed',String(tab==='gifts')); rail.hidden=tab!=='games'; $('favoriteGiftGrid').hidden=tab!=='gifts';
- $('novaFavoriteClose').setAttribute('aria-label',bg()?'Затвори':'Close');
-
- badge.hidden=!uid||!ready;badge.textContent=saved.size;side.title=bg()?'Любими':'Favorites';side.setAttribute('aria-label',side.title);
- status.textContent=failed?(bg()?'Грешка при зареждане или запазване. Опитай отново.':'Could not load or save. Try again.'):!ready?(bg()?'Зареждане…':'Loading…'):!saved.size?(bg()?'Все още нямаш любими игри.':'No favorite games yet.'):'';
- if(tab==='gifts')status.textContent=giftCards().length?'':(bg()?'Все още нямаш любими карти.':'No favorite gift cards yet.');
- for(const b of document.querySelectorAll('[data-game-favorite]')){const active=saved.has(b.dataset.gameFavorite);b.textContent=active?'♥':'♡';b.setAttribute('aria-pressed',String(active));b.title=(active?(bg()?'Премахни от любими':'Remove from favorites'):(bg()?'Добави в любими':'Add to favorites'));b.setAttribute('aria-label',b.title+' — '+catalog.find(g=>g.id===b.dataset.gameFavorite).a.querySelector('h3').textContent);b.disabled=busy;}
-}
-function render(){rail.replaceChildren();for(const g of catalog){if(!saved.has(g.id))continue;const tile=document.createElement('div');tile.className='game-tile';tile.append(g.a.cloneNode(true),heart(g));rail.append(tile);}paint();}
-async function load(id, token){try{const {data,error}=await db.from('favorites').select('game_id').eq('user_id',id);if(error)throw error;if(token!==epoch||currentUser?.id!==id)return;saved=new Set(data.map(r=>r.game_id).filter(x=>known.has(x)));ready=true;failed=false;}catch(e){if(token!==epoch)return;failed=true;}finally{if(token===epoch){busy=false;render();}}}
-function sync(id){if(id===uid)return;uid=id;const token=++epoch;saved=new Set();ready=false;failed=false;busy=!!id;exitFavorites();render();if(id)setTimeout(()=>load(id,token),0);}
-async function toggle(id){if(!requireAccount())return;if(currentUser.id!==uid)sync(currentUser.id);if(busy)return;if(!ready){busy=true;paint();await load(uid,epoch);if(!ready||currentUser?.id!==uid)return;}const user=uid,token=epoch;busy=true;failed=false;paint();try{const removing=saved.has(id);const result=removing?await db.from('favorites').delete().eq('user_id',user).eq('game_id',id):await db.from('favorites').insert({user_id:user,game_id:id});if(result.error&&result.error.code!=='23505')throw result.error;if(token!==epoch||currentUser?.id!==user)return;removing?saved.delete(id):saved.add(id);}catch(e){if(token===epoch){failed=true;alert(bg()?'Не успяхме да запазим промяната. Опитай отново.':'Could not save the change. Try again.');}}finally{if(token===epoch){busy=false;render();}}}
-function giftCards(){return [...document.querySelectorAll('#shop .product')].filter(c=>c.querySelector('[data-fav]').getAttribute('aria-pressed')==='true');}
-function renderGifts(){const grid=$('favoriteGiftGrid');grid.replaceChildren();for(const card of giftCards()){const copy=card.cloneNode(true);copy.hidden=false;const original=card.querySelector('[data-fav]');const button=copy.querySelector('[data-fav]');button.removeAttribute('data-fav');button.onclick=()=>{original.click();renderGifts();paint();};grid.append(copy);}}
-function exitFavorites(){const wasOpen=document.body.classList.contains('favorite-view');document.body.classList.remove('favorite-view');section.hidden=true;side.classList.remove('active');if(wasOpen)document.dispatchEvent(new Event('nova-favorites-closed'));}
-function showTab(next){tab=next;renderGifts();paint();}
-side.addEventListener('click',()=>{if(!requireAccount())return;document.body.classList.add('favorite-view');section.hidden=false;side.classList.add('active');showTab('games');if(!ready&&!busy){busy=true;paint();load(uid,epoch);}window.scrollTo({top:0,behavior:'smooth'});});
-$('novaFavoriteClose').onclick=()=>{exitFavorites();window.scrollTo({top:0,behavior:'smooth'});};
-$('novaGameFavorites').onclick=()=>showTab('games');
-$('novaGiftFavorites').onclick=()=>showTab('gifts');
-document.addEventListener('click',e=>{if(e.target.closest('[data-side]:not([data-side="favorites"])')||e.target.closest('#novaSearchResults button.search-result'))exitFavorites();},true);
-document.querySelectorAll('#shop [data-fav]').forEach(b=>b.addEventListener('click',()=>{renderGifts();paint();}));
-new MutationObserver(()=>{renderGifts();paint();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-db.auth.onAuthStateChange((event,session)=>sync(session?.user?.id||null));sync(currentUser?.id||null);render();
-})();
-</script>
-<script>
 (()=>{const side=document.getElementById('novaSide'), buttons=[...side.querySelectorAll('[data-nav]')];function active(key){buttons.forEach(b=>{b.classList.toggle('active',b.dataset.nav===key);if(b.dataset.nav===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}function view(key){document.body.classList.toggle('games-view',key==='all');document.body.classList.toggle('gifts-view',key==='gift');active(key);if(key==='home'||key==='gift'){document.getElementById('shopSearch').value='';document.querySelector('.categories [data-category=all]').click();}window.scrollTo({top:0,behavior:'smooth'});}for(const b of buttons){if(['home','all','gift'].includes(b.dataset.nav))b.addEventListener('click',()=>view(b.dataset.nav));}side.querySelector('[data-nav=favorites]').addEventListener('click',()=>{if(document.body.classList.contains('favorite-view')){document.body.classList.remove('games-view','gifts-view');active('favorites');}});document.addEventListener('nova-favorites-closed',()=>view('home'));function labels(){const bg=document.documentElement.lang==='bg';for(const b of buttons){const l=b.querySelector('.nav-label');l.textContent=l.dataset[bg?'bg':'en'];b.title=l.textContent;b.setAttribute('aria-label',l.textContent);}}function count(){const n=document.getElementById('cartCount').textContent;const badge=document.getElementById('sideCartCount');badge.textContent=n;badge.hidden=n==='0';}new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(count).observe(document.getElementById('cartCount'),{childList:true,characterData:true,subtree:true});labels();count();active('home');})();
+</script><script>
+
+(async()=>{
+const bg=()=>language==='bg', rail=$('novaGameRail'), grid=document.querySelector('#shop .products'), favRail=$('novaFavoriteRail'), favGrid=$('favoriteGiftGrid'), section=$('novaFavoriteSection');
+const fallback=[...grid.querySelectorAll('img')].map(i=>i.src);rail.replaceChildren();grid.replaceChildren();
+const note=document.createElement('p');note.className='catalog-note';note.setAttribute('role','status');document.querySelector('.nova-preview').prepend(note);
+const note2=note.cloneNode();$('shop').prepend(note2);
+let state='loading';function notes(){const msg=state==='loading'?(bg()?'Зареждане на каталога…':'Loading catalog…'):state==='error'?(bg()?'Каталогът не е достъпен. Презареди страницата.':'Catalog unavailable. Reload the page.'):'';note.textContent=note2.textContent=msg;note.hidden=note2.hidden=!msg;}
+notes();new MutationObserver(notes).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function safeUrl(v){try{if(!v)return null;const u=new URL(v,location.href);return u.protocol==='https:'?u.href:null;}catch{return null;}}
+const {data,error}=await db.from('store_products').select('id,slug,name,category,price,image_url,platform,genre,description_bg,description_en,page_url,sort_order,available').eq('active',true).order('sort_order').order('id');
+if(error){state='error';notes();return;}
+for(const p of data){p.slug=p.slug||p.id;p.price=p.price==null?null:Number(p.price);products[p.slug]=p;}
+const rows=Object.values(products), games=rows.filter(p=>p.category==='game'), gifts=rows.filter(p=>p.category!=='game');
+let localFav=new Set();try{localFav=new Set(JSON.parse(localStorage.getItem('novaFavorites')||'[]').map(x=>Number.isInteger(x)?legacySlugs[x]:x));}catch{}
+let saved=new Set(),uid=null,ready=false,epoch=0,busy=false,tab='games',category='all';
+const badge=document.createElement('span');badge.id='novaFavoriteBadge';document.querySelector('[data-side=favorites]').append(badge);
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
+function price(p){return p.price==null?t('novaUnavailable'):'€'+p.price.toFixed(2);}
+function img(p){const n=el('img');n.alt=p.name;n.loading='lazy';n.src=safeUrl(p.image_url)||fallback[legacySlugs.indexOf(p.slug)]||'logo.svg';n.onerror=()=>{n.onerror=null;n.src='logo.svg';};return n;}
+function heart(p){const b=el('button',p.category==='game'?'game-heart':'fav');b.type='button';const on=(p.category==='game'?saved:localFav).has(p.slug);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(bg()?'Любими: ':'Favorites: ')+p.name);b.onclick=()=>toggle(p);return b;}
+function add(p){const b=el('button','game-add',p.available&&p.price!=null?t('add'):t('novaUnavailable'));b.type='button';b.disabled=!p.available||p.price==null;b.onclick=()=>addToCart(p.slug);return b;}
+function tile(p){const game=p.category==='game', root=el('div',game?'game-tile':'product');root.dataset.slug=p.slug;const url=safeUrl(p.page_url);if(game){const a=el(url?'a':'article','nova-game rdr-link');if(url)a.href=url;const copy=el('div');copy.append(el('small','',p.platform||''),el('h3','',p.name),el('span','',price(p)));a.append(img(p),copy);root.append(a,heart(p));if(p.available&&p.price!=null)root.append(add(p));}else{const pic=el('div','product-image '+(['steam','playstation','xbox','pc'][legacySlugs.indexOf(p.slug)]||'pc'));pic.append(img(p),heart(p));const copy=el('div','product-info');copy.append(el('h3','',p.name),el('div','price',price(p)),add(p));root.append(pic,copy);}return root;}
+function render(){rail.replaceChildren(...games.map(tile));const q=$('shopSearch').value.toLowerCase();let list=gifts.filter(p=>(category==='all'||(p.platform||'').toLowerCase().includes(['steam','playstation','xbox','pc'][Number(category)]||'__'))&&p.name.toLowerCase().includes(q));const sort=$('shopSort').value;if(sort!=='default')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity) || 0);if(sort==='high')list.reverse();grid.replaceChildren(...list.map(tile));$('shopEmpty').hidden=!!list.length;const g=games.filter(p=>saved.has(p.slug)), f=gifts.filter(p=>localFav.has(p.slug));favRail.replaceChildren(...g.map(tile));favGrid.replaceChildren(...f.map(tile));favRail.hidden=tab!=='games';favGrid.hidden=tab!=='gifts';$('novaFavoriteTitle').textContent=bg()?'Моите любими':'My Favorites';$('favoriteSubtitle').textContent=bg()?'Твоята лична колекция':'Your personal collection';$('novaGameFavorites').textContent=(bg()?'Игри':'Games')+' ('+g.length+')';$('novaGiftFavorites').textContent=(bg()?'Карти и ключове':'Gift cards & keys')+' ('+f.length+')';$('novaGameFavorites').setAttribute('aria-pressed',String(tab==='games'));$('novaGiftFavorites').setAttribute('aria-pressed',String(tab==='gifts'));$('novaFavoriteStatus').textContent=tab==='games'&&!ready?(bg()?'Зареждане…':'Loading…'):(tab==='games'?g:f).length?'':(bg()?'Няма любими продукти.':'No favorites yet.');badge.hidden=!uid;badge.textContent=g.length+f.length;}
+async function sync(id){const token=++epoch;uid=id;saved=new Set();ready=!id;render();if(!id)return;const r=await db.from('favorites').select('game_id').eq('user_id',id);if(token!==epoch)return;if(r.error){$('novaFavoriteStatus').textContent=r.error.message;return;}saved=new Set(r.data.map(x=>x.game_id));ready=true;render();}
+async function toggle(p){if(!requireAccount())return;if(p.category!=='game'){localFav.has(p.slug)?localFav.delete(p.slug):localFav.add(p.slug);localStorage.setItem('novaFavorites',JSON.stringify([...localFav]));render();return;}if(!ready||busy||uid!==currentUser.id)return;busy=true;const token=epoch,id=uid,on=saved.has(p.slug);try{const r=on?await db.from('favorites').delete().eq('user_id',id).eq('game_id',p.slug):await db.from('favorites').insert({user_id:id,game_id:p.slug});if(r.error)throw r.error;if(token===epoch){on?saved.delete(p.slug):saved.add(p.slug);render();}}catch(e){alert(e.message);}finally{busy=false;}}
+function exit(){const was=!section.hidden;section.hidden=true;document.body.classList.remove('favorite-view');if(was)document.dispatchEvent(new Event('nova-favorites-closed'));}
+document.querySelector('[data-side=favorites]').addEventListener('click',()=>{if(!requireAccount())return;document.body.classList.remove('games-view','gifts-view');document.body.classList.add('favorite-view');section.hidden=false;tab='games';render();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav==='favorites'));window.scrollTo(0,0);});$('novaFavoriteClose').onclick=exit;$('novaGameFavorites').onclick=()=>{tab='games';render();};$('novaGiftFavorites').onclick=()=>{tab='gifts';render();};document.addEventListener('click',e=>{if(e.target.closest('[data-side]:not([data-side=favorites])'))exit();},true);
+document.querySelectorAll('.categories button').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;document.querySelectorAll('.categories button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));$('shopSearch').addEventListener('input',render);$('shopSort').addEventListener('change',render);
+const input=$('topSearch'), results=$('novaSearchResults'),wrap=$('novaSearchWrap');function close(){results.hidden=true;input.setAttribute('aria-expanded','false');}function search(){const q=input.value.trim().toLowerCase();results.replaceChildren();if(!q){close();return;}const matches=rows.filter(p=>(p.name+' '+(p.platform||'')+' '+(p.genre||'')).toLowerCase().includes(q));results.append(el('div','search-heading',matches.length?(bg()?'Резултати: ':'Results: ')+matches.length:t('noResults')));for(const p of matches){const b=el('button','search-result');b.type='button';const copy=el('div','search-copy');copy.append(el('strong','',p.name),el('small','',price(p)));b.append(img(p),copy);b.onclick=()=>{input.value='';close();const url=safeUrl(p.page_url);if(url){location.href=url;return;}exit();document.querySelector(p.category==='game'?'[data-side=all]':'[data-side=gift]').click();document.querySelectorAll('[data-slug]').forEach(n=>{if(n.dataset.slug===p.slug&&!n.closest('#novaFavoriteSection'))n.scrollIntoView({block:'center'});});};results.append(b);}results.hidden=false;input.setAttribute('aria-expanded','true');}input.addEventListener('input',search);input.addEventListener('focus',search);wrap.addEventListener('keydown',e=>{const a=[...results.querySelectorAll('button')],i=a.indexOf(document.activeElement);if(e.key==='Escape'){close();input.focus();close();}else if(!results.hidden&&a.length&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();a[(i+(e.key==='ArrowDown'?1:a.length-1)+a.length)%a.length].focus();}else if(e.key==='Enter'&&document.activeElement===input&&a.length&&!results.hidden){e.preventDefault();a[0].click();}});document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close();});wrap.addEventListener('focusout',e=>{if(!wrap.contains(e.relatedTarget))close();});
+new MutationObserver(()=>{render();if(!results.hidden)search();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});db.auth.onAuthStateChange((event,session)=>{const id=session?.user?.id||null;if(id!==uid)setTimeout(()=>{if(!id)exit();sync(id);},0);});sync(currentUser?.id||null);
+catalogReady=true;cart=cart.filter(id=>products[id]?.available&&products[id].price!=null);saveCart();state='ready';notes();document.body.classList.add('catalog-ready');render();
+
+(()=>{const games=[{name:'Cyberpunk 2077',id:1091500,bg:'Открий света на Night City.',en:'Discover the world of Night City.',color:'#51411b'},{name:'Red Dead Redemption 2',id:1174180,bg:'Приключение в Дивия запад.',en:'An adventure in the Wild West.',color:'#681e20'},{name:'Elden Ring',id:1245620,bg:'Открий един мрачен фентъзи свят.',en:'Discover a dark fantasy world.',color:'#34463b'},{name:'Hades',id:1145360,bg:'Избягай от подземния свят.',en:'Escape the Underworld.',color:'#682b26'},{name:'Hollow Knight',id:367520,bg:'Изследвай загадъчното кралство Hallownest.',en:'Explore the mysterious kingdom of Hallownest.',color:'#263b50'}].map((g,i)=>({...g,slug:['cyberpunk-2077','red-dead-redemption-2','elden-ring','hades','hollow-knight'][i]})).filter(g=>products[g.slug]).map(g=>({...g,name:products[g.slug].name,bg:products[g.slug].description_bg||g.bg,en:products[g.slug].description_en||g.en}));if(!games.length){document.getElementById('gameBanner').hidden=true;return;}const root=document.getElementById('gameBanner'),art=document.getElementById('bannerArt'),dots=document.getElementById('bannerDots'),pause=document.getElementById('bannerPause');let index=0,timer,paused=false;const bg=()=>document.documentElement.lang==='bg';games.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',g.name);b.onclick=()=>{show(i);restart()};dots.append(b)});function labels(){const browse=document.getElementById('bannerBrowse');const rdr=!!safeUrl(products[games[index].slug].page_url);browse.textContent=rdr?(bg()?'Разгледай играта':'View game'):(bg()?'Разгледай продуктите':'Browse products');browse.onclick=()=>{if(rdr)location.href=safeUrl(products[games[index].slug].page_url);else document.getElementById('shop').scrollIntoView({behavior:'smooth'})};document.getElementById('bannerKicker').textContent=bg()?'ИЗБРАНИ ИГРИ · ДЕМОНСТРАЦИЯ':'FEATURED GAMES · PREVIEW';document.getElementById('bannerDescription').textContent=games[index][bg()?'bg':'en'];pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?(bg()?'Пусни':'Play'):(bg()?'Пауза':'Pause'));document.getElementById('bannerPrev').setAttribute('aria-label',bg()?'Предишен слайд':'Previous slide');document.getElementById('bannerNext').setAttribute('aria-label',bg()?'Следващ слайд':'Next slide')}function show(i){index=(i+games.length)%games.length;const g=games[index];document.getElementById('bannerTitle').textContent=g.name;art.style.backgroundImage=`linear-gradient(90deg,#101018f5 0%,#101018bb 38%,#10101822 100%),url(https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/library_hero.jpg),linear-gradient(110deg,#171421,${g.color})`;Array.from(dots.children).forEach((b,j)=>b.setAttribute('aria-current',String(j===index)));labels()}function restart(){clearInterval(timer);if(!paused&&!document.hidden)timer=setInterval(()=>show(index+1),5000)}document.getElementById('bannerPrev').onclick=()=>{show(index-1);restart()};document.getElementById('bannerNext').onclick=()=>{show(index+1);restart()};pause.onclick=()=>{paused=!paused;labels();restart()};document.addEventListener('visibilitychange',restart);new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});show(0);restart()})();
+
+})().catch(e=>{console.error(e);document.querySelectorAll(".catalog-note").forEach(n=>{n.hidden=false;n.textContent="Catalog error / Грешка при зареждане";});});
 </script></body>
 </html>
