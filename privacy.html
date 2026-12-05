@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Политика за поверителност на NOVA DIGITAL.">
+<title>Политика за поверителност | NOVA DIGITAL</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://nova-digital-6jx.pages.dev/privacy">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #f5f3ff;
+    background:
+        radial-gradient(ellipse at top left, #452278, transparent 45%),
+        radial-gradient(ellipse at bottom right, #30236b, transparent 45%),
+        #12111c;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 5%;
+    background: #191923;
+    border-bottom: 1px solid #39334b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo svg {
+    width: 58px;
+    height: 58px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.brand strong {
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+.brand small {
+    color: #a78bfa;
+    letter-spacing: 5px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button, .button {
+    border: 1px solid #594479;
+    background: #29243b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover, .button:hover {
+    background: #7c3aed;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    padding: 35px;
+    border: 1px solid #594479;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #211831, #352052);
+    margin-bottom: 25px;
+}
+
+.kicker {
+    color: #c4b5fd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: 20px;
+    color: #c4b5fd;
+    margin: 0 0 15px;
+}
+
+p, li {
+    color: #c9c5d6;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.notice {
+    background: #34284c;
+    border: 1px solid #7054a0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 25px;
+    color: #e9d5ff;
+    line-height: 1.7;
+}
+
+article {
+    background: #1c1c29;
+    border: 1px solid #39334b;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+}
+
+article p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: #c4b5fd;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #191923;
+    border-top: 1px solid #39334b;
+    color: #aaa4bc;
+    font-size: 13px;
+}
+
+footer a {
+    display: inline-block;
+    margin: 8px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    .hero, article {
+        padding: 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    button, .button {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="./" aria-label="NOVA DIGITAL">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M7 62L20 16H31L48 45L57 16H69L54 64H43L26 35L18 62Z"
+                fill="#a78bfa"/>
+            <path d="M60 5L64 15L75 19L64 23L60 34L56 23L45 19L56 15Z"
+                fill="#ffffff" stroke="#191923" stroke-width="2"/>
+        </svg>
+
+        <span class="brand">
+            <strong>NOVA</strong>
+            <small>DIGITAL</small>
+        </span>
+    </a>
+
+    <nav>
+        <a class="button" href="./">
+            <span data-lang="bg">Към магазина</span>
+            <span data-lang="en" hidden>Back to store</span>
+        </a>
+
+        <button id="languageBtn" type="button"
+            onclick="changeLanguage()">EN</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- BULGARIAN VERSION -->
+
+<div data-lang="bg">
+
+    <section class="hero">
+        <div class="kicker">NOVA DIGITAL / PRIVACY</div>
+        <h1>Политика за поверителност</h1>
+        <p>Информация за обработването и защитата на личните данни.</p>
+        <p>Версия: 0.1 — 05.12.2026 г.</p>
+    </section>
+
+    <div class="notice">
+        <strong>Демонстрационна версия</strong><br>
+        NOVA DIGITAL е платформа в процес на разработка.
+        Не се приемат реални плащания.
+        Настоящата информация описва основните функции
+        на демонстрационната платформа.
+    </div>
+
+    <article>
+        <h2>1. Администратор на личните данни</h2>
+
+        <p>
+            NOVA DIGITAL е проект, управляван от
+            неговия създател в България.
+        </p>
+
+        <p>
+            За въпроси относно личните данни:
+            <a href="mailto:aleksandarp842@gmail.com">
+                aleksandarp842@gmail.com
+            </a>
+        </p>
+
+        <p>
+            Пълната идентификация на администратора
+            предстои да бъде уточнена в окончателната
+            версия на политиката.
+        </p>
+    </article>
+
+    <article>
+        <h2>2. Какви данни обработваме</h2>
+
+        <ul>
+            <li>Имейл адрес и идентификатор на акаунта.</li>
+            <li>Потребителско име и профилна информация.</li>
+            <li>Избран аватар или качена профилна снимка.</li>
+            <li>Любими продукти и съдържание на количката.</li>
+            <li>История на тестовите поръчки.</li>
+            <li>Оценки, отзиви и дати на публикуване.</li>
+            <li>Запитвания и съобщения до поддръжката.</li>
+            <li>Данни за приемане на условията.</li>
+            <li>Технически данни, свързани с достъпа и сигурността.</li>
+        </ul>
+
+        <p>
+            Паролите се обработват от системата
+            за удостоверяване на Supabase.
+            NOVA DIGITAL не съхранява паролите
+            като обикновен текст в потребителските профили.
+        </p>
+    </article>
+
+    <article>
+        <h2>3. Цели и основания за обработване</h2>
+
+        <p>Данните се използват за:</p>
+
+        <ul>
+            <li>Създаване и управление на акаунти.</li>
+            <li>Удостоверяване на самоличността.</li>
+            <li>Предоставяне на функциите на платформата.</li>
+            <li>Обработка на тестови поръчки.</li>
+            <li>Отговаряне на запитвания.</li>
+            <li>Предотвратяване на злоупотреби.</li>
+            <li>Поддържане на сигурността.</li>
+        </ul>
+
+        <p>
+            Предвидените основания включват предоставяне
+            на заявените от потребителя услуги,
+            легитимен интерес за сигурността,
+            съгласие за незадължителни функции
+            и спазване на приложими законови задължения.
+        </p>
+
+        <p>
+            Конкретните основания за отделните операции
+            подлежат на окончателна проверка.
+        </p>
+    </article>
+
+    <article>
+        <h2>4. Вход чрез Google</h2>
+
+        <p>
+            При избор на вход чрез Google се използва
+            услугата за удостоверяване на Google.
+            В зависимост от предоставените разрешения
+            могат да бъдат получени имейл адрес,
+            име, профилна снимка и идентификатор.
+        </p>
+
+        <p>
+            NOVA DIGITAL не получава паролата
+            на вашия Google акаунт.
+        </p>
+
+        <p>
+            <a href="https://policies.google.com/privacy"
+               target="_blank" rel="noopener noreferrer">
+                Политика за поверителност на Google
+            </a>
+        </p>
+    </article>
+
+    <article>
+        <h2>5. Профилни снимки и публични отзиви</h2>
+
+        <p>
+            Публикуваните отзиви, оценки,
+            потребителски имена и дати
+            могат да бъдат видими за посетителите.
+        </p>
+
+        <p>
+            Профилната снимка може да бъде показвана
+            публично към отзивите при активирана
+            настройка за публичен аватар.
+        </p>
+
+        <p>
+            Настройката може да бъде изключена
+            от потребителския профил.
+            Вече издадени адреси за достъп
+            или запазени от други лица копия
+            могат да останат достъпни.
+        </p>
+
+        <p>
+            Не публикувайте чувствителна информация
+            или лични данни на други лица.
+        </p>
+    </article>
+
+    <article>
+        <h2>6. Поръчки и плащания</h2>
+
+        <p>
+            В демонстрационната версия се съхраняват
+            данни за тестови поръчки, включително
+            продукти, количества, цени и статус.
+        </p>
+
+        <p>
+            Не се обработват реални плащания
+            и не се изискват номера на банкови карти.
+        </p>
+    </article>
+
+    <article>
+        <h2>7. Потребителска поддръжка</h2>
+
+        <p>
+            При използване на Support системата
+            се съхраняват предоставеното име,
+            категорията на запитването,
+            номерът на поръчката, ако е въведен,
+            съобщенията и статусът на запитването.
+        </p>
+
+        <p>
+            Разговорите са предназначени за достъп
+            от съответния потребител и
+            упълномощените администратори.
+        </p>
+
+        <p>
+            Не изпращайте пароли, банкови данни
+            или друга ненужна чувствителна информация.
+        </p>
+    </article>
+
+    <article>
+        <h2>8. Външни доставчици на услуги</h2>
+
+        <p>Платформата използва външни услуги:</p>
+
+        <ul>
+            <li>
+                <a href="https://supabase.com/privacy"
+                   target="_blank" rel="noopener noreferrer">
+                    Supabase
+                </a>
+                — удостоверяване, база данни и файлове.
+            </li>
+
+            <li>
+                <a href="https://www.cloudflare.com/privacypolicy/"
+                   target="_blank" rel="noopener noreferrer">
+                    Cloudflare
+                </a>
+                — хостинг, доставка на съдържание и сигурност.
+            </li>
+
+            <li>
+                <a href="https://policies.google.com/privacy"
+                   target="_blank" rel="noopener noreferrer">
+                    Google
+                </a>
+                — вход, имейл услуги и външно видеосъдържание.
+            </li>
+
+            <li>
+                jsDelivr — зареждане на програмни библиотеки.
+            </li>
+
+            <li>
+                Външни сървъри за изображения
+                и продуктово съдържание.
+            </li>
+        </ul>
+
+        <p>
+            При използване на тези услуги могат да се
+            обработват IP адреси, технически идентификатори
+            и други необходими данни.
+        </p>
+    </article>
+
+    <article>
+        <h2>9. Международно обработване на данни</h2>
+
+        <p>
+            Външните доставчици могат да обработват
+            информация в различни държави,
+            включително извън Европейското
+            икономическо пространство.
+        </p>
+
+        <p>
+            Конкретните местоположения на обработването
+            и приложимите гаранции за международен
+            трансфер предстои да бъдат проверени
+            спрямо настройките и договорите
+            на използваните услуги.
+        </p>
+    </article>
+
+    <article>
+        <h2>10. Cookies и Local Storage</h2>
+
+        <p>
+            Платформата използва локално съхранение
+            в браузъра за функции като:
+        </p>
+
+        <ul>
+            <li>Предпочитан език.</li>
+            <li>Потребителска сесия.</li>
+            <li>Количка и локални предпочитания.</li>
+            <li>Идентификатори на тестови поръчки.</li>
+        </ul>
+
+        <p>
+            Външните услуги могат да използват
+            собствени бисквитки и технологии
+            за локално съхранение.
+        </p>
+
+        <p>
+            Изтриването на локалните данни може
+            да доведе до излизане от акаунта
+            или загуба на локални настройки.
+        </p>
+    </article>
+
+    <article>
+        <h2>11. Сигурност на данните</h2>
+
+        <p>
+            Платформата използва HTTPS,
+            удостоверяване на потребителите,
+            ограничения на достъпа и
+            правила за защита на базата данни.
+        </p>
+
+        <p>
+            Тези мерки намаляват риска,
+            но не гарантират абсолютна сигурност.
+            Потребителите следва да използват
+            надеждни и уникални пароли.
+        </p>
+    </article>
+
+    <article>
+        <h2>12. Срокове за съхранение</h2>
+
+        <p>
+            Данните следва да се съхраняват
+            само докато са необходими за целите,
+            за които са събрани, или докато
+            съхранението им се изисква по закон.
+        </p>
+
+        <p>
+            Към момента конкретните срокове
+            за автоматично изтриване на акаунти,
+            отзиви, тестови поръчки,
+            запитвания и технически записи
+            не са окончателно определени.
+        </p>
+
+        <p>
+            Можете да изпратите искане
+            за изтриване чрез поддръжката.
+        </p>
+    </article>
+
+    <article>
+        <h2>13. Вашите права</h2>
+
+        <p>
+            Съгласно приложимото законодателство
+            за защита на личните данни
+            можете да имате право на:
+        </p>
+
+        <ul>
+            <li>Достъп до личните ви данни.</li>
+            <li>Коригиране на неточни данни.</li>
+            <li>Изтриване на данни.</li>
+            <li>Ограничаване на обработването.</li>
+            <li>Преносимост на данните.</li>
+            <li>Възражение срещу обработването.</li>
+            <li>Оттегляне на предоставено съгласие.</li>
+            <li>Подаване на жалба до надзорен орган.</li>
+        </ul>
+
+        <p>
+            Оттеглянето на съгласие не засяга
+            законосъобразността на предходното
+            обработване, основано на него.
+        </p>
+
+        <p>
+            За упражняване на правата си
+            използвайте посочения имейл
+            или Support системата.
+        </p>
+
+        <p>
+            Надзорен орган в България:
+            <a href="https://cpdp.bg/"
+               target="_blank" rel="noopener noreferrer">
+                Комисия за защита на личните данни
+            </a>.
+        </p>
+    </article>
+
+    <article>
+        <h2>14. Промени в политиката</h2>
+
+        <p>
+            Политиката може да бъде актуализирана
+            при промени във функционалностите
+            и обработването на лични данни.
+            Актуалната версия и дата ще бъдат
+            посочени на тази страница.
+        </p>
+    </article>
+
+    <article>
+        <h2>15. Контакти</h2>
+
+        <p>
+            Имейл:
+            <a href="mailto:aleksandarp842@gmail.com">
+                aleksandarp842@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="support.html">Потребителска поддръжка</a>
+        </p>
+
+        <p>
+            <a href="terms.html">Общи условия</a>
+        </p>
+    </article>
+
+</div>
+
+<!-- ENGLISH VERSION -->
+
+<div data-lang="en" hidden>
+
+    <section class="hero">
+        <div class="kicker">NOVA DIGITAL / PRIVACY</div>
+        <h1>Privacy Policy</h1>
+        <p>Information about personal data processing and protection.</p>
+        <p>Version: 0.1 — December 5, 2026.</p>
+    </section>
+
+    <div class="notice">
+        <strong>Demonstration version</strong><br>
+        NOVA DIGITAL is a platform under development.
+        Real payments are not accepted.
+        This information describes the main functions
+        of the demonstration platform.
+    </div>
+
+    <article>
+        <h2>1. Data controller</h2>
+
+        <p>
+            NOVA DIGITAL is a project operated
+            by its creator in Bulgaria.
+        </p>
+
+        <p>
+            For personal data enquiries:
+            <a href="mailto:aleksandarp842@gmail.com">
+                aleksandarp842@gmail.com
+            </a>
+        </p>
+
+        <p>
+            The full identity of the data controller
+            remains to be specified in the final policy.
+        </p>
+    </article>
+
+    <article>
+        <h2>2. Information we process</h2>
+
+        <ul>
+            <li>Email address and account identifier.</li>
+            <li>Username and profile information.</li>
+            <li>Selected avatar or uploaded profile picture.</li>
+            <li>Favorite products and shopping cart contents.</li>
+            <li>Test order history.</li>
+            <li>Ratings, reviews and publication dates.</li>
+            <li>Support enquiries and messages.</li>
+            <li>Records of acceptance of terms.</li>
+            <li>Technical access and security information.</li>
+        </ul>
+
+        <p>
+            Passwords are processed by the Supabase
+            authentication system. NOVA DIGITAL
+            does not store passwords as plain text
+            in user profiles.
+        </p>
+    </article>
+
+    <article>
+        <h2>3. Purposes and legal bases</h2>
+
+        <p>Information is used for:</p>
+
+        <ul>
+            <li>Creating and managing accounts.</li>
+            <li>User authentication.</li>
+            <li>Providing platform functionality.</li>
+            <li>Processing test orders.</li>
+            <li>Responding to support enquiries.</li>
+            <li>Preventing abuse.</li>
+            <li>Maintaining security.</li>
+        </ul>
+
+        <p>
+            Intended legal bases include providing
+            requested services, legitimate interests
+            in security, consent for optional features
+            and compliance with applicable legal obligations.
+        </p>
+
+        <p>
+            The specific legal bases for individual
+            processing activities remain subject
+            to final verification.
+        </p>
+    </article>
+
+    <article>
+        <h2>4. Google sign-in</h2>
+
+        <p>
+            When you choose Google sign-in,
+            Google authentication services are used.
+            Depending on the permissions granted,
+            we may receive your email address,
+            name, profile picture and identifier.
+        </p>
+
+        <p>
+            NOVA DIGITAL does not receive
+            your Google account password.
+        </p>
+
+        <p>
+            <a href="https://policies.google.com/privacy"
+               target="_blank" rel="noopener noreferrer">
+                Google Privacy Policy
+            </a>
+        </p>
+    </article>
+
+    <article>
+        <h2>5. Profile pictures and public reviews</h2>
+
+        <p>
+            Published reviews, ratings, usernames
+            and dates may be visible to visitors.
+        </p>
+
+        <p>
+            Your profile picture may be displayed
+            publicly alongside reviews when
+            the public avatar setting is enabled.
+        </p>
+
+        <p>
+            This setting can be disabled
+            from your profile. Previously issued
+            access URLs or copies saved by others
+            may remain accessible.
+        </p>
+
+        <p>
+            Do not publish sensitive information
+            or other people's personal data.
+        </p>
+    </article>
+
+    <article>
+        <h2>6. Orders and payments</h2>
+
+        <p>
+            The demonstration platform stores
+            test order information, including products,
+            quantities, prices and order status.
+        </p>
+
+        <p>
+            Real payments are not processed
+            and payment card numbers are not requested.
+        </p>
+    </article>
+
+    <article>
+        <h2>7. Customer support</h2>
+
+        <p>
+            When using the Support system,
+            the submitted name, enquiry category,
+            order number if provided, messages
+            and ticket status are stored.
+        </p>
+
+        <p>
+            Conversations are intended to be accessible
+            to the relevant user and authorized administrators.
+        </p>
+
+        <p>
+            Do not submit passwords, banking details
+            or unnecessary sensitive information.
+        </p>
+    </article>
+
+    <article>
+        <h2>8. External service providers</h2>
+
+        <ul>
+            <li>
+                <a href="https://supabase.com/privacy"
+                   target="_blank" rel="noopener noreferrer">
+                    Supabase
+                </a>
+                — authentication, database and file storage.
+            </li>
+
+            <li>
+                <a href="https://www.cloudflare.com/privacypolicy/"
+                   target="_blank" rel="noopener noreferrer">
+                    Cloudflare
+                </a>
+                — hosting, content delivery and security.
+            </li>
+
+            <li>
+                <a href="https://policies.google.com/privacy"
+                   target="_blank" rel="noopener noreferrer">
+                    Google
+                </a>
+                — sign-in, email services and external video content.
+            </li>
+
+            <li>jsDelivr — software library delivery.</li>
+
+            <li>
+                External servers providing images
+                and product content.
+            </li>
+        </ul>
+
+        <p>
+            These services may process IP addresses,
+            technical identifiers and other
+            necessary information.
+        </p>
+    </article>
+
+    <article>
+        <h2>9. International data processing</h2>
+
+        <p>
+            External providers may process information
+            in different countries, including outside
+            the European Economic Area.
+        </p>
+
+        <p>
+            Specific processing locations and applicable
+            international transfer safeguards remain
+            to be verified against provider settings
+            and contractual arrangements.
+        </p>
+    </article>
+
+    <article>
+        <h2>10. Cookies and local storage</h2>
+
+        <p>
+            The platform uses browser storage
+            for functions including:
+        </p>
+
+        <ul>
+            <li>Language preferences.</li>
+            <li>User sessions.</li>
+            <li>Shopping cart and local preferences.</li>
+            <li>Test order identifiers.</li>
+        </ul>
+
+        <p>
+            External services may use their own
+            cookies and storage technologies.
+        </p>
+
+        <p>
+            Clearing browser storage may sign you out
+            or remove locally stored preferences.
+        </p>
+    </article>
+
+    <article>
+        <h2>11. Data security</h2>
+
+        <p>
+            The platform uses HTTPS, authentication,
+            access restrictions and database
+            protection rules.
+        </p>
+
+        <p>
+            These measures reduce risk but cannot
+            guarantee absolute security.
+            Users should use strong and unique passwords.
+        </p>
+    </article>
+
+    <article>
+        <h2>12. Data retention</h2>
+
+        <p>
+            Personal data should be retained only
+            for as long as necessary for its purposes
+            or as required by applicable law.
+        </p>
+
+        <p>
+            Specific automatic deletion periods
+            for accounts, reviews, test orders,
+            support enquiries and technical records
+            have not yet been finalized.
+        </p>
+
+        <p>
+            You may submit a deletion request
+            through customer support.
+        </p>
+    </article>
+
+    <article>
+        <h2>13. Your rights</h2>
+
+        <p>
+            Under applicable data protection legislation,
+            you may have the right to:
+        </p>
+
+        <ul>
+            <li>Access your personal data.</li>
+            <li>Correct inaccurate information.</li>
+            <li>Request erasure.</li>
+            <li>Restrict processing.</li>
+            <li>Request data portability.</li>
+            <li>Object to processing.</li>
+            <li>Withdraw consent.</li>
+            <li>Complain to a supervisory authority.</li>
+        </ul>
+
+        <p>
+            Withdrawal of consent does not affect
+            the lawfulness of earlier processing
+            based on that consent.
+        </p>
+
+        <p>
+            To exercise your rights, contact us
+            by email or through the Support system.
+        </p>
+
+        <p>
+            Bulgarian supervisory authority:
+            <a href="https://cpdp.bg/"
+               target="_blank" rel="noopener noreferrer">
+                Commission for Personal Data Protection
+            </a>.
+        </p>
+    </article>
+
+    <article>
+        <h2>14. Changes to this policy</h2>
+
+        <p>
+            This policy may be updated when platform
+            functionality or personal data processing
+            changes. The current version and date
+            will be displayed on this page.
+        </p>
+    </article>
+
+    <article>
+        <h2>15. Contact information</h2>
+
+        <p>
+            Email:
+            <a href="mailto:aleksandarp842@gmail.com">
+                aleksandarp842@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="support.html">Customer support</a>
+        </p>
+
+        <p>
+            <a href="terms.html">Terms and Conditions</a>
+        </p>
+    </article>
+
+</div>
+
+</main>
+
+<footer>
+    <p>© <span id="year"></span> NOVA DIGITAL</p>
+
+    <a href="./">
+        <span data-lang="bg">Начало</span>
+        <span data-lang="en" hidden>Home</span>
+    </a>
+
+    <a href="terms.html">
+        <span data-lang="bg">Общи условия</span>
+        <span data-lang="en" hidden>Terms and Conditions</span>
+    </a>
+
+    <a href="support.html">
+        <span data-lang="bg">Поддръжка</span>
+        <span data-lang="en" hidden>Support</span>
+    </a>
+</footer>
+
+<script>
+let language = "bg";
+
+try {
+    language = localStorage.getItem("novaLanguage") === "en"
+        ? "en" : "bg";
+} catch (error) {}
+
+function applyLanguage() {
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-lang]").forEach(element => {
+        element.hidden = element.dataset.lang !== language;
+    });
+
+    document.getElementById("languageBtn").textContent =
+        language === "bg" ? "EN" : "BG";
+
+    document.title = language === "bg"
+        ? "Политика за поверителност | NOVA DIGITAL"
+        : "Privacy Policy | NOVA DIGITAL";
+}
+
+function changeLanguage() {
+    language = language === "bg" ? "en" : "bg";
+
+    try {
+        localStorage.setItem("novaLanguage", language);
+    } catch (error) {}
+
+    applyLanguage();
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+applyLanguage();
+</script>
+
+</body>
+</html>
