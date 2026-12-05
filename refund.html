@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Политика за възстановяване на суми и рекламации на NOVA DIGITAL.">
+<title>Възстановяване на суми | NOVA DIGITAL</title>
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://nova-digital-6jx.pages.dev/refund">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #f5f3ff;
+    background:
+        radial-gradient(ellipse at top left, #452278, transparent 45%),
+        radial-gradient(ellipse at bottom right, #30236b, transparent 45%),
+        #12111c;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 5%;
+    background: #191923;
+    border-bottom: 1px solid #39334b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo svg {
+    width: 58px;
+    height: 58px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.brand strong {
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+.brand small {
+    color: #a78bfa;
+    letter-spacing: 5px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button, .button {
+    display: inline-block;
+    border: 1px solid #594479;
+    background: #29243b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover, .button:hover {
+    background: #7c3aed;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    padding: 35px;
+    border: 1px solid #594479;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #211831, #352052);
+    margin-bottom: 25px;
+}
+
+.kicker {
+    color: #c4b5fd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: 20px;
+    color: #c4b5fd;
+    margin: 0 0 15px;
+}
+
+p, li {
+    color: #c9c5d6;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.notice {
+    background: #34284c;
+    border: 1px solid #7054a0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 25px;
+    color: #e9d5ff;
+    line-height: 1.7;
+}
+
+article {
+    background: #1c1c29;
+    border: 1px solid #39334b;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+}
+
+article p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: #c4b5fd;
+}
+
+.support-card {
+    text-align: center;
+    background: linear-gradient(135deg, #211831, #352052);
+    border-color: #7054a0;
+}
+
+.support-card .button {
+    background: #7c3aed;
+    margin-top: 12px;
+}
+
+.support-card .button:hover {
+    background: #9333ea;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #191923;
+    border-top: 1px solid #39334b;
+    color: #aaa4bc;
+    font-size: 13px;
+}
+
+footer a {
+    display: inline-block;
+    margin: 8px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    .hero, article {
+        padding: 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    button, .button {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a class="logo" href="./" aria-label="NOVA DIGITAL">
+
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M7 62L20 16H31L48 45L57 16H69L54 64H43L26 35L18 62Z"
+                fill="#a78bfa"/>
+            <path d="M60 5L64 15L75 19L64 23L60 34L56 23L45 19L56 15Z"
+                fill="#ffffff" stroke="#191923" stroke-width="2"/>
+        </svg>
+
+        <span class="brand">
+            <strong>NOVA</strong>
+            <small>DIGITAL</small>
+        </span>
+
+    </a>
+
+    <nav>
+
+        <a class="button" href="./">
+            <span data-lang="bg">Към магазина</span>
+            <span data-lang="en" hidden>Back to store</span>
+        </a>
+
+        <button id="languageBtn" type="button"
+            onclick="changeLanguage()">EN</button>
+
+    </nav>
+
+</header>
+
+<main>
+
+<!-- BULGARIAN VERSION -->
+
+<div data-lang="bg">
+
+    <section class="hero">
+
+        <div class="kicker">NOVA DIGITAL / REFUNDS</div>
+
+        <h1>Възстановяване на суми</h1>
+
+        <p>
+            Информация за рекламации, право на отказ
+            и проблеми с дигитални продукти.
+        </p>
+
+        <p>Версия: 0.1 — 05.12.2026 г.</p>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Демонстрационна версия</strong><br>
+
+        NOVA DIGITAL все още не приема реални плащания.
+        Всички поръчки са тестови и не водят до
+        действително плащане или доставка.
+
+        Настоящата страница описва предвидените
+        принципи за бъдещата търговска дейност.
+
+    </div>
+
+    <article>
+
+        <h2>1. Общи положения</h2>
+
+        <p>
+            NOVA DIGITAL е демонстрационна платформа
+            за видеоигри, дигитални ключове
+            и подаръчни карти.
+        </p>
+
+        <p>
+            Окончателните условия за рекламации
+            и възстановяване на суми ще бъдат
+            публикувани преди активиране
+            на реалните продажби.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>2. Тестови поръчки</h2>
+
+        <p>
+            Тестовите поръчки не представляват
+            реални покупки.
+        </p>
+
+        <p>
+            Тъй като не се извършват плащания,
+            няма действително платени суми
+            за възстановяване.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>3. Проблеми с дигитални ключове</h2>
+
+        <p>
+            При бъдещи реални продажби потребителите
+            ще могат да подават рекламации при
+            проблеми като:
+        </p>
+
+        <ul>
+            <li>Невалиден дигитален ключ.</li>
+            <li>Ключ, използван преди доставката.</li>
+            <li>Получен неправилен продукт.</li>
+            <li>Несъответствие с описанието на продукта.</li>
+            <li>Недоставен дигитален продукт.</li>
+            <li>Неправилно или дублирано плащане.</li>
+        </ul>
+
+        <p>
+            Приложимите средства за защита могат
+            да включват привеждане в съответствие,
+            замяна, намаляване на цената или
+            възстановяване на суми съгласно закона.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>4. Право на отказ</h2>
+
+        <p>
+            При договори от разстояние потребителите
+            по правило разполагат с 14-дневен срок
+            за упражняване на право на отказ,
+            когато това право е приложимо.
+        </p>
+
+        <p>
+            При платено цифрово съдържание,
+            което не се предоставя на материален
+            носител, правото на отказ може
+            да бъде загубено след започване
+            на изпълнението само при изпълнение
+            на приложимите законови условия.
+        </p>
+
+        <p>
+            Те включват предварително изрично
+            съгласие на потребителя, потвърждение,
+            че разбира загубата на правото на отказ,
+            и предоставяне на изискуемото
+            потвърждение на договора.
+        </p>
+
+        <p>
+            Дигиталният характер на продукта
+            сам по себе си не премахва
+            потребителските права.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>5. Активирани дигитални ключове</h2>
+
+        <p>
+            Активирането на ключ може да има
+            значение при разглеждането
+            на искане за възстановяване.
+        </p>
+
+        <p>
+            То обаче не отменя автоматично
+            законовите права при дефектен,
+            неправилен или несъответстващ продукт.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>6. Подаване на рекламация</h2>
+
+        <p>
+            За да съобщите за проблем,
+            използвайте Support системата
+            на NOVA DIGITAL.
+        </p>
+
+        <p>Посочете, когато е приложимо:</p>
+
+        <ul>
+            <li>Номер на поръчката.</li>
+            <li>Наименование на продукта.</li>
+            <li>Описание на проблема.</li>
+            <li>Получено съобщение за грешка.</li>
+            <li>Допълнителна относима информация.</li>
+        </ul>
+
+        <p>
+            Не изпращайте пароли, пълни данни
+            на банкови карти или друга
+            ненужна чувствителна информация.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>7. Разглеждане на рекламации</h2>
+
+        <p>
+            При бъдещи реални продажби
+            всяка рекламация ще бъде разглеждана
+            според конкретните обстоятелства
+            и приложимото законодателство.
+        </p>
+
+        <p>
+            Условията на доставчиците няма
+            да ограничават задължителните
+            законови права на потребителите.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>8. Метод и срок за възстановяване</h2>
+
+        <p>
+            При приложимо право на възстановяване
+            сумите ще бъдат върнати съгласно
+            законовите изисквания.
+        </p>
+
+        <p>
+            При право на отказ възстановяването
+            по правило се извършва без неоправдано
+            забавяне и не по-късно от 14 дни
+            след уведомяването за отказа,
+            при спазване на приложимите условия.
+        </p>
+
+        <p>
+            Ще се използва първоначалният
+            платежен метод, освен когато
+            е допустимо и изрично договорено друго.
+        </p>
+
+        <p>
+            Конкретните платежни процедури
+            ще бъдат уточнени след избор
+            на платежен доставчик.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>9. Законни права на потребителите</h2>
+
+        <p>
+            Нищо в настоящата политика
+            не ограничава задължителните права
+            на потребителите съгласно
+            приложимото законодателство.
+        </p>
+
+        <p>
+            Информация за защита на потребителите:
+            <a href="https://kzp.bg/"
+               target="_blank" rel="noopener noreferrer">
+                Комисия за защита на потребителите
+            </a>.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>10. Промени в политиката</h2>
+
+        <p>
+            Политиката ще бъде актуализирана
+            преди започване на реалната
+            търговска дейност.
+        </p>
+
+        <p>
+            Актуалната версия и датата
+            ще бъдат публикувани на тази страница.
+        </p>
+
+    </article>
+
+    <article class="support-card">
+
+        <h2>Нуждаеш се от помощ?</h2>
+
+        <p>
+            Свържи се с NOVA DIGITAL Support.
+        </p>
+
+        <a class="button" href="support.html">
+            Отвори поддръжката
+        </a>
+
+        <p>
+            <a href="mailto:aleksandarp842@gmail.com">
+                aleksandarp842@gmail.com
+            </a>
+        </p>
+
+    </article>
+
+</div>
+
+<!-- ENGLISH VERSION -->
+
+<div data-lang="en" hidden>
+
+    <section class="hero">
+
+        <div class="kicker">NOVA DIGITAL / REFUNDS</div>
+
+        <h1>Refund Policy</h1>
+
+        <p>
+            Information about complaints, withdrawal
+            rights and digital product issues.
+        </p>
+
+        <p>Version: 0.1 — December 5, 2026.</p>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Demonstration version</strong><br>
+
+        NOVA DIGITAL does not currently accept
+        real payments. All orders are test orders
+        and do not result in actual payment or delivery.
+
+        This page describes intended principles
+        for future commercial operations.
+
+    </div>
+
+    <article>
+
+        <h2>1. General information</h2>
+
+        <p>
+            NOVA DIGITAL is a demonstration platform
+            for video games, digital keys and gift cards.
+        </p>
+
+        <p>
+            Final complaint and refund conditions
+            will be published before commercial
+            sales are enabled.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>2. Test orders</h2>
+
+        <p>
+            Test orders do not constitute real purchases.
+        </p>
+
+        <p>
+            As no payments are processed,
+            there are no actual payments to refund.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>3. Digital key issues</h2>
+
+        <p>
+            Once commercial sales become available,
+            customers will be able to submit
+            complaints regarding issues such as:
+        </p>
+
+        <ul>
+            <li>Invalid digital keys.</li>
+            <li>Keys used before delivery.</li>
+            <li>Incorrect products.</li>
+            <li>Products not matching their description.</li>
+            <li>Undelivered digital products.</li>
+            <li>Incorrect or duplicate payments.</li>
+        </ul>
+
+        <p>
+            Applicable remedies may include bringing
+            the product into conformity, replacement,
+            price reduction or refunds as required by law.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>4. Right of withdrawal</h2>
+
+        <p>
+            Consumers generally have a 14-day
+            withdrawal period for distance contracts
+            where the right of withdrawal applies.
+        </p>
+
+        <p>
+            For paid digital content not supplied
+            on a tangible medium, the right of
+            withdrawal may be lost after performance
+            begins only when the applicable
+            legal requirements are satisfied.
+        </p>
+
+        <p>
+            These include prior express consent,
+            acknowledgement of the loss of the
+            withdrawal right and provision of
+            the required contract confirmation.
+        </p>
+
+        <p>
+            The digital nature of a product does not
+            automatically remove consumer rights.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>5. Activated digital keys</h2>
+
+        <p>
+            Key activation may be relevant when
+            reviewing a refund request.
+        </p>
+
+        <p>
+            However, activation does not automatically
+            remove statutory rights relating to
+            defective, incorrect or non-conforming products.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>6. Submitting a complaint</h2>
+
+        <p>
+            To report an issue, please use
+            the NOVA DIGITAL Support system.
+        </p>
+
+        <p>Where applicable, provide:</p>
+
+        <ul>
+            <li>Your order number.</li>
+            <li>Product name.</li>
+            <li>A description of the issue.</li>
+            <li>Any relevant error message.</li>
+            <li>Additional relevant information.</li>
+        </ul>
+
+        <p>
+            Do not submit passwords, full payment
+            card details or unnecessary sensitive information.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>7. Complaint review</h2>
+
+        <p>
+            Once commercial sales are available,
+            complaints will be reviewed according
+            to their circumstances and applicable law.
+        </p>
+
+        <p>
+            Supplier conditions will not override
+            mandatory statutory consumer rights.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>8. Refund methods and timeframes</h2>
+
+        <p>
+            Where a refund is legally due,
+            payments will be returned in accordance
+            with applicable legal requirements.
+        </p>
+
+        <p>
+            For applicable withdrawal rights,
+            reimbursement is generally required
+            without undue delay and no later than
+            14 days after notification of withdrawal,
+            subject to applicable conditions.
+        </p>
+
+        <p>
+            Refunds will use the original payment
+            method unless another method is
+            lawfully and expressly agreed.
+        </p>
+
+        <p>
+            Specific payment procedures will be
+            finalized after a payment provider is selected.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>9. Statutory consumer rights</h2>
+
+        <p>
+            Nothing in this policy limits mandatory
+            consumer rights under applicable law.
+        </p>
+
+        <p>
+            Consumer protection information:
+            <a href="https://kzp.bg/"
+               target="_blank" rel="noopener noreferrer">
+                Bulgarian Commission for Consumer Protection
+            </a>.
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>10. Policy updates</h2>
+
+        <p>
+            This policy will be updated before
+            commercial operations begin.
+        </p>
+
+        <p>
+            The current version and date
+            will be published on this page.
+        </p>
+
+    </article>
+
+    <article class="support-card">
+
+        <h2>Need help?</h2>
+
+        <p>Contact NOVA DIGITAL Support.</p>
+
+        <a class="button" href="support.html">
+            Open Support
+        </a>
+
+        <p>
+            <a href="mailto:aleksandarp842@gmail.com">
+                aleksandarp842@gmail.com
+            </a>
+        </p>
+
+    </article>
+
+</div>
+
+</main>
+
+<footer>
+
+    <p>© <span id="year"></span> NOVA DIGITAL</p>
+
+    <a href="./">
+        <span data-lang="bg">Начало</span>
+        <span data-lang="en" hidden>Home</span>
+    </a>
+
+    <a href="terms.html">
+        <span data-lang="bg">Общи условия</span>
+        <span data-lang="en" hidden>Terms and Conditions</span>
+    </a>
+
+    <a href="privacy.html">
+        <span data-lang="bg">Поверителност</span>
+        <span data-lang="en" hidden>Privacy Policy</span>
+    </a>
+
+    <a href="support.html">
+        <span data-lang="bg">Поддръжка</span>
+        <span data-lang="en" hidden>Support</span>
+    </a>
+
+</footer>
+
+<script>
+
+let language = "bg";
+
+try {
+    language = localStorage.getItem("novaLanguage") === "en"
+        ? "en" : "bg";
+} catch (error) {}
+
+function applyLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-lang]").forEach(element => {
+        element.hidden = element.dataset.lang !== language;
+    });
+
+    document.getElementById("languageBtn").textContent =
+        language === "bg" ? "EN" : "BG";
+
+    document.title = language === "bg"
+        ? "Възстановяване на суми | NOVA DIGITAL"
+        : "Refund Policy | NOVA DIGITAL";
+
+}
+
+function changeLanguage() {
+
+    language = language === "bg" ? "en" : "bg";
+
+    try {
+        localStorage.setItem("novaLanguage", language);
+    } catch (error) {}
+
+    applyLanguage();
+
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+applyLanguage();
+
+</script>
+
+</body>
+</html>
