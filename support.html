@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA DIGITAL | Support</title>
+<meta name="description" content="Свържете се с NOVA DIGITAL за помощ и въпроси.">
+<link rel="canonical" href="https://nova-digital-6jx.pages.dev/support">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(ellipse at top, #30204d, #101018 65%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+header {
+    background: #191923;
+    border-bottom: 1px solid #ffffff15;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+}
+
+.logo svg {
+    width: 48px;
+    height: 48px;
+}
+
+.logo strong {
+    font-size: 24px;
+    letter-spacing: 5px;
+}
+
+.logo small {
+    display: block;
+    color: #a78bfa;
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+button, .button {
+    background: #7c3aed;
+    color: white;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+button:hover, .button:hover {
+    background: #9255f5;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 24px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.tag {
+    color: #a78bfa;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 18px 0;
+}
+
+p {
+    color: #b7b5c7;
+    line-height: 1.7;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.card {
+    background: #1c1b29;
+    border: 1px solid #ffffff14;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.info {
+    padding: 20px 0;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.info:last-child {
+    border: 0;
+}
+
+.info a {
+    color: #b99aff;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ffffff20;
+    background: #12121c;
+    color: white;
+    border-radius: 9px;
+    font: inherit;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #a78bfa;
+}
+
+textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.submit {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.notice {
+    font-size: 12px;
+    color: #aaa7bb;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #858195;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 35px 16px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="/">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M7 62L20 16H31L48 45L57 16H69L54 64H43L26 35L18 62Z" fill="#a78bfa"/>
+            <path d="M60 5L64 15L75 19L64 23L60 34L56 23L45 19L56 15Z" fill="#ffffff" stroke="#191923" stroke-width="2"/>
+        </svg>
+        <div>
+            <strong>NOVA</strong>
+            <small>DIGITAL</small>
+        </div>
+    </a>
+
+    <button id="languageBtn" onclick="toggleLanguage()">EN</button>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="tag">NOVA DIGITAL SUPPORT</span>
+
+        <h1 data-bg="Как можем да помогнем?"
+            data-en="How can we help?">
+            Как можем да помогнем?
+        </h1>
+
+        <p data-bg="Свържи се с нас при въпроси или проблеми."
+           data-en="Contact us with your questions or problems.">
+           Свържи се с нас при въпроси или проблеми.
+        </p>
+
+        <a class="button" href="/"
+           data-bg="← Към магазина"
+           data-en="← Back to store">
+           ← Към магазина
+        </a>
+    </section>
+
+    <div class="layout">
+
+        <section class="card">
+            <h2 data-bg="Контакти" data-en="Contact us">
+                Контакти
+            </h2>
+
+            <div class="info">
+                <strong data-bg="Имейл" data-en="Email">Имейл</strong>
+                <p>
+                    <a href="mailto:aleksandarp842@gmail.com">
+                        aleksandarp842@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="info">
+                <strong data-bg="Обслужване на клиенти"
+                        data-en="Customer support">
+                    Обслужване на клиенти
+                </strong>
+
+                <p data-bg="Ще отговорим възможно най-скоро."
+                   data-en="We will respond as soon as possible.">
+                    Ще отговорим възможно най-скоро.
+                </p>
+            </div>
+
+            <div class="info">
+                <strong data-bg="Сигурност" data-en="Security">
+                    Сигурност
+                </strong>
+
+                <p data-bg="Никога не изпращай пароли, банкови данни или кодове за потвърждение."
+                   data-en="Never send passwords, banking details or verification codes.">
+                    Никога не изпращай пароли, банкови данни или кодове за потвърждение.
+                </p>
+            </div>
+
+            <div class="info">
+                <strong data-bg="Статус на магазина"
+                        data-en="Store status">
+                    Статус на магазина
+                </strong>
+
+                <p data-bg="Магазинът е в демонстрационен режим. Реални покупки все още не се приемат."
+                   data-en="The store is in demo mode. Real purchases are not yet accepted.">
+                    Магазинът е в демонстрационен режим.
+                    Реални покупки все още не се приемат.
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+
+            <h2 data-bg="Изпрати запитване"
+                data-en="Send an inquiry">
+                Изпрати запитване
+            </h2>
+
+            <form id="supportForm">
+
+                <label for="name"
+                       data-bg="Твоето име"
+                       data-en="Your name">
+                    Твоето име
+                </label>
+
+                <input id="name" type="text"
+                       maxlength="100" required>
+
+                <label for="email"
+                       data-bg="Имейл адрес"
+                       data-en="Email address">
+                    Имейл адрес
+                </label>
+
+                <input id="email" type="email"
+                       maxlength="254" required>
+
+                <label for="category"
+                       data-bg="Категория"
+                       data-en="Category">
+                    Категория
+                </label>
+
+                <select id="category" required>
+                    <option value="" data-bg="Избери категория"
+                            data-en="Select category">
+                        Избери категория
+                    </option>
+
+                    <option value="Order" data-bg="Поръчка"
+                            data-en="Order">Поръчка</option>
+
+                    <option value="Payment" data-bg="Плащане"
+                            data-en="Payment">Плащане</option>
+
+                    <option value="Game key" data-bg="Дигитален ключ"
+                            data-en="Game key">Дигитален ключ</option>
+
+                    <option value="Account" data-bg="Профил"
+                            data-en="Account">Профил</option>
+
+                    <option value="Technical" data-bg="Технически проблем"
+                            data-en="Technical issue">Технически проблем</option>
+
+                    <option value="Other" data-bg="Друго"
+                            data-en="Other">Друго</option>
+                </select>
+
+                <label for="order"
+                       data-bg="Номер на поръчка (незадължително)"
+                       data-en="Order number (optional)">
+                    Номер на поръчка (незадължително)
+                </label>
+
+                <input id="order" type="text" maxlength="50">
+
+                <label for="message"
+                       data-bg="Съобщение"
+                       data-en="Message">
+                    Съобщение
+                </label>
+
+                <textarea id="message"
+                          maxlength="2000"
+                          required></textarea>
+
+                <button class="submit" type="submit"
+                        data-bg="Отвори имейл за изпращане"
+                        data-en="Open email to send">
+                    Отвори имейл за изпращане
+                </button>
+
+                <p class="notice"
+                   data-bg="Формата отваря твоето приложение за имейл. Трябва да изпратиш съобщението от него."
+                   data-en="This form opens your email application. You must send the message from there.">
+                    Формата отваря твоето приложение за имейл.
+                    Трябва да изпратиш съобщението от него.
+                </p>
+
+            </form>
+
+        </section>
+    </div>
+
+</main>
+
+<footer>
+    © <span id="year"></span> NOVA DIGITAL
+</footer>
+
+<script>
+let language = localStorage.getItem("novaLanguage") === "en"
+    ? "en" : "bg";
+
+function applyLanguage() {
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-bg][data-en]")
+        .forEach(element => {
+            element.textContent = element.dataset[language];
+        });
+
+    document.getElementById("languageBtn").textContent =
+        language === "bg" ? "EN" : "BG";
+
+    localStorage.setItem("novaLanguage", language);
+}
+
+function toggleLanguage() {
+    language = language === "bg" ? "en" : "bg";
+    applyLanguage();
+}
+
+applyLanguage();
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+document.getElementById("supportForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const category = document.getElementById("category").value;
+        const order = document.getElementById("order").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        const subject = "NOVA DIGITAL Support - " + category;
+
+        const body =
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Category: " + category + "\n" +
+            "Order: " + (order || "-") + "\n\n" +
+            message;
+
+        window.location.href =
+            "mailto:aleksandarp842@gmail.com" +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+    });
+</script>
+
+</body>
+</html>
