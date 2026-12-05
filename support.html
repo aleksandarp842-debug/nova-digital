@@ -188,6 +188,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 .ticket { border-top:1px solid #ffffff20; padding:16px 0; overflow-wrap:anywhere; }
 .ticket p { white-space:pre-wrap; }
 #feedback { color:#c4b5fd; }
+.chat-panel{margin-top:24px}.chat-log{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:12px;background:#12121c;border-radius:12px}.chat-bubble{background:#302c40;border-radius:12px;padding:12px;max-width:85%;align-self:flex-start;overflow-wrap:anywhere}.chat-bubble.mine{background:#51318a;align-self:flex-end}.chat-bubble p{white-space:pre-wrap;margin:8px 0;color:white}.chat-bubble small{color:#d2c8e8}.chat-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.chat-panel textarea{min-height:90px}[hidden]{display:none!important}
 </style>
 </head>
 
@@ -383,6 +384,10 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <button id="refresh" type="button" data-bg="Обнови" data-en="Refresh">Обнови</button>
 <div id="tickets" aria-live="polite"></div>
 </section>
+<section class="card chat-panel" id="chatPanel" hidden>
+<h2 id="chatTitle"></h2><div class="chat-actions"><button id="chatClose" type="button" data-bg="Затвори разговора" data-en="Close conversation">Затвори разговора</button><button id="chatRefresh" type="button" data-bg="Обнови" data-en="Refresh">Обнови</button></div>
+<p id="chatState" role="status"></p><div id="chatLog" class="chat-log"></div>
+<form id="chatForm"><label for="chatText" data-bg="Твоят отговор" data-en="Your reply">Твоят отговор</label><textarea id="chatText" maxlength="2000" required></textarea><button class="submit" id="chatSend" type="submit" data-bg="Изпрати съобщение" data-en="Send message">Изпрати съобщение</button></form><p id="chatFeedback" role="status"></p></section>
 </main>
 
 <footer>
@@ -406,7 +411,7 @@ function applyLanguage() {
         language === "bg" ? "EN" : "BG";
 
     localStorage.setItem("novaLanguage", language);
-    if (typeof renderState === "function" && initialized) { renderState(); renderTickets(); showFeedback(); }
+    if (typeof renderState === "function" && initialized) { renderState(); renderTickets(); showFeedback(); renderChat(); }
 }
 
 function toggleLanguage() {
@@ -434,10 +439,10 @@ function renderTickets(){
  const box = $('tickets'); box.replaceChildren(); if(!user)return;
  if(historyError || !rows.length){box.textContent=historyError?tr('Историята не може да се зареди.','Could not load history.'):tr('Няма запитвания.','No tickets.');return;}
  const statuses={open:['Отворено','Open'],in_progress:['В обработка','In progress'],resolved:['Решено','Resolved'],closed:['Затворено','Closed']};
- for(const row of rows){const item=document.createElement('article');item.className='ticket';const h=document.createElement('strong');h.textContent='#'+row.ticket_number+' · '+tr(...(statuses[row.status]||[row.status,row.status]));const meta=document.createElement('p');meta.textContent=new Date(row.created_at).toLocaleString(language==='bg'?'bg-BG':'en-GB')+' · '+(Array.from($('category').options).find(o=>o.value===row.category)?.textContent||row.category);const msg=document.createElement('p');msg.textContent=row.message;item.append(h,meta,msg);box.append(item);}
+ for(const row of rows){const item=document.createElement('article');item.className='ticket';const h=document.createElement('strong');h.textContent='#'+row.ticket_number+' · '+tr(...(statuses[row.status]||[row.status,row.status]));const meta=document.createElement('p');meta.textContent=new Date(row.created_at).toLocaleString(language==='bg'?'bg-BG':'en-GB')+' · '+(Array.from($('category').options).find(o=>o.value===row.category)?.textContent||row.category);const msg=document.createElement('p');msg.textContent=row.message;const b=document.createElement('button');b.type='button';b.textContent=tr('Отвори разговор','Open conversation');b.onclick=()=>openChat(row);item.append(h,meta,msg,b);box.append(item);}
 }
-async function loadTickets(){const n=++seq; if(!user)return;const id=user.id;try{const {data,error}=await db.from('support_tickets').select('ticket_number,category,message,status,created_at').eq('user_id',id).order('created_at',{ascending:false}).limit(50);if(n!==seq||user?.id!==id)return;historyError=!!error;rows=data||[];}catch(e){if(n!==seq)return;historyError=true;}renderTickets();}
-async function syncUser(){try{const {data,error}=await db.auth.getUser();user=error?null:data.user;authError=!!error && error.name!=='AuthSessionMissingError';}catch(e){user=null;authError=true;}initialized=true;seq++;rows=[];historyError=false;if(user)$('email').value=user.email||'';else $('email').value='';renderState();renderTickets();if(user)await loadTickets();}
+async function loadTickets(){const n=++seq; if(!user)return;const id=user.id;try{const {data,error}=await db.from('support_tickets').select('id,ticket_number,category,message,status,created_at').eq('user_id',id).order('created_at',{ascending:false}).limit(50);if(n!==seq||user?.id!==id)return;historyError=!!error;rows=data||[];}catch(e){if(n!==seq)return;historyError=true;}renderTickets();}
+async function syncUser(){closeChat();try{const {data,error}=await db.auth.getUser();user=error?null:data.user;authError=!!error && error.name!=='AuthSessionMissingError';}catch(e){user=null;authError=true;}initialized=true;seq++;rows=[];historyError=false;if(user)$('email').value=user.email||'';else $('email').value='';renderState();renderTickets();if(user)await loadTickets();}
 $('refresh').addEventListener('click',loadTickets);
 $('supportForm').addEventListener('submit',async event=>{
  event.preventDefault();if(busy||!initialized)return;
@@ -449,6 +454,17 @@ $('supportForm').addEventListener('submit',async event=>{
  catch(e){const m=String(e.message||'');feedback=m.includes('SUPPORT_WAIT_60_SECONDS')?['Изчакай 60 секунди между запитванията.','Wait 60 seconds between tickets.']:m.includes('SUPPORT_HOURLY_LIMIT')?['Достигнат лимит от 5 запитвания на час.','Hourly limit of 5 tickets reached.']:['Неуспешно изпращане. Обнови историята преди повторен опит.','Submission failed. Refresh history before retrying.'];}
  finally{busy=false;renderState();showFeedback();}
 });
+
+let chatTicket=null, chatRows=[], chatSeq=0, chatBusy=false, chatLoading=false, chatError=false, chatFeedback=null;
+const chatStatuses={open:['Отворено','Open'],in_progress:['В обработка','In progress'],resolved:['Решено','Resolved'],closed:['Затворено','Closed']};
+function closeChat(){chatSeq++;chatTicket=null;chatRows=[];chatLoading=false;chatBusy=false;chatError=false;chatFeedback=null;$('chatPanel').hidden=true;$('chatLog').replaceChildren();$('chatText').value='';$('chatFeedback').textContent='';}
+function renderChat(){if(!chatTicket||!user)return;const t=chatTicket;const log=$('chatLog');const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<60; $('chatTitle').textContent=tr('Разговор #','Conversation #')+t.ticket_number;$('chatState').textContent=chatError?tr('Разговорът не може да се зареди.','Could not load conversation.'):tr(...(chatStatuses[t.status]||[t.status,t.status]));const active=['open','in_progress'].includes(t.status);$('chatForm').hidden=!active;$('chatSend').disabled=chatBusy||chatLoading||chatError; $('chatFeedback').textContent=chatFeedback?tr(...chatFeedback):'';log.replaceChildren();for(const m of [{sender_id:user.id,message:t.message,created_at:t.created_at},...chatRows]){const mine=m.sender_id===user.id;const bubble=document.createElement('div');bubble.className='chat-bubble'+(mine?' mine':'');const name=document.createElement('strong');name.textContent=mine?tr('Ти','You'):'NOVA DIGITAL Support';const text=document.createElement('p');text.textContent=m.message;const time=document.createElement('small');time.textContent=new Date(m.created_at).toLocaleString(language==='bg'?'bg-BG':'en-GB');bubble.append(name,text,time);log.append(bubble);}if(bottom)log.scrollTop=log.scrollHeight;}
+async function openChat(row){closeChat();if(!user)return;chatTicket=row;$('chatPanel').hidden=false;renderChat();$('chatPanel').scrollIntoView({behavior:'smooth'});await loadChat();$('chatLog').scrollTop=$('chatLog').scrollHeight;}
+async function loadChat(){if(!chatTicket||!user||chatLoading)return;const token=++chatSeq,id=chatTicket.id,uid=user.id;const current=()=>token===chatSeq&&chatTicket?.id===id&&user?.id===uid;chatLoading=true;try{const t=await db.from('support_tickets').select('id,ticket_number,message,status,created_at').eq('id',id).eq('user_id',uid).single();if(!current())return;if(t.error)throw t.error;const m=await db.from('support_messages').select('id,sender_id,message,created_at').eq('ticket_id',id).order('created_at',{ascending:false}).order('id',{ascending:false}).limit(100);if(!current())return;if(m.error)throw m.error;chatTicket=t.data;chatRows=m.data.reverse();chatError=false;}catch(e){if(current())chatError=true;}finally{if(current()){chatLoading=false;renderChat();}}}
+$('chatClose').onclick=closeChat;$('chatRefresh').onclick=loadChat;
+$('chatForm').onsubmit=async e=>{e.preventDefault();if(!user||!chatTicket||chatBusy||chatLoading||chatError||!['open','in_progress'].includes(chatTicket.status))return;const message=$('chatText').value.trim();if(!message)return;const id=chatTicket.id,uid=user.id;chatBusy=true;chatFeedback=null;renderChat();try{const r=await db.from('support_messages').insert({ticket_id:id,sender_id:uid,message}).select('id').single();if(r.error)throw r.error;if(chatTicket?.id!==id||user?.id!==uid)return;$('chatText').value='';chatFeedback=['Съобщението е изпратено.','Message sent.'];}catch(e){if(chatTicket?.id!==id||user?.id!==uid)return;chatFeedback=/MESSAGE_WAIT|MESSAGE_RATE_LIMIT/.test(e.message||'')?['Изчакай преди следващото съобщение.','Wait before sending another message.']:['Неуспешно изпращане. Обнови разговора преди повторен опит.','Sending failed. Refresh before retrying.'];}finally{if(chatTicket?.id===id&&user?.id===uid){chatBusy=false;renderChat();await loadChat();}}};
+setInterval(()=>{if(!document.hidden&&chatTicket&&!chatBusy)loadChat();},15000);
+
 applyLanguage();renderState();
 if(db){syncUser();db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN')setTimeout(syncUser,0);});}else{initialized=true;authError=true;renderState();}
 </script>
