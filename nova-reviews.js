@@ -499,6 +499,7 @@ render();
         if (error) throw error;
 
        product = data;
+        console.log('REVIEWS DEBUG:', product);
 
 if (!product.reviews_enabled) {
     root.style.display = 'none';
