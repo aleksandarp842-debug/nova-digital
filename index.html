@@ -1021,11 +1021,20 @@ async function checkout() {
     const notice = $('checkoutNotice');
     notice.textContent = t('testWorking');
     try {
-        const {data,error} = await db.rpc('create_test_order',{p_items:[...counts].map(([product_id,quantity])=>({product_id,quantity}))});
+        const items = [...counts].sort(([a],[b])=>a.localeCompare(b)).map(([product_id,quantity])=>({product_id,quantity}));
+        const signature = JSON.stringify(items);
+        const key = 'novaPendingOrder:v1:' + uid + ':' + signature;
+        let requestId = localStorage.getItem(key);
+        if (!requestId) {
+            requestId = crypto.randomUUID();
+            localStorage.setItem(key, requestId);
+        }
+        const {data,error} = await db.rpc('create_test_order',{p_items:items,p_request_id:requestId});
         if (error || !data) throw error || new Error('Missing order ID');
         if (currentUser?.id !== uid) return;
         cart = [];
         saveCart();
+        localStorage.removeItem(key);
         notice.textContent = t('testSuccess');
         await loadProfile();
         if (currentUser?.id === uid) { closeCart(); openAccount(); selectProfileTab(2); }
