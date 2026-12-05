@@ -321,7 +321,7 @@ function render() {
                         db.from('reviews')
                             .delete()
                             .eq('id', r.id)
-                            .select('id')
+                            .select('id, reviews_enabled')
                             .single()
                     );
                 }
@@ -498,7 +498,14 @@ render();
 
         if (error) throw error;
 
-        product = data;
+       product = data;
+
+if (!product.reviews_enabled) {
+    root.style.display = 'none';
+    return;
+}
+
+root.style.display = '';
 
         const session = await db.auth.getSession();
 
