@@ -29,6 +29,8 @@ let busy = false;
 let ready = false;
 let epoch = 0;
 
+const avatarCache = new Map();
+
 const heading = el('h2');
 const summary = el('div', 'nr-summary');
 const notice = el('p', 'nr-muted');
@@ -62,11 +64,90 @@ root.replaceChildren(
     heading, summary, notice, guest, form, list
 );
 
+/* RESET REVIEW FORM */
+
 function reset() {
     editing = null;
     rating = 0;
     input.value = '';
 }
+
+/* PROFILE AVATAR SYSTEM */
+
+async function getAvatarUrl(path) {
+
+    if (!path || !db) return null;
+
+    const cached = avatarCache.get(path);
+
+    if (cached && cached.expires > Date.now()) {
+        return cached.url;
+    }
+
+    try {
+
+        const { data, error } = await db.storage
+            .from('avatars')
+            .createSignedUrl(path, 300);
+
+        if (error || !data?.signedUrl) {
+            return null;
+        }
+
+        avatarCache.set(path, {
+            url: data.signedUrl,
+            expires: Date.now() + 240000
+        });
+
+        return data.signedUrl;
+
+    } catch (error) {
+
+        console.error('Avatar error:', error);
+        return null;
+    }
+}
+
+function createAvatar(review, name) {
+
+    const avatar = el(
+        'span',
+        'nr-avatar',
+        Array.from(name)[0]?.toUpperCase() || 'G'
+    );
+
+    avatar.style.overflow = 'hidden';
+    avatar.style.flexShrink = '0';
+
+    if (review.avatar) {
+
+        getAvatarUrl(review.avatar).then(url => {
+
+            if (!url || !avatar.isConnected) return;
+
+            const img = document.createElement('img');
+
+            img.alt = '';
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+            img.style.borderRadius = '50%';
+            img.style.display = 'block';
+
+            img.onload = () => {
+                if (avatar.isConnected) {
+                    avatar.replaceChildren(img);
+                }
+            };
+
+            img.src = url;
+        });
+    }
+
+    return avatar;
+}
+
+/* RENDER REVIEWS */
 
 function render() {
 
@@ -80,10 +161,13 @@ function render() {
             / rows.length).toFixed(1)
         : '—';
 
+    const reviewCount = rows.length === 1
+        ? t('1 отзив', '1 review')
+        : rows.length + ' ' + t('отзива', 'reviews');
+
     summary.replaceChildren(
         el('div', 'nr-score', average + ' / 5'),
-        el('div', 'nr-muted',
-            rows.length + ' ' + t('отзива', 'reviews'))
+        el('div', 'nr-muted', reviewCount)
     );
 
     guest.hidden = !ready || !!user;
@@ -107,7 +191,10 @@ function render() {
         'Share your opinion about the game…'
     );
 
-    input.setAttribute('aria-label', input.placeholder);
+    input.setAttribute(
+        'aria-label',
+        input.placeholder
+    );
 
     stars.replaceChildren();
 
@@ -122,12 +209,14 @@ function render() {
         );
 
         b.setAttribute('aria-label', i + ' / 5');
+
         b.setAttribute(
             'aria-pressed',
             String(i <= rating)
         );
 
         b.disabled = busy;
+
         stars.append(b);
     }
 
@@ -145,6 +234,7 @@ function render() {
     list.replaceChildren();
 
     if (ready && !rows.length) {
+
         list.append(
             el('p', 'nr-muted', t(
                 'Все още няма отзиви.',
@@ -156,27 +246,49 @@ function render() {
     for (const r of rows) {
 
         const entry = el('article', 'nr-entry');
+
         const author = el('div', 'nr-author');
-        const name = String(r.nickname || 'Gamer');
+
+        const name = String(
+            r.nickname || 'Gamer'
+        );
+
+        const avatar = createAvatar(r, name);
 
         author.append(
-            el('span', 'nr-avatar',
-                Array.from(name)[0]?.toUpperCase() || 'G'),
+            avatar,
             el('strong', '', name)
+        );
+
+        const date = new Date(
+            r.created_at
+        ).toLocaleDateString(
+            document.documentElement.lang === 'en'
+                ? 'en-GB'
+                : 'bg-BG'
         );
 
         entry.append(
             author,
-            el('div', 'nr-stars',
+
+            el(
+                'div',
+                'nr-stars',
                 '★'.repeat(r.rating) +
-                '☆'.repeat(5 - r.rating)),
-            el('div', 'nr-muted',
-                new Date(r.created_at).toLocaleDateString(
-                    document.documentElement.lang === 'en'
-                        ? 'en-GB'
-                        : 'bg-BG'
-                )),
-            el('p', 'nr-comment', r.comment)
+                '☆'.repeat(5 - r.rating)
+            ),
+
+            el(
+                'div',
+                'nr-muted',
+                date
+            ),
+
+            el(
+                'p',
+                'nr-comment',
+                r.comment
+            )
         );
 
         if (r.is_mine && user) {
@@ -186,9 +298,11 @@ function render() {
             const edit = button(
                 t('Редактирай', 'Edit'),
                 () => {
+
                     editing = r.id;
                     rating = r.rating;
                     input.value = r.comment;
+
                     render();
                     input.focus();
                 }
@@ -224,11 +338,16 @@ function render() {
     }
 }
 
+/* LOAD REVIEWS FROM SUPABASE */
+
 async function load() {
 
     const seq = ++epoch;
 
     ready = false;
+    rows = [];
+    avatarCache.clear();
+
     render();
 
     notice.textContent = t(
@@ -248,6 +367,7 @@ async function load() {
 
         rows = data || [];
         ready = true;
+
         notice.textContent = '';
 
     } catch (e) {
@@ -267,11 +387,14 @@ async function load() {
     render();
 }
 
+/* CREATE, EDIT AND DELETE */
+
 async function mutate(fn) {
 
     if (busy || !user || !ready) return;
 
     busy = true;
+
     render();
 
     try {
@@ -281,6 +404,7 @@ async function mutate(fn) {
         if (error) throw error;
 
         reset();
+
         await load();
 
     } catch (e) {
@@ -295,9 +419,12 @@ async function mutate(fn) {
     } finally {
 
         busy = false;
+
         render();
     }
 }
+
+/* SUBMIT REVIEW */
 
 form.addEventListener('submit', async e => {
 
@@ -305,12 +432,22 @@ form.addEventListener('submit', async e => {
 
     const comment = input.value.trim();
 
-    if (!comment || !rating || !user || busy) return;
+    if (
+        !comment ||
+        !rating ||
+        !user ||
+        busy
+    ) return;
 
-    const values = { rating, comment };
+    const values = {
+        rating,
+        comment
+    };
 
     await mutate(() =>
+
         editing
+
             ? db.from('reviews')
                 .update(values)
                 .eq('id', editing)
@@ -328,6 +465,8 @@ form.addEventListener('submit', async e => {
     );
 });
 
+/* LANGUAGE SYSTEM */
+
 new MutationObserver(render).observe(
     document.documentElement,
     {
@@ -337,6 +476,8 @@ new MutationObserver(render).observe(
 );
 
 render();
+
+/* INITIALIZE SUPABASE */
 
 (async () => {
 
@@ -361,6 +502,8 @@ render();
 
         const session = await db.auth.getSession();
 
+        if (session.error) throw session.error;
+
         user = session.data.session?.user || null;
 
         db.auth.onAuthStateChange((_event, session) => {
@@ -371,7 +514,15 @@ render();
 
             user = next;
 
+            ready = false;
+            rows = [];
+            epoch++;
+
+            avatarCache.clear();
+
             reset();
+            render();
+
             setTimeout(load, 0);
         });
 
