@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -185,6 +184,10 @@ footer {
         padding: 20px;
     }
 }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.ticket { border-top:1px solid #ffffff20; padding:16px 0; overflow-wrap:anywhere; }
+.ticket p { white-space:pre-wrap; }
+#feedback { color:#c4b5fd; }
 </style>
 </head>
 
@@ -287,6 +290,7 @@ footer {
                 Изпрати запитване
             </h2>
 
+            <p id="accountState" role="status"></p>
             <form id="supportForm">
 
                 <label for="name"
@@ -356,30 +360,36 @@ footer {
                           maxlength="2000"
                           required></textarea>
 
-                <button class="submit" type="submit"
+                <button id="sendBtn" disabled class="submit" type="submit"
                         data-bg="Отвори имейл за изпращане"
                         data-en="Open email to send">
                     Отвори имейл за изпращане
                 </button>
 
-                <p class="notice"
+                <p id="formNotice" class="notice"
                    data-bg="Формата отваря твоето приложение за имейл. Трябва да изпратиш съобщението от него."
                    data-en="This form opens your email application. You must send the message from there.">
                     Формата отваря твоето приложение за имейл.
                     Трябва да изпратиш съобщението от него.
                 </p>
 
-            </form>
+            </form><p id="feedback" role="status"></p>
 
         </section>
     </div>
 
+<section class="card" id="history" hidden style="margin-top:24px">
+<h2 data-bg="Моите запитвания" data-en="My tickets">Моите запитвания</h2>
+<button id="refresh" type="button" data-bg="Обнови" data-en="Refresh">Обнови</button>
+<div id="tickets" aria-live="polite"></div>
+</section>
 </main>
 
 <footer>
     © <span id="year"></span> NOVA DIGITAL
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0"></script>
 <script>
 let language = localStorage.getItem("novaLanguage") === "en"
     ? "en" : "bg";
@@ -396,6 +406,7 @@ function applyLanguage() {
         language === "bg" ? "EN" : "BG";
 
     localStorage.setItem("novaLanguage", language);
+    if (typeof renderState === "function" && initialized) { renderState(); renderTickets(); showFeedback(); }
 }
 
 function toggleLanguage() {
@@ -403,36 +414,43 @@ function toggleLanguage() {
     applyLanguage();
 }
 
-applyLanguage();
-
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-document.getElementById("supportForm")
-    .addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const category = document.getElementById("category").value;
-        const order = document.getElementById("order").value.trim();
-        const message = document.getElementById("message").value.trim();
-
-        const subject = "NOVA DIGITAL Support - " + category;
-
-        const body =
-            "Name: " + name + "\n" +
-            "Email: " + email + "\n" +
-            "Category: " + category + "\n" +
-            "Order: " + (order || "-") + "\n\n" +
-            message;
-
-        window.location.href =
-            "mailto:aleksandarp842@gmail.com" +
-            "?subject=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(body);
-    });
+const $ = id => document.getElementById(id);
+const db = window.supabase?.createClient('https://mroxydyneexcvwdxmdza.supabase.co','sb_publishable_mx19RysYD6D6L95PyvS-Cg_9ws_BXN6');
+let user = null, initialized = false, busy = false, rows = [], historyError = false, seq = 0, authError = false, feedback = null;
+const tr = (bg,en) => language === 'bg' ? bg : en;
+function showFeedback(){ $('feedback').textContent = feedback ? tr(...feedback) : ''; }
+function renderState(){
+ $('accountState').textContent = !initialized ? tr('Проверка на профила…','Checking account…') : authError ? tr('Входът не може да бъде проверен. Използвай имейл.','Could not verify sign-in. Use email.') : user ? tr('Влязъл профил: ','Signed in: ')+(user.email || '') : tr('Влез в магазина за директно запитване или използвай имейл.','Sign in at the store to submit directly, or use email.');
+ $('email').readOnly = !!user;
+ $('sendBtn').disabled = !initialized || busy;
+ $('sendBtn').textContent = busy ? tr('Изпращане…','Sending…') : user ? tr('Изпрати запитване','Submit ticket') : tr('Отвори имейл за изпращане','Open email to send');
+ $('formNotice').textContent = user ? tr('Запитването се записва в системата. Не включвай чувствителни данни.','Your ticket is saved in the system. Do not include sensitive data.') : tr('Формата отваря имейл приложение. Изпрати съобщението от него.','The form opens your email app. Send the message there.');
+ $('history').hidden = !user;
+}
+function renderTickets(){
+ const box = $('tickets'); box.replaceChildren(); if(!user)return;
+ if(historyError || !rows.length){box.textContent=historyError?tr('Историята не може да се зареди.','Could not load history.'):tr('Няма запитвания.','No tickets.');return;}
+ const statuses={open:['Отворено','Open'],in_progress:['В обработка','In progress'],resolved:['Решено','Resolved'],closed:['Затворено','Closed']};
+ for(const row of rows){const item=document.createElement('article');item.className='ticket';const h=document.createElement('strong');h.textContent='#'+row.ticket_number+' · '+tr(...(statuses[row.status]||[row.status,row.status]));const meta=document.createElement('p');meta.textContent=new Date(row.created_at).toLocaleString(language==='bg'?'bg-BG':'en-GB')+' · '+(Array.from($('category').options).find(o=>o.value===row.category)?.textContent||row.category);const msg=document.createElement('p');msg.textContent=row.message;item.append(h,meta,msg);box.append(item);}
+}
+async function loadTickets(){const n=++seq; if(!user)return;const id=user.id;try{const {data,error}=await db.from('support_tickets').select('ticket_number,category,message,status,created_at').eq('user_id',id).order('created_at',{ascending:false}).limit(50);if(n!==seq||user?.id!==id)return;historyError=!!error;rows=data||[];}catch(e){if(n!==seq)return;historyError=true;}renderTickets();}
+async function syncUser(){try{const {data,error}=await db.auth.getUser();user=error?null:data.user;authError=!!error && error.name!=='AuthSessionMissingError';}catch(e){user=null;authError=true;}initialized=true;seq++;rows=[];historyError=false;if(user)$('email').value=user.email||'';else $('email').value='';renderState();renderTickets();if(user)await loadTickets();}
+$('refresh').addEventListener('click',loadTickets);
+$('supportForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(busy||!initialized)return;
+ const name=$('name').value.trim(), email=$('email').value.trim(), category=$('category').value, order=$('order').value.trim(), message=$('message').value.trim();
+ if(!name||!message){feedback=['Попълни име и съобщение.','Enter a name and message.'];showFeedback();return;}
+ if(!user){location.href='mailto:aleksandarp842@gmail.com?subject='+encodeURIComponent('NOVA DIGITAL Support - '+category)+'&body='+encodeURIComponent(['Name: '+name,'Email: '+email,'Category: '+category,'Order: '+(order||'-'),'',message].join('\n'));return;}
+ busy=true;feedback=null;renderState();showFeedback();const id=user.id;
+ try{const {data,error}=await db.from('support_tickets').insert({user_id:id,name,category,order_number:order||null,message}).select('ticket_number').single();if(error)throw error;if(user?.id===id){feedback=['Запитването е записано: #'+data.ticket_number,'Ticket saved: #'+data.ticket_number];$('message').value='';$('order').value='';$('category').value='';await loadTickets();}}
+ catch(e){const m=String(e.message||'');feedback=m.includes('SUPPORT_WAIT_60_SECONDS')?['Изчакай 60 секунди между запитванията.','Wait 60 seconds between tickets.']:m.includes('SUPPORT_HOURLY_LIMIT')?['Достигнат лимит от 5 запитвания на час.','Hourly limit of 5 tickets reached.']:['Неуспешно изпращане. Обнови историята преди повторен опит.','Submission failed. Refresh history before retrying.'];}
+ finally{busy=false;renderState();showFeedback();}
+});
+applyLanguage();renderState();
+if(db){syncUser();db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN')setTimeout(syncUser,0);});}else{initialized=true;authError=true;renderState();}
 </script>
 
 </body>
