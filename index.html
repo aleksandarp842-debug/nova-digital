@@ -5,13 +5,13 @@
 <meta name="description" content="NOVA DIGITAL (Нова Дигитал) – демонстрационен гейминг каталог с PC игри, дигитални ключове и подаръчни карти за Steam, PlayStation и Xbox.">
 
 <title>NOVA DIGITAL (Нова Дигитал) | Игри и подаръчни карти</title>
-<link rel="canonical" href="https://aleksandarp842-debug.github.io/nova-digital/">
+<link rel="canonical" href="https://nova-digital-6jx.pages.dev/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOVA DIGITAL">
 <meta property="og:title" content="NOVA DIGITAL (Нова Дигитал) | Игри и подаръчни карти">
 <meta property="og:description" content="NOVA DIGITAL (Нова Дигитал) – демонстрационен гейминг каталог с PC игри, дигитални ключове и подаръчни карти за Steam, PlayStation и Xbox.">
-<meta property="og:url" content="https://aleksandarp842-debug.github.io/nova-digital/">
+<meta property="og:url" content="https://nova-digital-6jx.pages.dev/">
 <meta property="og:locale" content="bg_BG">
 <script type="application/ld+json">
 {
@@ -19,7 +19,7 @@
   "@type": "CollectionPage",
   "name": "NOVA DIGITAL (Нова Дигитал) | Игри и подаръчни карти",
   "description": "NOVA DIGITAL (Нова Дигитал) – демонстрационен гейминг каталог с PC игри, дигитални ключове и подаръчни карти за Steam, PlayStation и Xbox.",
-  "url": "https://aleksandarp842-debug.github.io/nova-digital/",
+  "url": "https://nova-digital-6jx.pages.dev/",
   "inLanguage": [
     "bg",
     "en"
@@ -28,7 +28,7 @@
     "@type": "WebSite",
     "name": "NOVA DIGITAL",
     "alternateName": "Нова Дигитал",
-    "url": "https://aleksandarp842-debug.github.io/"
+    "url": "https://nova-digital-6jx.pages.dev/"
   }
 }
 </script>
@@ -735,8 +735,9 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
     "sb_publishable_mx19RysYD6D6L95PyvS-Cg_9ws_BXN6";
 
-const SITE_URL =
-    "https://aleksandarp842-debug.github.io/nova-digital/";
+const SITE_URL = location.origin === "https://aleksandarp842-debug.github.io"
+    ? "https://aleksandarp842-debug.github.io/nova-digital/"
+    : "https://nova-digital-6jx.pages.dev/";
 
 const recoveryKey = 'novaPasswordRecovery';
 const recoveryLink = new URLSearchParams(location.hash.slice(1)).get('type') === 'recovery' || new URLSearchParams(location.search).get('reset') === '1';
