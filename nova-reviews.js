@@ -4,6 +4,8 @@
 const root = document.querySelector('[data-nova-reviews]');
 if (!root) return;
 
+root.style.display = 'none';
+
 const t = (bg, en) =>
     document.documentElement.lang === 'en' ? en : bg;
 
@@ -64,18 +66,13 @@ root.replaceChildren(
     heading, summary, notice, guest, form, list
 );
 
-/* RESET REVIEW FORM */
-
 function reset() {
     editing = null;
     rating = 0;
     input.value = '';
 }
 
-/* PROFILE AVATAR SYSTEM */
-
 async function getAvatarUrl(path) {
-
     if (!path || !db) return null;
 
     const cached = avatarCache.get(path);
@@ -85,14 +82,11 @@ async function getAvatarUrl(path) {
     }
 
     try {
-
         const { data, error } = await db.storage
             .from('avatars')
             .createSignedUrl(path, 300);
 
-        if (error || !data?.signedUrl) {
-            return null;
-        }
+        if (error || !data?.signedUrl) return null;
 
         avatarCache.set(path, {
             url: data.signedUrl,
@@ -102,14 +96,12 @@ async function getAvatarUrl(path) {
         return data.signedUrl;
 
     } catch (error) {
-
         console.error('Avatar error:', error);
         return null;
     }
 }
 
 function createAvatar(review, name) {
-
     const avatar = el(
         'span',
         'nr-avatar',
@@ -120,9 +112,7 @@ function createAvatar(review, name) {
     avatar.style.flexShrink = '0';
 
     if (review.avatar) {
-
         getAvatarUrl(review.avatar).then(url => {
-
             if (!url || !avatar.isConnected) return;
 
             const img = document.createElement('img');
@@ -147,10 +137,7 @@ function createAvatar(review, name) {
     return avatar;
 }
 
-/* RENDER REVIEWS */
-
 function render() {
-
     heading.textContent = t(
         'Отзиви и оценки',
         'Reviews & ratings'
@@ -199,7 +186,6 @@ function render() {
     stars.replaceChildren();
 
     for (let i = 1; i <= 5; i++) {
-
         const b = button(
             i <= rating ? '★' : '☆',
             () => {
@@ -216,7 +202,6 @@ function render() {
         );
 
         b.disabled = busy;
-
         stars.append(b);
     }
 
@@ -234,7 +219,6 @@ function render() {
     list.replaceChildren();
 
     if (ready && !rows.length) {
-
         list.append(
             el('p', 'nr-muted', t(
                 'Все още няма отзиви.',
@@ -244,14 +228,9 @@ function render() {
     }
 
     for (const r of rows) {
-
         const entry = el('article', 'nr-entry');
-
         const author = el('div', 'nr-author');
-
-        const name = String(
-            r.nickname || 'Gamer'
-        );
+        const name = String(r.nickname || 'Gamer');
 
         const avatar = createAvatar(r, name);
 
@@ -270,39 +249,25 @@ function render() {
 
         entry.append(
             author,
-
             el(
                 'div',
                 'nr-stars',
                 '★'.repeat(r.rating) +
                 '☆'.repeat(5 - r.rating)
             ),
-
-            el(
-                'div',
-                'nr-muted',
-                date
-            ),
-
-            el(
-                'p',
-                'nr-comment',
-                r.comment
-            )
+            el('div', 'nr-muted', date),
+            el('p', 'nr-comment', r.comment)
         );
 
         if (r.is_mine && user) {
-
             const a = el('div', 'nr-actions');
 
             const edit = button(
                 t('Редактирай', 'Edit'),
                 () => {
-
                     editing = r.id;
                     rating = r.rating;
                     input.value = r.comment;
-
                     render();
                     input.focus();
                 }
@@ -311,7 +276,6 @@ function render() {
             const del = button(
                 t('Изтрий', 'Delete'),
                 async () => {
-
                     if (busy || !confirm(t(
                         'Да изтриеш ли отзива?',
                         'Delete your review?'
@@ -321,7 +285,7 @@ function render() {
                         db.from('reviews')
                             .delete()
                             .eq('id', r.id)
-                            .select('id, reviews_enabled')
+                            .select('id')
                             .single()
                     );
                 }
@@ -338,10 +302,7 @@ function render() {
     }
 }
 
-/* LOAD REVIEWS FROM SUPABASE */
-
 async function load() {
-
     const seq = ++epoch;
 
     ready = false;
@@ -356,7 +317,6 @@ async function load() {
     );
 
     try {
-
         const { data, error } = await db.rpc(
             'get_game_reviews',
             { p_product_id: product.id }
@@ -367,11 +327,9 @@ async function load() {
 
         rows = data || [];
         ready = true;
-
         notice.textContent = '';
 
     } catch (e) {
-
         if (seq !== epoch) return;
 
         rows = [];
@@ -387,28 +345,21 @@ async function load() {
     render();
 }
 
-/* CREATE, EDIT AND DELETE */
-
 async function mutate(fn) {
-
     if (busy || !user || !ready) return;
 
     busy = true;
-
     render();
 
     try {
-
         const { error } = await fn();
 
         if (error) throw error;
 
         reset();
-
         await load();
 
     } catch (e) {
-
         notice.textContent = t(
             'Промяната не бе потвърдена. Опитай отново.',
             'Change could not be confirmed. Try again.'
@@ -417,27 +368,17 @@ async function mutate(fn) {
         console.error(e);
 
     } finally {
-
         busy = false;
-
         render();
     }
 }
 
-/* SUBMIT REVIEW */
-
 form.addEventListener('submit', async e => {
-
     e.preventDefault();
 
     const comment = input.value.trim();
 
-    if (
-        !comment ||
-        !rating ||
-        !user ||
-        busy
-    ) return;
+    if (!comment || !rating || !user || busy) return;
 
     const values = {
         rating,
@@ -445,9 +386,7 @@ form.addEventListener('submit', async e => {
     };
 
     await mutate(() =>
-
         editing
-
             ? db.from('reviews')
                 .update(values)
                 .eq('id', editing)
@@ -465,8 +404,6 @@ form.addEventListener('submit', async e => {
     );
 });
 
-/* LANGUAGE SYSTEM */
-
 new MutationObserver(render).observe(
     document.documentElement,
     {
@@ -477,12 +414,10 @@ new MutationObserver(render).observe(
 
 render();
 
-/* INITIALIZE SUPABASE */
+/* REVIEWS MANAGER CONNECTION */
 
 (async () => {
-
     try {
-
         db = window.supabase.createClient(
             'https://mroxydyneexcvwdxmdza.supabase.co',
             'sb_publishable_mx19RysYD6D6L95PyvS-Cg_9ws_BXN6'
@@ -490,7 +425,7 @@ render();
 
         const { data, error } = await db
             .from('store_products')
-            .select('id')
+            .select('id, reviews_enabled')
             .eq('slug', root.dataset.novaReviews)
             .eq('category', 'game')
             .eq('active', true)
@@ -498,15 +433,14 @@ render();
 
         if (error) throw error;
 
-       product = data;
-        console.log('REVIEWS DEBUG:', product);
+        product = data;
 
-if (!product.reviews_enabled) {
-    root.style.display = 'none';
-    return;
-}
+        if (product.reviews_enabled !== true) {
+            root.style.display = 'none';
+            return;
+        }
 
-root.style.display = '';
+        root.style.display = '';
 
         const session = await db.auth.getSession();
 
@@ -515,7 +449,6 @@ root.style.display = '';
         user = session.data.session?.user || null;
 
         db.auth.onAuthStateChange((_event, session) => {
-
             const next = session?.user || null;
 
             if (next?.id === user?.id) return;
@@ -537,6 +470,7 @@ root.style.display = '';
         await load();
 
     } catch (e) {
+        root.style.display = '';
 
         notice.textContent = t(
             'Системата за отзиви е недостъпна.',
@@ -545,7 +479,6 @@ root.style.display = '';
 
         console.error(e);
     }
-
 })();
 
 })();
