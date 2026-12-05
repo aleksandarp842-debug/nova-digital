@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nova-digital-6jx.pages.dev/sitemap.xml
