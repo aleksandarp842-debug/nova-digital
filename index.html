@@ -701,11 +701,13 @@ html.nova-christmas footer {
     </div>
 
     <button class="full"
-        onclick="checkout()"
+        id="testCheckoutBtn" onclick="checkout()"
         data-t="checkout">
         Към плащане
     </button>
 
+    <p id="checkoutNotice" class="muted" role="status" aria-live="polite"></p>
+    <p class="muted" data-t="testNotice"></p>
     <button class="full secondary"
         onclick="clearCart()"
         data-t="clear">
@@ -869,6 +871,7 @@ function updateLanguage() {
 
 // SHOPPING CART
 
+let checkoutBusy = false;
 let cart = [];
 
 try {
@@ -890,6 +893,7 @@ try {
 }
 
 function addToCart(id) {
+    if (checkoutBusy) return;
     if (!requireAccount()) return;
 
     if (!catalogReady || !products[id]?.available || products[id].price==null) return;
@@ -901,6 +905,7 @@ function addToCart(id) {
 }
 
 function removeFromCart(index) {
+    if (checkoutBusy) return;
 
     cart.splice(index, 1);
 
@@ -908,6 +913,7 @@ function removeFromCart(index) {
 }
 
 function clearCart() {
+    if (checkoutBusy) return;
 
     cart = [];
 
@@ -980,6 +986,8 @@ function renderCart() {
 
     document.getElementById("cartTotal").textContent =
         total.toFixed(2);
+    $("testCheckoutBtn").disabled = checkoutBusy || !catalogReady || !cart.length;
+    $("cartPanel").querySelectorAll(".remove, [onclick=\"clearCart()\"]").forEach(b=>b.disabled=checkoutBusy);
 }
 
 function openCart() {
@@ -995,22 +1003,36 @@ function closeCart() {
         "none";
 }
 
-function checkout() {
-
-    if (!catalogReady || cart.length === 0) {
-
-        alert(t("empty"));
-        return;
+async function checkout() {
+    if (checkoutBusy || !requireAccount() || !catalogReady || !cart.length) return;
+    const uid = currentUser.id;
+    const counts = new Map();
+    let total = 0;
+    for (const slug of cart) {
+        const p = products[slug];
+        if (!p?.id || !p.available || !(p.price > 0)) { alert(t('testUnavailable')); return; }
+        counts.set(p.id, (counts.get(p.id)||0)+1);
+        total += p.price;
     }
-
-    if (!currentUser) {
-
-        closeCart();
-        openAuth();
-        return;
-    }
-
-    alert(t("payment"));
+    if (cart.length > 50 || [...counts.values()].some(n=>n>10)) { alert(t('testLimit')); return; }
+    if (!confirm(t('testConfirm')+' €'+total.toFixed(2))) return;
+    checkoutBusy = true;
+    renderCart();
+    const notice = $('checkoutNotice');
+    notice.textContent = t('testWorking');
+    try {
+        const {data,error} = await db.rpc('create_test_order',{p_items:[...counts].map(([product_id,quantity])=>({product_id,quantity}))});
+        if (error || !data) throw error || new Error('Missing order ID');
+        if (currentUser?.id !== uid) return;
+        cart = [];
+        saveCart();
+        notice.textContent = t('testSuccess');
+        await loadProfile();
+        if (currentUser?.id === uid) { closeCart(); openAccount(); selectProfileTab(2); }
+    } catch(e) {
+        console.error(e);
+        if (currentUser?.id === uid) notice.textContent = t('testError');
+    } finally { checkoutBusy=false; renderCart(); }
 }
 
 // AUTHENTICATION
@@ -1338,14 +1360,25 @@ en:{nick:'Nickname (3–24 characters)',forgot:'Forgot password?',orders:'Orders
 Object.assign(translations.bg,{possibleExisting:"Възможно е вече да има профил с този имейл. Опитай вход или забравена парола.",neutralConfirm:"Ако регистрацията е възможна, провери имейла си за потвърждение. Ако вече имаш профил, влез или възстанови паролата.",invalidCredentials:"Неправилен имейл или парола.",invalidEmail:"Невалиден имейл.",shortPassword:"Паролата трябва да съдържа поне 8 символа."});
 Object.assign(translations.en,{possibleExisting:"An account may already exist with this email. Try signing in or resetting your password.",neutralConfirm:"If registration is possible, check your inbox for confirmation. If you already have an account, sign in or reset your password.",invalidCredentials:"Incorrect email or password.",invalidEmail:"Invalid email address.",shortPassword:"Password must contain at least 8 characters."});
 Object.assign(translations.bg,extraTranslations.bg);Object.assign(translations.en,extraTranslations.en);
-Object.assign(translations.bg,{avatarPrivacyTitle:'Поверителност на аватара',avatarPrivacyLabel:'Показвай моя аватар към отзивите',avatarPrivacyHint:'При включване текущата качена снимка е достъпна за всички посетители. При изключване новият достъп се спира; вече издадени адреси могат да работят до 5 минути. Персонализираните аватари все още не се поддържат.',avatarPrivacySaved:'Настройката е запазена.',avatarPrivacyError:'Настройката не бе потвърдена. Опитай отново.'});
-Object.assign(translations.en,{avatarPrivacyTitle:'Avatar privacy',avatarPrivacyLabel:'Show my avatar on reviews',avatarPrivacyHint:'When enabled, your current uploaded photo is accessible to all visitors. Disabling blocks new access; existing links may work for up to 5 minutes. Custom avatars are not supported yet.',avatarPrivacySaved:'Preference saved.',avatarPrivacyError:'Preference could not be confirmed. Try again.'});
+Object.assign(translations.bg,{avatarPrivacyTitle:'Поверителност на аватара',avatarPrivacyLabel:'Показвай моя аватар към отзивите',avatarPrivacyHint:'При включване текущата качена снимка е достъпна за всички посетители. При изключване новият достъп се спира; вече издадени адреси и запазени копия могат да останат достъпни. Персонализираните аватари все още не се поддържат.',avatarPrivacySaved:'Настройката е запазена.',avatarPrivacyError:'Настройката не бе потвърдена. Опитай отново.'});
+Object.assign(translations.en,{avatarPrivacyTitle:'Avatar privacy',avatarPrivacyLabel:'Show my avatar on reviews',avatarPrivacyHint:'When enabled, your current uploaded photo is accessible to all visitors. Disabling blocks new access; existing links and saved copies may remain accessible. Custom avatars are not supported yet.',avatarPrivacySaved:'Preference saved.',avatarPrivacyError:'Preference could not be confirmed. Try again.'});
+Object.assign(translations.bg,{checkout:'Тестова поръчка',testNotice:'Тестов режим — без плащане и доставка.',testConfirm:'Създаване на тестова поръчка без плащане. Очаквана сума:',testUnavailable:'Продуктът не е наличен.',testLimit:'Максимум 10 броя от продукт и 50 общо.',testWorking:'Записване…',testSuccess:'Тестовата поръчка е записана.',testError:'Поръчката не е потвърдена. Провери историята преди повторен опит.',testLabel:'Тестова поръчка',unpaid:'Неплатена',failed:'Неуспешно плащане',processing:'Обработва се'});
+Object.assign(translations.en,{checkout:'Test order',testNotice:'Test mode — no payment or delivery.',testConfirm:'Create a test order without payment. Estimated total:',testUnavailable:'Product unavailable.',testLimit:'Maximum 10 per product and 50 total.',testWorking:'Saving…',testSuccess:'Test order saved.',testError:'Order not confirmed. Check history before retrying.',testLabel:'Test order',unpaid:'Unpaid',failed:'Payment failed',processing:'Processing'});
 let avatarPrivacyBusy=false;
 function syncAvatarPrivacy(){const c=$('publicAvatarEnabled');const valid=!!currentUser&&nickLoadedUid===currentUser.id&&profile?.id===currentUser.id;c.disabled=!valid||avatarPrivacyBusy;c.checked=valid&&profile.public_avatar_enabled===true;}
 $('publicAvatarEnabled').addEventListener('change',async()=>{const c=$('publicAvatarEnabled'),uid=currentUser?.id,wanted=c.checked,status=$('avatarPrivacyStatus');if(!uid||profile?.id!==uid||nickLoadedUid!==uid||avatarPrivacyBusy){syncAvatarPrivacy();return;}avatarPrivacyBusy=true;c.disabled=true;status.textContent='';try{const {data,error}=await db.from('profiles').update({public_avatar_enabled:wanted}).eq('id',uid).select('public_avatar_enabled').single();if(error)throw error;if(currentUser?.id===uid&&profile?.id===uid){profile.public_avatar_enabled=data.public_avatar_enabled;status.textContent=t('avatarPrivacySaved');}}catch(e){console.error(e);if(currentUser?.id===uid)status.textContent=t('avatarPrivacyError');}finally{avatarPrivacyBusy=false;syncAvatarPrivacy();}});
 function pm(msg,bad=false){$('profileMessage').textContent=msg;$('profileMessage').style.color=bad?'#f87171':'#4ade80';}
-function renderOrders(){if(!$('orderHistory'))return;const el=$('orderHistory');el.replaceChildren();if(!orders){for(const id of ['orderCount','spent','bought'])$(id).textContent='—';el.textContent=t('unavailable');return;}const paid=orders.filter(o=>['paid','completed'].includes(o.status));$('orderCount').textContent=orders.length;$('spent').textContent='€'+paid.reduce((n,o)=>n+Number(o.total_amount),0).toFixed(2);$('bought').textContent=paid.reduce((n,o)=>n+o.product_count,0);if(!orders.length)el.textContent=t('noOrders');for(const o of orders){const p=document.createElement('p');p.textContent=new Date(o.created_at).toLocaleDateString(language==='bg'?'bg-BG':'en-GB')+' · €'+Number(o.total_amount).toFixed(2)+' · '+(t(o.status)||o.status);el.append(p);}}
-async function loadProfile(auto=false){if(!currentUser)return;nickLoadedUid=null;renderNickCooldown();const user=currentUser, epoch=++profileEpoch;try{const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(epoch!==profileEpoch||currentUser?.id!==user.id)return;profile=data;nickLoadedUid=user.id;renderNickCooldown();ndState=ndDecode(data?.avatar)||[0,1,0,0,1,0,0,0,1,0];ndControls();const nick=data?.nickname||user.user_metadata?.nickname||'';$('nick').value=nick;$('displayNick').textContent=nick||t('profile');$('joined').textContent=t('joined')+new Date(user.created_at).toLocaleDateString(language==='bg'?'bg-BG':'en-GB');await renderAvatar();if(epoch!==profileEpoch)return;if(auto&&!data?.nickname&&!recovery){closeAuth();$('profileOverlay').style.display='flex';pm(t('complete'));}const result=await db.from('orders').select('id,total_amount,product_count,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false});if(epoch!==profileEpoch)return;orders=result.error?null:result.data;renderOrders();}catch(e){if(epoch===profileEpoch)pm(e.message,true);}}
+function renderOrders(){
+ const el=$('orderHistory'); if(!el)return; el.replaceChildren();
+ if(!orders){for(const id of ['orderCount','spent','bought'])$(id).textContent='—';el.textContent=t('unavailable');return;}
+ const paid=orders.filter(o=>!o.is_test&&o.payment_status==='paid');
+ $('orderCount').textContent=orders.filter(o=>!o.is_test).length;
+ $('spent').textContent='€'+paid.reduce((n,o)=>n+Number(o.total_amount),0).toFixed(2);
+ $('bought').textContent=paid.reduce((n,o)=>n+o.product_count,0);
+ if(!orders.length)el.textContent=t('noOrders');
+ for(const o of orders){const card=document.createElement('div');card.className='nick-cooldown';const h=document.createElement('strong');h.textContent='#'+o.order_number+' · '+(o.is_test?t('testLabel'):t(o.status));card.append(h);const p=document.createElement('p');p.textContent=new Date(o.created_at).toLocaleDateString(language==='bg'?'bg-BG':'en-GB')+' · €'+Number(o.total_amount).toFixed(2)+' · '+t(o.payment_status);card.append(p);for(const i of o.order_items||[]){const line=document.createElement('p');line.textContent=i.product_name+' × '+i.quantity+' — €'+Number(i.subtotal).toFixed(2);card.append(line);}el.append(card);}
+}
+async function loadProfile(auto=false){if(!currentUser)return;nickLoadedUid=null;renderNickCooldown();const user=currentUser, epoch=++profileEpoch;try{const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(epoch!==profileEpoch||currentUser?.id!==user.id)return;profile=data;nickLoadedUid=user.id;renderNickCooldown();ndState=ndDecode(data?.avatar)||[0,1,0,0,1,0,0,0,1,0];ndControls();const nick=data?.nickname||user.user_metadata?.nickname||'';$('nick').value=nick;$('displayNick').textContent=nick||t('profile');$('joined').textContent=t('joined')+new Date(user.created_at).toLocaleDateString(language==='bg'?'bg-BG':'en-GB');await renderAvatar();if(epoch!==profileEpoch)return;if(auto&&!data?.nickname&&!recovery){closeAuth();$('profileOverlay').style.display='flex';pm(t('complete'));}const result=await db.from('orders').select('id,order_number,total_amount,product_count,status,payment_status,is_test,created_at,order_items(product_name,quantity,unit_price,subtotal)').eq('user_id',user.id).order('created_at',{ascending:false});if(epoch!==profileEpoch)return;orders=result.error?null:result.data;renderOrders();}catch(e){if(epoch===profileEpoch)pm(e.message,true);}}
 async function renderAvatar(){const el=$('avatarPreview'),value=profile?.avatar||'default',uid=currentUser?.id;const custom=ndDecode(value);if(custom){el.innerHTML=ndSVG(custom);ndState=custom.slice();ndControls();renderHeaderProfile();return;}el.textContent=avatars[value]||avatars.default;renderHeaderProfile();if(uid&&value.startsWith(uid+'/')){const {data,error}=await db.storage.from('avatars').createSignedUrl(value,300);if(!error&&currentUser?.id===uid&&profile?.avatar===value){const img=document.createElement('img');img.alt='Avatar';img.src=data.signedUrl;el.replaceChildren(img);renderHeaderProfile();}}}
 async function saveProfile(fields){if(!currentUser)throw new Error(t('login'));const uid=currentUser.id;const {data,error}=await db.from('profiles').upsert({id:uid,...fields,updated_at:new Date().toISOString()},{onConflict:'id'}).select().single();if(error)throw error;if(currentUser?.id!==uid)return;profile=data;renderNickCooldown();$('displayNick').textContent=data.nickname||t('profile');await renderAvatar();pm(t('saved'));}
 Object.assign(translations.bg,{nickCooldownTitle:'Следваща смяна на име',nickCooldownHint:'Можеш да смениш името си след изтичане на таймера.',nickRule:'След смяна на името трябва да изчакаш 7 дни.',nickDays:'Дни',nickHours:'Часа',nickMinutes:'Мин.',nickSeconds:'Сек.'});
